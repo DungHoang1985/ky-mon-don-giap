@@ -1,0 +1,8 @@
+# Thư viện engine kmdg (gói ma-nguon/kmdg) cần lúc chạy. Ghim đúng bản đang chạy (13/11/2026).
+# skyfield tính giao tiết (CLAUDE.md "Mã"); numpy, jplephem, sgp4, certifi là thư viện skyfield kéo theo.
+# File lịch thiên văn de421.bsp để ngoài dự án (biến KMDG_THIEN_VAN, xem kmdg/l0_lich.py).
+skyfield==1.55
+numpy==2.4.4
+jplephem==2.24
+sgp4==2.27
+certifi==2026.10.23
