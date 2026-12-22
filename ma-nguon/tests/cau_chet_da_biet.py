@@ -89,6 +89,9 @@ LUON_AP = {
     # DT-CY-02 bỏ khỏi đây 11/12/2026 (phiên 32): V30 theo chữ sách — 年命 = can năm sinh, 日干 = can ngày sinh (hai can khác nhau,
     # phép quét nhập cả hai) → 1.076 / 1.080 bàn: có 4 bàn cả hai can đều ở cung bị 开门 xung (trước đó 日干 lấy tạm can ngày lập bàn)
     "DT-WG-02": PHU + " (「薄收」: 门 hoặc 星 旺 mà không đủ 得奇 và 吉格)",
+    # A3 nl-buoc34-loi (anh Dũng chốt nhãn trung, phương án B, 18/12/2026): câu bù của DT-HH-05 (cửa Sinh sinh cung 日干)
+    "DT-HH-06": PHU + " (「不生我详之」: câu bù của DT-HH-05; đo 19/12/2026: cửa Sinh không sinh cung 日干 có ở 1.080 / 1.080 bàn "
+                "khi quét 3 bộ trụ, 876 / 1.080 với một bộ trụ; nhãn trung, không kết luận)",
 }
 
 

@@ -16,6 +16,8 @@ Cú pháp yếu tố (chuỗi):
   值符 / 值符_dia  Trực Phù thiên bàn (cung can giờ) / địa bàn (cung tuần thủ)
   值使 · 时支      cung Trực Sử (时支 theo QU-08)               天乙                theo V29
   tru:年|月|日|时[@lớp]  can của trụ (Giáp đổi theo V13)        nguoi:日干          can ngày sinh người hỏi (V30)
+  chi_tru:年|月|日|时  cung mang chi của trụ theo cung cố định của 12 chi (L0-LP-06, co_so.CHI_CUNG), vd 'chi_tru:月' =
+                  「月建」 (nguyệt kiến, chi tháng; A2 bước 3–4, Thủy Còi quyết theo quyền anh Dũng giao 18/12/2026)
   cung:N          cung cố định                                  cach:MÃ-L4          cung có cách L4 mã đó
   sao_tai:N / sao_dia_tai:N   sao thiên bàn / địa bàn ở cung N (「天盘星临坤之星」, 「坤宫天芮星」)
   can_tai:N / can_dia_tai:N   thiên can / địa can ở cung N
@@ -45,7 +47,7 @@ Cú pháp yếu tố (chuỗi):
 from dataclasses import dataclass, field
 
 from .bien_the import BIEN_THE, ThamSo
-from .co_so import HANH_CAN, HANH_CUNG, HANH_MON, HANH_SAO, HANH_THAN, SAO, VONG_8
+from .co_so import CHI_CUNG, HANH_CAN, HANH_CUNG, HANH_MON, HANH_SAO, HANH_THAN, SAO, VONG_8
 from .l2_phi_ban import BanPhiBan
 from .l4_cach_cuc import doi_giap
 from .loi import ChuaCoNguon, ToHopCam
@@ -242,6 +244,25 @@ def can_nguoi(nc: NguCanh, loai: str = "日干") -> tuple[str | None, str]:
 THIEU_SINH = "V30 (a) thiếu can sinh"   # dấu trong lý do ChuaCoNguon: loi_luan nhận ra là thiếu đầu vào người dùng nhập được
 
 
+def vi_tri_nhieu(nc, ds) -> tuple:
+    """Vị trí của vai gồm nhiều yếu tố (vd DT-CY 人 = nguoi:年命 + nguoi:日干). Yếu tố báo thiếu can sinh (THIEU_SINH) không dừng ở
+    yếu tố đầu: thu đủ rồi báo một ChuaCoNguon nêu mọi thứ còn thiếu (Codex vòng 1 loi-sau-lo23, 19/12/2026 — trước đó chưa nhập gì
+    chỉ xin năm sinh, nhập xong mới xin tiếp ngày sinh). Lỗi khác giữ cách cũ: lỗi đầu tiên (khi chưa có thiếu sinh) báo ngay."""
+    ra, thieu = [], []
+    for y in ds:
+        try:
+            ra.extend(nc.vi_tri(y))
+        except ChuaCoNguon as e:
+            if THIEU_SINH not in str(e):
+                if not thieu:
+                    raise
+                break   # như cũ: lỗi đầu (thiếu sinh) đã chặn vai; yếu tố sau không xét
+            thieu.append(str(e))
+    if thieu:
+        raise ChuaCoNguon("; ".join(thieu))
+    return tuple(ra)
+
+
 def cung_huong(nc: NguCanh, n: str) -> int | None:
     """Số cung trong 'sao_tai:N', 'can_tai:N'…: số 1–9, 'huong' (QU-11), hoặc một yếu tố có đúng một cung (L5b quyển
     8: 'mon:生' = cung 生门, '值符' = cung Trực Phù). Yếu tố không có trên bàn (vd 勾陈 ở âm độn) → None."""
@@ -357,6 +378,13 @@ def vi_tri(nc: NguCanh, yeu_to: str) -> tuple:
             raise ChuaCoNguon(f"{yeu_to}: chưa có trụ {TEN_TRU[t]}")
         can = doi_giap(cc[0], cc, ts)
         return vi_tri_can(ban, can, lop or LOP_MAC_DINH, ts, yeu_to, f"can {TEN_TRU[t]} {cc}")
+    if x.startswith("chi_tru:"):  # cung mang chi của trụ (L0-LP-06): 「月建」 = chi tháng (A2, 18/12/2026)
+        t = x[8:]
+        cc = nc.tru(t)
+        if not cc:
+            raise ChuaCoNguon(f"{yeu_to}: chưa có trụ {TEN_TRU[t]}")
+        p = CHI_CUNG[cc[1]]
+        return (ViTri(p, "cung", f"cung:{p}", yeu_to, f"cung mang chi {TEN_TRU[t]} {cc[1]} (L0-LP-06)"),)
     if x.startswith("nguoi:"):
         can, gc = can_nguoi(nc, x[6:])
         return vi_tri_can(ban, can, lop or LOP_MAC_DINH, ts, yeu_to, gc)

@@ -562,7 +562,8 @@ def _sai_chot_lo10(bang) -> list:
     sai += [f"[Claude] {r['ma_muc']} {r['vai']}: thiếu NL-8" for r in bang
             if r["ma_muc"] in ("DT-DM", "DT-QD") and "NL-8" not in r["ngoai_le"].split(";")]   # được không kèm tốt / xấu
     sai += [f"[Claude] {r['ma_muc']} {r['vai']}: thiếu NL-9" for r in bang     # Gemini lô 10: can giờ đứng thay người hỏi,
-            if r["ma_muc"] in ("DT-DU", "DT-SU") and "NL-9" not in r["ngoai_le"].split(";")]   # như 占行船 景 lô 3
+            if r["ma_muc"] in ("DT-DU", "DT-SU") and r["vai"] == "时"   # bước 3–4 A6 thêm vai sao dữ (bên gây hại, không NL-9)
+            and "NL-9" not in r["ngoai_le"].split(";")]   # như 占行船 景 lô 3
     from kmdg.nhan_cau_bang import TEN_VAI   # [anh] tên lời thường (Thủy Còi quyết theo quyền anh Dũng giao 16/12/2026, tiền lệ lô 9)
     ten = {("DT-SU", "时"): "bạn (người nghỉ trọ)", ("DT-DU", "时"): "đường đi"}
     sai += [f"[anh] tên {k}: {TEN_VAI.get(k)} ≠ {t}" for k, t in ten.items() if TEN_VAI.get(k) != t]
@@ -758,7 +759,7 @@ def _sai_chot_db2(bang) -> list:
 def test_chot_db2(bang):
     assert _sai_chot_db2(bang) == []
     assert not [r for r in bang if r["ma_muc"] in DB2 and r["trang_thai"] != "soat_tay"]   # lô DB-2 soát tay hết (49 dòng)
-    assert len([r for r in bang if r["ma_muc"] in DB2]) == 49
+    assert len([r for r in bang if r["ma_muc"] in DB2]) == 51   # 49 + 2 vai DB-DK cách thứ hai (bước 3–4 A7)
     sai = copy.deepcopy(bang)
     doi = [("DB-FC", "买卖人", "t3_ben_xet", "ben_kia"),     # ca cố ý sai: Trực phù như đối tác (SD-1) dù sách gọi là người mua / bán nhà
            ("DB-HH", "伙", "t3_ben_xet", "khong_xet"),        # ca cố ý sai: người hùn như SD-1 (trung)
@@ -1186,7 +1187,7 @@ _BANG_VAI_B4 = {
     ("MP", "MP-GY", "-", "地乙"): ("thời cuộc, xem kèm (Địa ất)", "khong_ap", "chu", "khong_xet", "trung"),
     ("MP", "XY-HN", "-", "年命 (người đi)"): ("năm sinh người đi", "khach", "khong_ap", "ben_kia", "mong_hop"),
     ("MP", "XY-ZT", "-", "门 (loài vật)"): ("cửa ứng loài vật bị lạc", "khong_ap", "khong_ap", "doi_tuong_cau", "mong_dat"),
-    ("DB", "DB-YZ", "-", "死者"): ("người đã mất (địa bàn cung cửa Tử)", "sach_khong_dinh", "chu", "phe_ta", "mong_hop"),
+    ("DB", "DB-YZ", "-", "死者"): ("người đã mất (địa bàn cung cửa Tử)", "sach_khong_dinh", "chu", "phe_ta", "phe_ta"),   # B4 18/12/2026
     ("DB", "DB-YZ", "-", "生人"): ("người còn sống — con cháu (thiên bàn cung cửa Tử)", "sach_khong_dinh", "khach", "ta", "ta"),
     ("DB", "DB-JS", "主", "日干"): ("bên chủ (can ngày)", "chu", "khong_ap", "ta", "ta"),
     ("DB", "DB-JS", "客", "日干"): ("bên chủ (can ngày)", "chu", "khong_ap", "ben_kia", "doi"),
@@ -1266,9 +1267,10 @@ def test_vai_bang_vai_khong_len_web():
     from cong_cu import lap_cuc_tinh_vai as CTV
     ten_web = {(r["ma_muc"], r["vai"]) for r in _doc(GOC / "quy-tac" / "ten_vai_loi_thuong.csv")}
     vai_ma = CTV.viec_cua_he()
-    assert _sai_vai_len_web(CTV.VAI_BANG_VAI, ten_web, vai_ma) == []
-    assert _sai_vai_len_web(CTV.VAI_BANG_VAI, ten_web | {("DB-YZ", "死者")}, vai_ma) == ["DB-YZ 死者: có trong ten_vai_loi_thuong.csv"]
-    gia = dict(CTV.VAI_BANG_VAI)
+    vb = {k: tuple(x for x in ds if (*k, x[0]) not in CTV.CHUYEN_SANG_MA) for k, ds in CTV.VAI_BANG_VAI.items()}   # A2 / A3 sang mã
+    assert _sai_vai_len_web(vb, ten_web, vai_ma) == []
+    assert _sai_vai_len_web(vb, ten_web | {("DB-YZ", "死者")}, vai_ma) == ["DB-YZ 死者: có trong ten_vai_loi_thuong.csv"]
+    gia = dict(vb)   # hai ca cố ý sai dùng cùng tập đã lọc như ca đúng (Codex vòng 1: khi gộp nhánh mã, 4 vai sang mã)
     gia[("MP", "MP-MS")] = gia[("MP", "MP-MS")] + (("时干", "can giờ"),)   # ca cố ý sai: vai đã có ở mã luận (và trên web)
     assert sorted(_sai_vai_len_web(gia, ten_web, vai_ma)) == ["MP-MS 时干: có trong ten_vai_loi_thuong.csv",
                                                               "MP-MS 时干: là vai của mục ở mã luận"]

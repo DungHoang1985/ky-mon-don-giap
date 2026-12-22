@@ -1,13 +1,14 @@
 # Phép kiểm cần thứ KHÔNG có trong bản xuất (văn bản sách, bản dịch, đáp án trích từ sách, bao-cao/, tài liệu ở gốc kho).
 # CI đọc các dòng bắt đầu bằng -- làm tham số pytest (lớp nhanh). Vẫn chạy trên máy với kho đủ.
 
-# 4 tệp không nạp được (đọc dữ liệu ngay lúc import):
+# 5 tệp không nạp được (đọc dữ liệu ngay lúc import):
 --ignore=tests/test_do_lech_nguyen_ly.py
+--ignore=tests/test_nguyen_ly_buoc34.py
 --ignore=tests/test_nguyen_ly_vai.py
 --ignore=tests/test_so_hoa_vi_du_kncm.py
 --ignore=tests/test_so_hoa_vi_du_tkcm.py
 
-# 38 phép kiểm lẻ:
+# 39 phép kiểm lẻ:
 --deselect=tests/test_bien_the.py::test_bien_the_csv_sinh_lai_duoc
 --deselect=tests/test_ca_that.py::test_do_ca_that_dung_chung_ham_so
 --deselect=tests/test_chu_dia_chi.py::test_cho_giu_lai_co_ghi_chu_trong_ban_dich
@@ -30,6 +31,7 @@
 --deselect=tests/test_huong_dan.py::test_khoa_tra_co_tren_trang
 --deselect=tests/test_l4_duong_ban.py::test_bang_la_ban_chep_cua_tep_da_soat_anh
 --deselect=tests/test_l5_minh_phap.py::test_khoa_tra_co_that_o_trang
+--deselect=tests/test_nl_buoc34_loi.py::test_cx27_chu_lam_quan_theo_anh
 --deselect=tests/test_quet_bat_bien_duong_ban.py::test_bang_that_chi_loi_neu_co_ca_sai
 --deselect=tests/test_sd1.py::test_loai_than_du_phong
 --deselect=tests/test_sd2.py::test_cau_trich_co_trong_sach

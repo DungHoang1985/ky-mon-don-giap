@@ -28,7 +28,17 @@ SACH = "Kỳ Môn Chỉ Quy"
 PHUONG = {1: "Bắc (Khảm)", 2: "Tây Nam (Khôn)", 3: "Đông (Chấn)", 4: "Đông Nam (Tốn)", 6: "Tây Bắc (Càn)", 7: "Tây (Đoài)",
           8: "Đông Bắc (Cấn)", 9: "Nam (Ly)"}
 GIUA = "ở chính giữa bàn (không gắn với hướng nào)"
-TEN_TA = frozenset(("bạn", "bạn (người đuổi theo)"))  # tên lời thường của chính người hỏi (ten_vai_loi_thuong.csv)
+
+
+def la_ta(ten: str) -> bool:
+    """Tên lời thường là chính người hỏi: "bạn", "bạn (…)" (vd «bạn (người nghỉ trọ)», «bạn (thí sinh)»), "… (bạn)"."""
+    return ten == "bạn" or ten.startswith("bạn (") or ten.endswith("(bạn)")
+
+
+# Tên lời thường của chính người hỏi, lấy từ ten_vai_loi_thuong.csv (bảng cuối dòng 13 của 04-diem-can-anh-chon.md, anh Dũng chốt
+# 18/12/2026: nối mọi tên «bạn (…)» đã chốt — DT-SU «bạn (người nghỉ trọ)», DB-FC, DB-MM, DB-KS… — trước đó chỉ «bạn» và
+# «bạn (người đuổi theo)»)
+TEN_TA = frozenset(t for t in TEN_VAI.values() if la_ta(t))
 # Mẫu suy luận của dự án (loại `suy_luan`): mã → tóm tắt. Kiểm toán: bao-cao/kiem-toan-ai/2026-12-09-loi-luan-ll2.
 MAU = {
     "LL-NG-01": "Nghiêng về: gộp nhãn tốt / xấu của các câu sách áp (kế hoạch mục 3.2)",
@@ -39,6 +49,8 @@ MAU = {
     "LL-KA-02c": "Còn câu chính máy chưa tự kiểm được (sách chưa định nghĩa đủ; LL-2 sau kiểm toán)",
     "LL-KA-02d": "Chỉ có câu chưa chắc nghĩa áp (LL-2 sau kiểm toán)",
     "LL-KA-03": "Vai ở Trung cung: không ứng hướng nào (Phi Bàn của engine không gửi cung)",
+    "LL-KA-04": "Hai câu mô tả trái chiều cùng áp, sách không nói câu nào thắng: nói thẳng hai dấu hiệu trái nhau, chưa kết luận "
+                "(C6, anh Dũng chốt 18/12/2026)",
     "LL-TC-01": "Thế cung: cộng điểm trạng thái, cách cục ở cung từng vai chính (kế hoạch mục 3.4)",
     "LL-PH-01": "Câu lợi một phía: quy đổi tốt / xấu theo phía người hỏi (kế hoạch mục 3.1, 3.2)",
     # gợi ý hướng (LL-3, kmdg/goi_y_huong.py; kế hoạch mục 4)
@@ -89,6 +101,14 @@ CAU_HUONG_DAN_NHAP = ", hoặc nhập thêm thông tin như gợi ý"
 # Anh Dũng chọn A (18/12/2026 qua Thủy Còi): câu thuận + câu nghịch cùng áp → câu dặn riêng thay CAU_HUONG_DAN (chỉ giữ một câu dặn)
 CAU_HUONG_DAN_THUAN_NGHICH = ("Lần này sách cho cả dấu hiệu tốt lẫn xấu — nên hỏi lại vào một giờ khác, "
                               "hoặc xem hai dấu hiệu ở phần Vì sao để tự cân")
+# C6 (anh Dũng chốt phương án A 18/12/2026, bao-cao/nguyen-ly-3-truc/04-diem-can-anh-chon.md): hai câu mô tả (nhãn `trung`) trái
+# chiều cùng áp, sách không nói bên nào thắng → Kết quả báo hai dấu hiệu trái chiều, chưa kết luận (thay câu «Sách ghi: …»); phần
+# Vì sao vẫn hiện đủ hai câu. (câu A, câu B) → lời giải thích.
+CAP_TRAI_CHIEU = {
+    ("DT-CT-01", "DT-CT-02"): "Sách cho hai dấu hiệu trái chiều: giấy đòi còn ở gần (báo chậm) nhưng người đi đòi đã ra ngoài "
+                              "(báo gấp) — sách không nói bên nào thắng nên chưa kết luận việc bị đòi gấp hay chậm (hai câu ở "
+                              "phần Vì sao)",
+}
 DAM = re.compile(r"\bdặm\b")
 
 
@@ -230,6 +250,35 @@ NIEN_LOI_PB = ("Nhập năm sinh và ngày sinh của người trong việc (b�
                "điều sách nêu theo năm mệnh / can ngày sinh.")
 
 
+def thu_thieu_sinh(ly: str) -> set:
+    """Các thứ người dùng còn thiếu theo lý do chưa xét V30 (a) (l5_yeu_to.can_nguoi; vai nhiều yếu tố sinh gộp lý do qua
+    l5_yeu_to.vi_tri_nhieu): tập con của {"năm sinh", "ngày sinh"}; lý do khác → rỗng (sửa sau lô kiểm mù 23 điểm, 19/12/2026:
+    trước đó lời luôn ghi «cần năm sinh» dù thiếu ngày sinh; Codex vòng 1: lấy mọi lần, không chỉ lần đầu)."""
+    from .l5_yeu_to import THIEU_SINH
+    if THIEU_SINH not in ly:
+        return set()
+    return set(re.findall(r"chưa nhập (ngày sinh|năm sinh)", ly))
+
+
+def ghep_thieu_sinh(thu: set) -> str:
+    """«năm sinh» / «ngày sinh» / «năm sinh và ngày sinh» theo tập thứ thiếu (rỗng = không rõ → cả hai)."""
+    return " và ".join(x for x in ("năm sinh", "ngày sinh") if x in thu) or "năm sinh và ngày sinh"
+
+
+def ten_thieu_sinh(thu: set) -> str:
+    """Tên lời thường của phần sinh còn thiếu (Phi Bàn, người trong việc), theo tập thứ thiếu của các câu chưa xét."""
+    return f"{ghep_thieu_sinh(thu)} của người trong việc"
+
+
+def nien_loi_pb(thu: set) -> str:
+    """Lời xin nhập (can_nhap_them nien_menh) Phi Bàn theo đúng thứ còn thiếu; thiếu cả hai / không rõ → NIEN_LOI_PB."""
+    theo = {frozenset({"ngày sinh"}): "can ngày sinh", frozenset({"năm sinh"}): "năm mệnh"}.get(frozenset(thu))
+    if not theo:
+        return NIEN_LOI_PB
+    return (f"Nhập {ten_thieu_sinh(thu)} (bạn, hoặc người bệnh, người đi xa… nếu sách xét người đó) để xét điều sách nêu "
+            f"theo {theo}.")
+
+
 def _loai_chua_xet(ly: str) -> str | None:
     """Loại câu chưa xét: 'huong' (chưa nhập hướng, QU-11), 'nien_menh' (chưa nhập năm / ngày sinh của người trong việc — V30 (a),
     sửa 11/12/2026), None (máy chưa tự kiểm được)."""
@@ -365,10 +414,14 @@ class VaoLoiLuan:
     [(mã, lời thường, dẫn)]; the() → thế cung từng vai (dạng the_cung); cb() → cảnh báo toàn bàn (dạng canh_bao_toan_ban);
     dien_cho(câu, nghĩa, gy) → (ý tầng 2, cờ còn lại, lời đã điền); luu_y: (lời mở, [câu]) — câu sách chỉ đúng khi có điều
     kiện người dùng chưa cho biết (vd đi xe / thuyền, LL-5 Dương Bàn): không tính vào nghiêng, tầng 1 nêu riêng một câu lưu ý;
-    nien_loi: lời xin năm sinh (nói rõ của ai); cau_huong(gy, hướng chọn) → câu hướng tầng 1 (None = goi_y_huong.cau_tang_1)."""
+    nien_loi: lời xin năm sinh (nói rõ của ai); cau_huong(gy, hướng chọn) → câu hướng tầng 1 (None = goi_y_huong.cau_tang_1);
+    thieu_cau(câu) → thứ câu "nien_menh" đang thiếu, ghi trong «(cần … mới xét được)» (mặc định "năm sinh"; Phi Bàn theo lý do
+    chưa xét: "ngày sinh" / "năm sinh")."""
 
     def __init__(self, ap, chua_xet, vai_c, cung_vai, ten_vai, cap_cung, giai_cuu, the, cb, dien_cho, luu_y=("", ()),
-                 nien_loi="Nhập năm sinh để xét thêm điều sách nêu theo năm sinh.", cau_huong=None, nien_ten="năm sinh"):
+                 nien_loi="Nhập năm sinh để xét thêm điều sách nêu theo năm sinh.", cau_huong=None, nien_ten="năm sinh",
+                 thieu_cau=None):
+        self.thieu_cau = thieu_cau or (lambda c: "năm sinh")
         self.ap, self.chua_xet, self.vai_c, self.cung_vai, self.ten_vai = ap, chua_xet, vai_c, cung_vai, ten_vai
         self.cap_cung, self.giai_cuu, self.the, self.cb, self.dien_cho = cap_cung, giai_cuu, the, cb, dien_cho
         if nien_ten == "năm sinh":  # SD-4 (S9): nói rõ năm sinh của ai, lấy từ lời xin năm sinh của hệ
@@ -382,14 +435,16 @@ def loi_luan(m, ld, l3, l4, gio: str, ngay: str | None, vai_ta: str | None, gy: 
     """Lời luận một mục Phi Bàn trên bàn đã luận (ld = LuanDoan). vai_ta: '主' / '客' / None (mục có ta_sach thì theo sách).
     gy: goi_y_huong của mục (LL-3; None = không có) → một câu hướng ở tầng 1; huong_chon: cung người dùng chọn (nếu có)."""
     ta = vai_ta or (m.ta_sach[0] if m.ta_sach else None)
+    thieu = {_kh(c): x for c, ly in ld.chua_xet if (x := thu_thieu_sinh(ly))}   # V30 (a): ngày / năm sinh theo lý do từng câu
+    hop = set().union(*thieu.values())   # lời xin nhập: hợp các tập thiếu
     v = VaoLoiLuan(
         ap=ld.ap, chua_xet=[(c, _loai_chua_xet(ly)) for c, ly in ld.chua_xet],
         vai_c=_vai_chinh(m, ld), cung_vai=lambda x: _cung_vai(ld, x), ten_vai=lambda x: _ten_vai(m.ma, x),
         cap_cung=lambda: _cap_cung_cung(m, ld),
         giai_cuu=[(g.ma, GIAI_CUU[g.ma], g.nguon) for g in ld.giai_cuu if g.ma in GIAI_CUU],
         the=lambda: the_cung(ld, m, l3, l4, gio, ngay), cb=lambda: canh_bao_toan_ban(l3, l4),
-        dien_cho=lambda c, nghia, gy_: _dien_cho(m, ld, c, nghia, gy_), nien_loi=NIEN_LOI_PB,
-        nien_ten="ngày sinh (và năm sinh nếu chưa nhập) của người trong việc")
+        dien_cho=lambda c, nghia, gy_: _dien_cho(m, ld, c, nghia, gy_), nien_loi=nien_loi_pb(hop),
+        nien_ten=ten_thieu_sinh(hop), thieu_cau=lambda c: ghep_thieu_sinh(thieu[_kh(c)]) if _kh(c) in thieu else "năm sinh")
     return loi_luan_chung(v, ta, vai_ta, gy, huong_chon)
 
 
@@ -444,6 +499,13 @@ def loi_luan_chung(v: VaoLoiLuan, ta: str | None, vai_ta: str | None, gy: dict |
             nghia += " — bạn ở bên kia nên " + ("có lợi cho bạn" if tc == "cat" else "bất lợi cho bạn")
         nhom[tc][md].append(c)
         vi_sao.append(_y("sach", nghia, c.ma, c.nguon))
+    # C6: cặp câu mô tả trái chiều cùng áp → câu riêng (trai); hai câu đó không vào câu «Sách ghi: …» (trung_ghi), vẫn ở Vì sao
+    ma_trung = {_kh(c) for c in trung}
+    trai = [loi for (a, b), loi in CAP_TRAI_CHIEU.items() if {a, b} <= ma_trung]
+    bo = {k for a_b in CAP_TRAI_CHIEU if set(a_b) <= ma_trung for k in a_b}
+    trung_ghi = [c for c in trung if _kh(c) not in bo]
+    for loi in trai:
+        vi_sao.append(_y("suy_luan", loi, "LL-KA-04"))
     if mot_phia:
         vi_sao.append(_y("suy_luan", "Câu sách lợi cho một bên được tính theo phía bạn: " +
                          TEN_PHIA["主" if ta == "主" else "客"] + (", mặc định theo sách" if not vai_ta else ""),
@@ -485,7 +547,7 @@ def loi_luan_chung(v: VaoLoiLuan, ta: str | None, vai_ta: str | None, gy: dict |
                              c.ma, c.nguon))
         elif loai == "nien_menh":  # LL-5: câu cần năm sinh người dùng chưa nhập (Phi Bàn chưa tách loại này)
             nien.append(c)
-            vi_sao.append(_y("thieu", nghia + " (cần năm sinh mới xét được)", c.ma, c.nguon))
+            vi_sao.append(_y("thieu", nghia + f" (cần {v.thieu_cau(c)} mới xét được)", c.ma, c.nguon))
         elif md == "chinh" and tc0 not in ("trung", "ung_ky") and _kh(c) not in CHUA_CHAC:
             may_chua.append(c)
             vi_sao.append(_y("thieu", nghia + " (máy chưa xét được điều kiện này)", c.ma, c.nguon))
@@ -514,8 +576,10 @@ def loi_luan_chung(v: VaoLoiLuan, ta: str | None, vai_ta: str | None, gy: dict |
     if t and x:
         # Anh Dũng chọn A (18/12/2026 qua Thủy Còi): đặt ngay sau câu thuận + nghịch; thay CAU_HUONG_DAN để chỉ giữ một câu dặn
         tang_1.append((1, CAU_HUONG_DAN_THUAN_NGHICH))
-    if trung and bac == "phu" or trung and ma_ng == "chua_ro":
-        loi = f"Sách ghi: {_nghia(trung)} (chỉ mô tả sự việc, không kết luận tốt hay xấu)"
+    for loi in trai:   # C6: hai dấu hiệu trái chiều luôn lên Kết quả (kể cả khi đã có câu kết luận tốt / xấu)
+        tang_1.append((1 if cau_kl else 0, loi))
+    if trung_ghi and bac == "phu" or trung_ghi and ma_ng == "chua_ro":
+        loi = f"Sách ghi: {_nghia(trung_ghi)} (chỉ mô tả sự việc, không kết luận tốt hay xấu)"
         vi_sao.append(_y("suy_luan", loi, "LL-KA-00"))
         tang_1.append((1 if cau_kl else 0, loi))
     if ung_ky and ma_ng == "chua_ro":

@@ -68,7 +68,9 @@ TRONG_SO_KY_NGHI = 0.5
 
 # Dấu điểm cung theo cực tính (G10: muc_tieu không chấm điểm cung — kẻ trốn mạnh là khó bắt, con nợ mạnh chưa chắc chịu trả; chỉ xét
 # quan hệ với ta). Trọng số vai: vai chính (dung_than của mục) 1, vai phụ 0,5 (G10).
-TRONG_SO_CUNG = {"ta": 1.0, "mong_dat": 1.0, "mong_hop": 1.0, "thuoc": 1.0, "muc_tieu": 0.0, "doi": -1.0}
+TRONG_SO_CUNG = {"ta": 1.0, "mong_dat": 1.0, "mong_hop": 1.0, "thuoc": 1.0, "phe_ta": 1.0, "muc_tieu": 0.0, "doi": -1.0}
+# phe_ta (bước 3–4 B4, anh Dũng chốt 18/12/2026): người cùng phía không phải chính người hỏi — suy diễn xét như thuoc
+CUC_PHE_TA = ("thuoc", "phe_ta")
 TRONG_SO_PHU = 0.5
 
 
@@ -294,11 +296,13 @@ QH_DB = {
 def diem_quan_he(he: str, muc: str, quan: str, cuc: str, ta_vuong: int, a_vuong: int, khach: bool = False) -> tuple | None:
     """(điểm, mã, lời) của quan hệ `quan` (nhìn từ A sang ta) cho vai A cực tính `cuc`; None khi không xét.
     ta_vuong / a_vuong: +1 vượng tướng, -1 hưu tù tử, 0 không rõ. khach: người hỏi ở phía khách (việc đối kháng, Phi Bàn)."""
+    if cuc not in TRONG_SO_CUNG:   # mã cực tính lạ không xét ở mọi quan hệ, kể cả cùng cung (Codex vòng 1 nl-buoc34-ds)
+        return None
     if quan == "cung":
         if he == "DB" and cuc in ("mong_dat", "mong_hop"):   # G2: TKCM tr.in 242 「今日干丙在兑宫临开门」 → mua được
             return 1, "LL-SD-02", "cùng một chỗ với thứ cần đạt / người cần hợp (TKCM tr.in 242)"
         return 0, "LL-SD-02", "hai bên cùng một chỗ"
-    if cuc == "thuoc":       # G10: thuốc / thầy với người hỏi — như người cần hợp
+    if cuc in CUC_PHE_TA:    # G10: thuốc / thầy (và phe ta, B4) với người hỏi — như người cần hợp
         cuc = "mong_hop"
     bang = QH_PB if he == "PB" else QH_DB
     if cuc not in bang[quan]:
@@ -431,15 +435,17 @@ def suy_dien_cung(he: str, muc: str, vai_cung: dict, cuc_tinh: dict, lay_cung, n
                 y.append({"vai": v, "cuc_tinh": ct, "cung": pa, "yeu_to": "quan_he", "diem": r[0], "ma": r[1], "loi": r[2]})
     # thuốc với bệnh (kế hoạch 4.2; G10): khắc bệnh +2, bị bệnh khắc −2, thuốc sinh bệnh −1, bệnh sinh thuốc +1
     for v, ct in cuc_tinh.items():
-        if ct != "thuoc":
+        if ct not in CUC_PHE_TA:
             continue
         for pt in vai_cung.get(v, ()):
             for pb in doi_cung:
                 d = {"a_khac_b": 2, "b_khac_a": -2, "a_sinh_b": -1, "b_sinh_a": 1}.get(quan_he(pt, pb), 0)
                 qh.append((d, w_vai(v)))
-                y.append({"vai": v, "cuc_tinh": "thuoc", "cung": pt, "yeu_to": "quan_he", "diem": d, "ma": "LL-SD-02",
-                          "loi": {2: "thuốc / thầy khắc bệnh", -2: "thuốc / thầy bị bệnh khắc", -1: "thuốc / thầy sinh bệnh",
-                                  1: "bệnh sinh thuốc / thầy", 0: "thuốc / thầy với bệnh không sinh khắc"}[d]})
+                y.append({"vai": v, "cuc_tinh": ct, "cung": pt, "yeu_to": "quan_he", "diem": d, "ma": "LL-SD-02",
+                          "loi": ({2: "thuốc / thầy khắc bệnh", -2: "thuốc / thầy bị bệnh khắc", -1: "thuốc / thầy sinh bệnh",
+                                   1: "bệnh sinh thuốc / thầy", 0: "thuốc / thầy với bệnh không sinh khắc"} if ct == "thuoc" else
+                                  {2: "phe ta khắc đối phương", -2: "phe ta bị đối phương khắc", -1: "phe ta sinh đối phương",
+                                   1: "đối phương sinh phe ta", 0: "phe ta với đối phương không sinh khắc"})[d]})
     sq = sum(w for _, w in qh)
     diem_q = (sum(d * w for d, w in qh) / sq / MAX_QH) if sq else None
     ng, diem = _gop(diem_c, diem_q, duong, am, chan, nguong)
@@ -529,7 +535,7 @@ def suy_dien_mp(kq, ldm, muc: str, phia: str | None = None, nguong: float | None
         qh = []   # (điểm, trọng số)
         if menh is not None and "年命" in vc:
             for v, c in ct.items():
-                if c not in ("mong_dat", "mong_hop", "thuoc") or v == "年命":
+                if c not in ("mong_dat", "mong_hop") + CUC_PHE_TA or v == "年命":
                     continue
                 for p in sorted(vc.get(v, ())):
                     t = diem_truc(quan_he(p, menh), mp_tr8)

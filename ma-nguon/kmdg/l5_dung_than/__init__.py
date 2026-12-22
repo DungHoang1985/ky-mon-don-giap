@@ -22,7 +22,7 @@ from ..l5_chu_khach import ck05, chu_khach, goi_y_phu_su
 from ..co_so import chuoi_on_dinh
 from ..l5_quan_he import DieuKien, danh_gia
 from ..l5_ung_ky import moc_ung_ky
-from ..l5_yeu_to import NguCanh, NguoiHoi
+from ..l5_yeu_to import NguCanh, NguoiHoi, vi_tri_nhieu
 from ..loi import ChuaCoNguon
 from ..to_hop import PHI_BAN_U1B, CauHinh, HeLuanGiai, ghep_ket_luan, kiem_cau_hinh
 # TU_MO, DIEU_KIEN_PHU, GC_32, HUNG_KY: máy luận không dùng, giữ để `from kmdg.l5_dung_than import …` cũ (test) vẫn chạy
@@ -241,7 +241,7 @@ def luan_doan(ban, muc: str, nam: str | None = None, thang: str | None = None, n
     kq = LuanDoan(m.ma, m.ten, NGUON[m.ma], {}, v29=v29)
     for ten, yt in vai.items():
         try:
-            kq.vai[ten] = tuple(v for y in (yt if isinstance(yt, tuple) else (yt,)) for v in nc.vi_tri(y))
+            kq.vai[ten] = vi_tri_nhieu(nc, yt if isinstance(yt, tuple) else (yt,))
         except ChuaCoNguon as e:
             kq.vai[ten] = ()
             nc.bao(f"vai {ten}: {e}")

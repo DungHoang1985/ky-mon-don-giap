@@ -13,6 +13,8 @@ Ba trục (định nghĩa + nguồn ở kế hoạch mục 1):
   3. bên được xét lợi hại (t3), phía người hỏi; chữ 体 / 用 chỉ dùng ở mục DT-QM (CQ tr.pdf 55). Thuộc tính t3_loai_phan (NL-2 A, anh
      Dũng duyệt 11/12/2026): câu phán của mục nói LỢI – HẠI (thắng thua, được mất) hay THÀNH SỰ (bên kia có đến / việc có thành không).
      Ở loại thành sự, "ta sinh bên kia" là kéo bên kia đến, không coi là hao (CQ 占请客 「天乙所乘之宫来生值符之宫者，必来」).
+     Bước 3–4 C4 (anh Dũng chốt A 18/12/2026): nhãn thành sự KHÔNG cho suy chung «ta sinh bên kia = thành» — chiều sinh khắc theo câu
+     sách từng mục (占入山访道 chỉ thầy sinh ta mới thành; 占退役 quan sinh ta là không cho thôi).
 
 Mỗi trục: giá trị · can_cu (loại căn cứ) · nguon (sách + tr.pdf + câu 「」). trang_thai: may_dien (máy điền từ bảng sẵn có) / soat_tay
 (đã đọc câu sách từng giá trị; dữ liệu ở quy-tac/nguyen_ly_soat_tay.json).
@@ -52,7 +54,7 @@ T3 = ("ta", "phe_ta", "ben_kia", "doi_tuong_cau", "trung_gian", "khong_xet")
 T1_CC = ("cau_dinh_vai", "cau_khoa_muc", "chu_giai", "quyet_dinh_du_an", "suy", "ten_muc")
 # chi_cau_dinh_vai: sách có câu định vai nhưng chưa trích câu phán riêng cho vai này
 T3_CC = ("cau_phan", "cau_phan_nguoi_giang", "chi_cau_dinh_vai", "sach_khong_phan", "gan_sd1")
-CUC_T3 = {"ta": "ta", "thuoc": "phe_ta", "mong_hop": "ben_kia", "doi": "ben_kia", "muc_tieu": "ben_kia",
+CUC_T3 = {"ta": "ta", "phe_ta": "phe_ta", "thuoc": "phe_ta", "mong_hop": "ben_kia", "doi": "ben_kia", "muc_tieu": "ben_kia",
           "mong_dat": "doi_tuong_cau", "trong_tai": "trung_gian", "trung": "khong_xet"}
 # Loại câu phán (NL-2 A): loi_hai · thanh_su · chua_xet (máy chưa xét; mục khác xét ở bước 2 khi soát lô).
 LOAI_PHAN = ("loi_hai", "thanh_su", "chua_xet")

@@ -40,6 +40,9 @@ THANG_33 = {("DT-VB", "DT-VB-余囚地", "DT-VB-余败"), ("DT-VC", "DT-VC-丙�
     ("DT-VC", "DT-VC-庚符不用", "DT-VC-" + b) for b in ("龙首", "鸟穴", "鸟穴-生", "丙甲", "甲丙")}
 # SD-1 (10/12/2026): DT-QC-07 「再有凶神凶格相并者，必不得财」 mở theo L5-SD-05, bậc nặng đứng cuối mục thắng câu được tiền (như DT-LY-03)
 THANG_SD1 = {("DT-QC", "DT-QC-07", "DT-QC-" + b) for b in ("02", "03", "05")}
+# A2 nl-buoc34-loi: DT-ZR-05 (vượng + cách tốt mà can năm, cung chi tháng không sinh cửa Khai) thắng DT-ZR-01 khi cùng áp
+# (CQ tr.pdf 49; anh Dũng chốt phương án A 18/12/2026); kiểm số bàn ở test_nl_buoc34_loi.py::test_a2_zr05_thang_zr01
+THANG_A2 = {("DT-ZR", "DT-ZR-05", "DT-ZR-01")}
 KET_HOP_33 = {("DT-VB", "DT-VB-" + a, "DT-VB-" + b) for a, b in (
     ("余吉", "翻败"), ("余旺地", "翻败"), ("吉门", "翻败"), ("翻吉", "阴死"), ("阴符", "阴死"), ("阴白", "死不死"), ("死", "死不死"),
     ("阴死", "死不死"))} | {("DT-VC", "DT-VC-" + a, "DT-VC-" + b) for a, b in (
@@ -161,14 +164,14 @@ def test_khai_khop_trang_thai():
     kh = khai()
     ut = {(m.ma, a, b) for m in MUC.values() for a, b, _ in m.uu_tien}
     kp = {(m.ma, a, b) for m in MUC.values() for a, b, _ in m.ket_hop}
-    assert ut == set(THANG) | THANG_33 | THANG_SD1 and kp == KET_HOP | KET_HOP_33
+    assert ut == set(THANG) | THANG_33 | THANG_SD1 | THANG_A2 and kp == KET_HOP | KET_HOP_33
     for (mm, a, b), (tt, gc) in kh.items():
         cap = {(mm, a, b), (mm, b, a)}
         if tt == "uu_tien":
             assert cap & ut, (a, b)
         if tt == "ket_hop":
             assert cap & kp, (a, b)
-        if tt in ("uu_tien", "ket_hop") and cap & (THANG_33 | KET_HOP_33 | THANG_SD1):  # quyển 33, SD-1: câu sách kèm trang
+        if tt in ("uu_tien", "ket_hop") and cap & (THANG_33 | KET_HOP_33 | THANG_SD1 | THANG_A2):  # quyển 33, SD-1, A2: câu sách kèm trang
             assert "tr.pdf" in gc, (a, b)
         elif tt in ("uu_tien", "ket_hop", "khong_nguoc") and cap & (ut | kp | KHONG_NGUOC):
             assert "L-2b 08/11/2026" in gc, (a, b)

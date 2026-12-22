@@ -286,7 +286,8 @@ def test_ka02c_con_cau_may_chua_kiem():
     assert ll["nghieng"] == "chua_ro" and ll["tam_thoi"] is True
     # 11/12/2026 (V30 theo chữ sách): DT-WV ghi 「年命日干」 → chưa nhập ngày sinh thì thiếu đầu vào, xếp trước LL-KA-02c (quy ước kiểm
     # toán 09/12 điểm 11); 2 câu máy chưa kiểm vẫn ở tầng 2.
-    assert ll["ket_qua"][0] == "Chưa đủ thông tin để kết luận; hãy nhập ngày sinh (và năm sinh nếu chưa nhập) của người trong việc."
+    # 19/12/2026 (sau lô kiểm mù 23 điểm, DOI_CHIEU.md nhóm 2): lý do chưa xét chỉ thiếu ngày sinh → chỉ xin ngày sinh
+    assert ll["ket_qua"][0] == "Chưa đủ thông tin để kết luận; hãy nhập ngày sinh của người trong việc."
     assert sum(y["loai"] == "thieu" and "máy chưa xét được" in y["loi"] for y in ll["vi_sao"]) == 2
 
 

@@ -5,6 +5,14 @@ Tách nguyên văn khỏi l5_dung_than.py 05/12/2026 (Đợt 3 audit); thứ t�
 from .kieu import (AM_TINH, C, CHT, DUONG_TINH, H, HUNG_TG, K, KH_CAT_HUNG, KH_HAI_PHAN, L2B, Muc, PHAN_DA, QU13, SD1,
                    THAN_CR, UT_KHONG)
 
+# Cặp DT-ZR-01 「必升」 / DT-ZR-05 「亦不升也」 (CQ tr.pdf 49) cùng áp 80 / 1.080 bàn quét. Anh Dũng chốt 18/12/2026 (phương án A,
+# qua điều phối): DT-ZR-05 thắng (L5-QU-15: câu sau nói riêng ca «vượng + cách tốt» mà can năm, chi tháng không sinh). Hằng còn giữ
+# cách kia ("ket_hop" = giữ cả hai câu, lời luận thuận + nghịch) để đổi một chỗ nếu cần.
+CAP_ZR_01_05 = "uu_tien"
+A2_CHI = ("A2 đổi từ can tháng sang chi tháng 18/12/2026 sau kiểm mù (Thủy Còi quyết theo quyền anh Dũng giao: mục "
+          "占降调 kề bên dùng chữ riêng 「月干」)")
+_LY_ZR = ("cửa Khai vượng, được tam kỳ, có cách tốt (câu «chắc thăng») mà cả can năm lẫn cung chi tháng không sinh cửa Khai (câu «cũng "
+          "không thăng»): CQ tr.pdf 49 nói câu sau sau câu trước, không nói câu nào thắng")
 DS = [
     Muc("DT-TJ", "占投军", 46, {"武士": "sao:冲", "主帅": "值符"}, (
         C("DT-TJ-01", [("sinh", "主帅", "武士")], "一见即投合", "值符宫生天冲宫", 46),
@@ -53,26 +61,38 @@ DS = [
     ), "以值符所落之宫为主六庚所落之宫为客", chu_khach=("主", "客"), dung_than=("主", "客"),
         ghi_chu="六庚 lấy thiên bàn: ví dụ của sách 「天柱为值符，上带六庚」"),
 
-    Muc("DT-WV", "占文武升迁", 49, {"门": "mon:开", "年命": "nguoi:日干", "太岁": "tru:年", "值符": "值符"}, (
+    Muc("DT-WV", "占文武升迁", 49, {"门": "mon:开", "年命": "nguoi:日干", "太岁": "tru:年", "值符": "值符", "月建": "chi_tru:月"}, (
         C("DT-WV-01", [("dac_ky", "门"), ("vuong", "门"), ("sinh", "门", "年命")], "必升",
           "二门乘三奇再得旺相生其年命日干者必升", 49),
         C("DT-WV-02", [("sinh", "太岁", "年命")], "必系天子特旨", "太岁来生年命日干者", 49),
         C("DT-WV-03", [("sinh", "值符", "年命")], "上司保举", "值符来生者上司保举", 49),
-        C("DT-WV-04", [(CHT, "月建: sách không nói lấy can hay chi tháng; chi không có vị trí trên bàn Phi Bàn")],
-          "部臣保举", "部臣保举", 49),
+        C("DT-WV-04", [("sinh", "月建", "年命"), ("sinh", "月建", "mon:开")], "部臣保举", "部臣保举", 49,
+          "「月建来生年命日干及开门者」: cung mang chi tháng (月建 = nguyệt kiến, cung cố định của chi, L0-LP-06) sinh cung 年命日干 "
+          "và sinh cung cửa Khai (chữ sách 「开门」, không theo 门 văn / võ). Lập câu: anh Dũng chốt A2 phương án A 18/12/2026 "
+          "(04-diem-can-anh-chon.md); " + A2_CHI + ". Trước 18/12/2026: ChuaHoTro (sách không nói can hay chi tháng)"),
         C("DT-WV-05", [("vuong", "门"), ("tuong_sinh", "门", "年命")], "升之必速", "开门再得旺相相生升之必速", 49),
         C("DT-WV-06", [(CHT, "「得门」, 「得奇」: sách không nói của yếu tố nào")], "亦升", "得门不得奇亦升", 49),
         C("DT-WV-07", [(CHT, "「得奇」, 「得门」: sách không nói của yếu tố nào")], "只加衔，不升", "得奇不得门只加衔不升", 49),
     ), "文官看开门武官看杜门", vai_theo_viec=(("武官", "门", "mon:杜"),), dung_than=("门", "年命")),
 
-    Muc("DT-ZR", "占在任升迁", 49, {"开": "mon:开"}, (
+    Muc("DT-ZR", "占在任升迁", 49, {"开": "mon:开", "岁干": "tru:年", "月建": "chi_tru:月"}, (
         C("DT-ZR-01", [("cung_vuong", "开"), ("dac_ky", "开"), ("cat_cach", "开")], "必升", "再得三奇合吉格必升", 49,
           "「生旺宫」: vượng suy của cung (tôi tự chọn)"),
-        C("DT-ZR-02", [(CHT, "月建 như DT-WV-04 (「乘吉神」 nay có nghĩa theo L5-SD-05, câu vẫn kẹt ở 月建)")], "定然高擢",
-          "定然高擢", 49),
+        C("DT-ZR-02", [("ton_tai", "岁干", [("than_xep", "岁干", "cat"), ("sinh", "岁干", "开")]),
+                       ("ton_tai", "月建", [("than_xep", "月建", "cat"), ("sinh", "月建", "开")])], "定然高擢", "定然高擢", 49,
+          "「再遇岁干、月建，乘吉神来生」: can năm (một cung của nó) và cung mang chi tháng (月建 = nguyệt kiến như DT-WV-04), mỗi "
+          "cái có thần tốt (L5-SD-05) và sinh cung cửa Khai (cả hai; anh Dũng chốt A2 phương án A 18/12/2026; " + A2_CHI + "). "
+          "Trước 18/12/2026: ChuaHoTro"),
         C("DT-ZR-03", [("cat_cach", "开"), (K, ("cung_vuong", "开"))], "亦不升也", "其有吉格而不旺相", 49),
         C("DT-ZR-04", [("cung_vuong", "开"), (K, ("cat_cach", "开"))], "亦不升也", "或旺相而无吉格", 49),
-    ), "当以开门决之", dung_than=("开",)),
+        C("DT-ZR-05", [("cung_vuong", "开"), ("cat_cach", "开"), (K, ("sinh", "岁干", "开")), (K, ("sinh", "月建", "开"))],
+          "亦不升也", "及旺相吉格而岁干月建不来生", 49,
+          "「及旺相吉格而岁干、月建不来生，亦不升也」: cung cửa Khai vượng và có cách tốt mà cả can năm lẫn cung chi tháng (月建) đều "
+          "không sinh cung cửa Khai (vế phủ định của DT-ZR-02; anh Dũng chốt A2 phương án A 18/12/2026; " + A2_CHI + ")"),
+    ), "当以开门决之", dung_than=("开",),
+        cap_nguoc=(("DT-ZR-01", "DT-ZR-05", CAP_ZR_01_05, "A2 18/12/2026: " + _LY_ZR),),
+        ket_hop=(("DT-ZR-01", "DT-ZR-05", _LY_ZR),) if CAP_ZR_01_05 == "ket_hop" else (),
+        uu_tien=(("DT-ZR-05", "DT-ZR-01", _LY_ZR + " — câu sau thắng (anh Dũng chốt A 18/12/2026)"),) if CAP_ZR_01_05 == "uu_tien" else ()),
 
     Muc("DT-QG", "占求官", 49, {"开": "mon:开", "年命": "nguoi:日干"}, (
         C("DT-QG-01", [("sinh", "开", "年命"), ("ky_mon_cat_cach", "开")], "得官必速",

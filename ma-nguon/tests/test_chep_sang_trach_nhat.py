@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Test công cụ chép engine sang web Nhật trạch (kế hoạch ghép web G1.1, 07/12/2026). Chạy trên hai kho git giả trong tmp_path,
-không đụng D:\\nhat-trach-dai-quai. Mỗi phép kiểm có ca cố ý sai phải trượt."""
+không đụng kho web thật. Mỗi phép kiểm có ca cố ý sai phải trượt."""
 import json
 import os
 import subprocess

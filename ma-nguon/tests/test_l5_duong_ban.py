@@ -81,8 +81,10 @@ def test_nguon_khop_bang_quy_tac():
 
 def test_dong_phi_ban_cua_bang_l5_con_nguyen():
     cu = [r for r in BANG_L5 if not r["ma"].startswith(("L5D-", "L5M-"))]
-    assert len(cu) == 1652 and all(r["phai"] == "Phi Bàn" for r in cu)   # 1.647 + 5 dòng L5-SD (SD-1, 10/12/2026)
-    assert [r["ma"] for r in BANG_L5][:1652] == [r["ma"] for r in cu]   # dòng Dương Bàn, Minh Pháp nối sau, không chen vào
+    # 1.647 + 5 dòng L5-SD (SD-1, 10/12/2026) + 3 câu DT-ZR-05, DT-HH-05, DT-HH-06 (A2, A3 bước 3–4, anh Dũng chốt phương án A 18/12/2026; đo độc lập
+    # bao-cao/pr-may/nl-buoc34-loi-do-ky-vong/do_bang_l5.py)
+    assert len(cu) == 1655 and all(r["phai"] == "Phi Bàn" for r in cu)
+    assert [r["ma"] for r in BANG_L5][:1655] == [r["ma"] for r in cu]   # dòng Dương Bàn, Minh Pháp nối sau, không chen vào
 
 
 def test_tkcm_dung_truoc_kncm_trong_moi_chu_de():

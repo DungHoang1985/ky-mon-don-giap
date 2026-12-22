@@ -1,6 +1,6 @@
 """Đọc sách bằng tín dụng API (Batch, giảm 50%); hết tín dụng thì phiên Claude Code làm tiếp.
 
-Theo mẫu nguon_ai.py (D:\\he-thong-phap-ly-bds\\cong-cu-ai) và claude_review.py (D:\\EA-SMC\\Tools).
+Theo mẫu công cụ gọi API của các dự án khác (nguon_ai.py, claude_review.py).
 Kết quả API chỉ là bản nháp: phiên chính soát lại trước khi đưa vào quy-tac/.
 
     python doc_sach_api.py kiem-khoa
@@ -36,7 +36,7 @@ BIEN_KHOA = "KY_MON_KHOA_API"
 TEP_KHOA = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "ky-mon-don-giap" / "khoa-anthropic.txt"
 
 MODEL = "claude-opus-5-5"
-EFFORT = "medium"  # bài học EA-SMC: effort high đốt hết token vào thinking
+EFFORT = "medium"  # bài học dự án khác: effort high đốt hết token vào thinking
 EFFORT_THEO_VIEC = {"dich": "low"}  # đo 04/11: dịch ở low rẻ hơn ~37%, bản dịch tương đương medium
 MAX_TOKENS = 64000
 BANG_GIA = {"claude-opus-5-5": (4.0, 20.0)}  # USD / triệu token, skill claude-api 2026-10-06; lô giảm 50%

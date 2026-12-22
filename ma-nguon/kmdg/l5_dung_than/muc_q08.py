@@ -4,6 +4,9 @@ Tách nguyên văn khỏi l5_dung_than.py 05/12/2026 (Đợt 3 audit); thứ t�
 """
 from .kieu import C, CHT, H, HUNG_TG, JUE, K, KH_HAI_PHAN, L2B, Muc, Q8, SD1, UT_KHONG
 
+# A3 (anh Dũng chốt phương án A 18/12/2026, bao-cao/nguyen-ly-3-truc/04-diem-can-anh-chon.md): câu chốt của mục 占合伙求财
+A3_HH = ("「再以生门之生我、不生我详之，百不失一」 (lại lấy cửa Sinh sinh ta hay không sinh ta mà xét kỹ, trăm lần không sai một): "
+         "cung cửa Sinh sinh / không sinh cung 日干 (我). Trước 18/12/2026 không lập câu (không có lời đoán riêng)")
 DS = [
     # ===================== L5b quyển 8 (tr.pdf 55–57), chữ theo ảnh 06/11/2026 =====================
     Muc("DT-QM", "占求财谋望", 55, {"体": "cung_tai:mon:生", "门": "mon:生", "星": "sao_tai:mon:生",
@@ -75,7 +78,7 @@ DS = [
     ), "以甲子戊为资本生门为利息", dot=Q8, dung_than=("资本", "利息"),
         ghi_chu="甲子戊 lấy thiên bàn như DT-QC (「天盘甲子戊」, tôi tự chọn)"),
 
-    Muc("DT-HH", "占合伙求财", 55, {"我": "tru:日", "伙": "tru:时"}, (
+    Muc("DT-HH", "占合伙求财", 55, {"我": "tru:日", "伙": "tru:时", "生门": "mon:生"}, (
         C("DT-HH-01", [("ton_tai", "伙", [("ky_mon_cat_cach", "伙"), ("sinh", "伙", "我")])], "则伙有益于我", "则伙有益于我",
           55, "cùng một cung của 时干 (thiên / ám / địa) có 奇门吉格 và sinh cung 日干"),
         C("DT-HH-02", [("ton_tai", "我", [("ky_mon_cat_cach", "我"), ("sinh", "我", "伙")])], "则有益于他", "则有益于他", 55,
@@ -83,9 +86,11 @@ DS = [
         C("DT-HH-03", [("bi_hoa", "我", "伙")], "主合伙公平，各无猜忌", "主合伙公平", 55),
         C("DT-HH-04", [("ton_tai", "伙", [*HUNG_TG("伙"), ("khac", "伙", "我")])], "不利", "来克日干宫者不利", 55,
           "ảnh 「乘凶神凶格」 (OCR 乘神凶格); cùng một cung của 时干 có 凶神凶格 và khắc cung 日干 (như DT-HH-01); " + SD1),
+        C("DT-HH-05", [("sinh", "生门", "我")], "生门之生我", "再以生门之生我", 55, A3_HH),
+        C("DT-HH-06", [(K, ("sinh", "生门", "我"))], "生门不生我", "不生我详之", 55,
+          A3_HH + "; nhãn mô tả trung tính, không kết luận (anh Dũng chốt B 18/12/2026)"),
     ), "时干落宫为伙计", dot=Q8, dung_than=("我", "伙"),
-        ghi_chu="日干 = 年命日干 theo V30; 「再以生门之生我、不生我详之，百不失一」: không có lời đoán riêng → không lập câu "
-                "(tôi tự chọn, như 「余仿此」 QU-12)"),
+        ghi_chu="日干 = 年命日干 theo V30; 生门 = nguồn lợi (cửa Sinh), câu DT-HH-05 / 06 (A3)"),
 
     Muc("DT-KD", "占开店肆", 56, {"开": "mon:开", "日干": "tru:日"}, (
         C("DT-KD-01", [("vuong", "开"), ("ky_mon_cat_cach", "开"), ("sinh", "开", "日干")], "大吉", "来生日干之落宫者大吉", 56,

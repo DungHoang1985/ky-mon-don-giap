@@ -46,7 +46,7 @@ def test_b5_so_muc_quyen8():
     assert sorted(m.ten for m in Q8) == sorted(TIEU_DE_Q8) and len(Q8) == 13
     assert not [m for m in MUC.values() if m.dot != "L5b-8" and 55 <= m.trang <= 57]
     assert all(55 <= m.trang <= 57 and all(55 <= c.trang <= 57 for c in m.cau) for m in Q8)
-    assert len(CAU8) == 78
+    assert len(CAU8) == 80   # +DT-HH-05, DT-HH-06 (A3, anh Dũng chốt 18/12/2026)
 
 
 # ---- B1: bảng quy tắc ----
@@ -155,7 +155,8 @@ THIEU_KHONG_CO = {
     # thiếu duy nhất trên 1.080 bàn (đo máy, test_b2)
     ("DT-MY-05", 0), ("DT-MY-05", 2),
 }
-TY_LE = (77, 78, 102, 114)  # SD-1 10/12/2026: +8 câu nhóm C (QM-05/06, QC-07, MY-03/05, HH-04, KD-04, TQ-05); trước: (69, 70, 88, 98); sửa L-2 08/11/2026: thiếu-1 89 → 88 (DT-KD-02 điều kiện 1, xem trên)
+# A3 nl-buoc34-loi (anh Dũng chốt 18/12/2026): +DT-HH-05, DT-HH-06; trước: (77, 78, 102, 114); đo độc lập bao-cao/pr-may/nl-buoc34-loi-do-ky-vong/
+TY_LE = (79, 80, 104, 116)  # SD-1 10/12/2026: +8 câu nhóm C (QM-05/06, QC-07, MY-03/05, HH-04, KD-04, TQ-05); trước: (69, 70, 88, 98); sửa L-2 08/11/2026: thiếu-1 89 → 88 (DT-KD-02 điều kiện 1, xem trên)
 
 
 @pytest.mark.slow

@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """Chép engine kmdg sang web Nhật trạch (kế hoạch ghép web G1, 07/12/2026; ke-hoach/KE_HOACH_GHEP_WEB.md mục G1).
 
-    python cong_cu/chep_sang_trach_nhat.py --dich D:\\nhat-trach-dai-quai          # chép
-    python cong_cu/chep_sang_trach_nhat.py --dich D:\\nhat-trach-dai-quai --thu    # chỉ in việc sẽ làm, không ghi gì
-    python cong_cu/chep_sang_trach_nhat.py --dich D:\\nhat-trach-dai-quai --kiem   # báo lệch giữa bản chép và nguồn
+    python cong_cu/chep_sang_trach_nhat.py --dich E:\\kho-web          # chép
+    python cong_cu/chep_sang_trach_nhat.py --dich E:\\kho-web --thu    # chỉ in việc sẽ làm, không ghi gì
+    python cong_cu/chep_sang_trach_nhat.py --dich E:\\kho-web --kiem   # báo lệch giữa bản chép và nguồn
 
 Chép:
 - mọi tệp kmdg/**/*.py (bỏ __pycache__) sang <dich>/kmdg/, đọc / ghi byte (giữ nguyên xuống dòng, mã hóa);
@@ -232,7 +232,7 @@ def _in_utf8() -> None:
 def main(argv=None) -> int:
     _in_utf8()
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--dich", required=True, type=Path, help="thư mục kho web Nhật trạch, vd D:\\nhat-trach-dai-quai")
+    ap.add_argument("--dich", required=True, type=Path, help="thư mục kho web Nhật trạch, vd E:\\kho-web")
     ap.add_argument("--thu", action="store_true", help="chỉ in việc sẽ làm")
     ap.add_argument("--kiem", action="store_true", help="chỉ so bản chép với nguồn")
     a = ap.parse_args(argv)

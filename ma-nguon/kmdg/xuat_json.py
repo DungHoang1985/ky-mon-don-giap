@@ -58,7 +58,7 @@ from .chuyen_ban import KetQuaChuyenBan
 from .duong_ban import LuanDoanDB
 from .duong_ban import luan_doan_tu_thoi_diem as _luan_doan_cb
 from .duong_ban import luan_doan_muc_tu_thoi_diem as _luan_doan_muc_cb
-from .l5_duong_ban_dung_than import MUC as MUC_DB_CB, SU_VIEC_DB, ma_vai as ma_vai_cb
+from .l5_duong_ban_dung_than import MUC as MUC_DB_CB, NGUOI_HOI_DB, SU_VIEC_DB, ma_vai as ma_vai_cb
 from .l3_duong_ban import trang_thai as trang_thai_db
 from .l4_duong_ban import cach_cuc as cach_cuc_db
 from .chuyen_ban import lap_ban_tu_thoi_diem as _lap_chuyen_ban
@@ -762,8 +762,21 @@ def muc_chuyen_ban_json() -> list:
                    "che_do_huong": CHE_DO_HUONG.get(m.ma, "khong"), "can_nhap_huong": bool(vai_huong_db(m)),
                    "can_nhap_vai_ta": any(NHAN_CAU[c.ma][1] != "chung" for c in m.cau), **_co_hon_nhan(m.ma),
                    # 17/12/2026 (E-e câu 4 A): điều người dùng cho biết về loại việc — [{ma, loi}], rỗng khi mục không dùng
-                   "su_viec": [{"ma": k, "loi": v} for k, v in SU_VIEC_DB.get(m.ma, {}).items()]})
+                   "su_viec": [{"ma": k, "loi": v} for k, v in SU_VIEC_DB.get(m.ma, {}).items()],
+                   # 18/12/2026 (C1, anh Dũng chốt A): «ai là người hỏi» — chỉ mục có (DB-KS); mỗi lựa chọn gửi lại bằng vai_chon
+                   **_nguoi_hoi(m.ma, n)})
     return ra
+
+
+def _nguoi_hoi(ma: str, n: dict) -> dict:
+    """Khóa tùy chọn `nguoi_hoi` = {hoi, chon: [{ma, loi, vai_chon: {vai: [yếu tố]}, nhan_nam_sinh, mac_dinh}], nguon}; mục không có
+    thì không có khóa (C1, 18/12/2026)."""
+    nh = NGUOI_HOI_DB.get(ma)
+    if not nh:
+        return {}
+    return {"nguoi_hoi": {"hoi": nh["hoi"], "nguon": n, "chon": [
+        {"ma": c["ma"], "loi": c["loi"], "vai_chon": {k: list(v) for k, v in c["vai_chon"].items()},
+         "nhan_nam_sinh": c["nhan_nam_sinh"], "mac_dinh": i == 0} for i, c in enumerate(nh["chon"])]}}
 
 
 def _dk_cb(d) -> dict:

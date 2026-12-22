@@ -33,6 +33,7 @@ from dataclasses import dataclass
 
 from .co_so import CAT_MON, HANH_CHI, HANH_CUNG, KHAC, SINH, TAM_KY, doi_xung, xep_tap
 from .l3_trang_thai import cung_khong, nhap_mo, vuong_suy
+from .l5_yeu_to import vi_tri_nhieu
 from .loi import ChuaCoNguon
 
 HL_KY = {"忌奇墓刑迫", "忌迫墓"}  # tên hiệu lực L4 của cửu độn, ngũ giả (l4_cach_cuc.TEN_HIEU_LUC)
@@ -103,7 +104,8 @@ def noi_ngoai(cung: int, don: str) -> str | None:
 def _vt(nc, A):
     """A là một yếu tố (chuỗi) hoặc danh sách yếu tố (vai gồm nhiều yếu tố)."""
     if isinstance(A, (list, tuple)):
-        return tuple(v for a in A for v in nc.vi_tri(a))
+        # thu đủ yếu tố sinh còn thiếu (DT-CY), không dừng ở yếu tố đầu
+        return vi_tri_nhieu(nc, A)
     return nc.vi_tri(A)
 
 

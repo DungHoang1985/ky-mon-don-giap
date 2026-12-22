@@ -107,7 +107,9 @@ def test_t3_ty_le_kiem_tren_ban_that():
     # phản ngâm cả bàn (L4-HC-24: 0/1.080) → kiểm bằng điều kiện dựng tay
     assert set(c.ma for _, c in xet) - set(co_du) == {"DT-CR-03-甲", "DT-SW-02", "DT-TJ-06"}
     # +1 câu DT-BJ-12 (chú 臞仙 tr.pdf 60, anh Dũng duyệt thêm vào mục L5a 占病吉凶 ở L5b quyển 9, 06/11/2026)
-    assert (len(co_du), len(xet)) == (126, 129) and (thieu1, tong_thieu1) == (166, 171)  # SD-1: +BE-03, BJ-09, YS-07
+    # A2 nl-buoc34-loi (anh Dũng chốt A 18/12/2026; 月建 = chi tháng, Thủy Còi quyết 18/12/2026): +DT-WV-04, DT-ZR-02 (hết
+    # ChuaHoTro), DT-ZR-05 mới; trước: (126, 129), (166, 171). Đo độc lập: bao-cao/pr-may/nl-buoc34-loi-do-ky-vong/
+    assert (len(co_du), len(xet)) == (129, 132) and (thieu1, tong_thieu1) == (174, 179)  # SD-1: +BE-03, BJ-09, YS-07
     assert tong["ap"] > 0 and tong["khong_ap"] > 0
 
 
@@ -192,8 +194,9 @@ def test_t8_luan_doan_khong_co_diem_tong():
 
 
 # ---- T9: chỗ sách chưa đủ chữ ----
-CHT_KY_VONG = {"DT-WV-04", "DT-WV-06", "DT-WV-07", "DT-ZR-02", "DT-CR-04", "DT-CR-06", "DT-BE-05",
-               "DT-BJ-10", "DT-KC-13", "DT-SW-04", "DT-SW-05"}   # SD-1 (10/12/2026) mở DT-BE-03, DT-BJ-09, DT-YS-07 (L5-SD-05)
+CHT_KY_VONG = {"DT-WV-06", "DT-WV-07", "DT-CR-04", "DT-CR-06", "DT-BE-05",
+               "DT-BJ-10", "DT-KC-13", "DT-SW-04", "DT-SW-05"}   # SD-1 (10/12/2026) mở DT-BE-03, DT-BJ-09, DT-YS-07 (L5-SD-05);
+# A2 (anh Dũng chốt A 18/12/2026; 月建 = nguyệt kiến = chi tháng, Thủy Còi quyết 18/12/2026 sau kiểm mù) mở DT-WV-04, DT-ZR-02
 
 
 def test_t9_danh_sach_chua_ho_tro():

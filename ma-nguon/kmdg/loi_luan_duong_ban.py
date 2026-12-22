@@ -27,14 +27,16 @@ from .co_so import doi_xung
 from .goi_y_huong import HUONG_8, TOI_DA_HANG_DAU, XEP_LOI, _xep_bac_1
 from .hon_nhan_hai_ben import doi_loi, phia_loi
 from .loi_luan import (GIAI_THICH_TOAN_BAN, GIUA, PHAN_BAN, PHAN_CUA, PHUONG, VUONG_5, VaoLoiLuan, _cham, _ghep_ten,
-                       _y, loi_cach, loi_khong, loi_luan_chung, loi_vuong, tach_ten_sach)
+                       _y, la_ta, loi_cach, loi_khong, loi_luan_chung, loi_vuong, tach_ten_sach)
 from .l5_duong_ban_muc_4b import PHUONG as VAI_PHUONG
 from .nhan_cau_bang import CHE_DO_HUONG, CHO_DIEN, NHAN_CAU, TEN_VAI
 from .ten_viet import TEN_TRANG_THAI_VIET, viet
 
 VUONG_DB = VUONG_5   # vượng suy cung Dương Bàn theo tháng: 旺相休囚死 (L3D-VS-01)
 # Vai đổi người theo phương án chọn: (mục, vai, yếu tố) → tên lời thường (bảng LL-1 chỉ có tên theo phương án mặc định)
-TEN_VAI_CHON = {("DB-CX", "本人", ("月干",)): "người đi xa (người khác, không phải bạn)"}
+TEN_VAI_CHON = {("DB-CX", "本人", ("月干",)): "người đi xa (người khác, không phải bạn)",
+                # C1 (anh Dũng chốt 18/12/2026): cha mẹ hỏi cho con → can giờ là thí sinh, không phải chính người hỏi
+                ("DB-KS", "考生", ("时干",)): "con (thí sinh)"}
 # Lời 「但…则不碍事」 của câu (ngoại lệ, kiểm toán LL-5 điểm 11): điều kiện miễn đã có sẵn trên bàn → câu chính không tính vào
 # nghiêng, thay bằng câu ghép (nhãn riêng) nói cả hai vế; không dùng "Có cách hóa giải" (nghe như việc người dùng phải làm).
 NGOAI_LE_DB = {"L5D-HT-12": ("L5D-HT-11", ("cat", "chung", "chinh",
@@ -77,17 +79,14 @@ def ten_vai(m, vai: dict, v: str) -> str:
 
 def ten_nam_sinh(m, vai: dict) -> str:
     """Lời xin năm sinh nói rõ của ai (kiểm toán điểm 10.1): tên vai mang 年命 của mục."""
+    if m.ma == "DB-KS" and tuple(vai.get("考生", ())) == ("时干",):   # C1: cha mẹ hỏi cho con — năm sinh của con
+        return "Nhập năm sinh của con (thí sinh, không phải năm sinh cha mẹ) để xét thêm điều sách nêu theo năm sinh."
     ten = [ten_vai(m, vai, t) for t, yt in vai.items() if "年命" in yt]
     ai = next((t for t in ten if "bạn" not in t), None)
     if ai:
         ai = ai.replace("năm sinh của ", "").replace("bản mệnh của ", "")
         return f"Nhập năm sinh của {ai} để xét thêm điều sách nêu theo năm sinh."
     return "Nhập năm sinh của bạn để xét thêm điều sách nêu theo năm sinh."
-
-
-def la_ta(ten: str) -> bool:
-    """Tên lời thường là chính người hỏi ("bạn", "bạn (thí sinh)", "người đi vay (bạn)")."""
-    return ten == "bạn" or ten.startswith("bạn (") or ten.endswith("(bạn)")
 
 
 def _chuoi(x):
@@ -113,12 +112,26 @@ def _loai_thieu(c, vai: dict, vi_tri: dict, nam_menh) -> set:
     return ra
 
 
-def _cau_ap(m, kq, vai_ta=None):
+def ten_chu_ngu(m, vai: dict) -> str | None:
+    """Vai mặc định là chính người hỏi (tên «bạn (…)», LL-1) mà lựa chọn của người dùng đổi sang người khác (TEN_VAI_CHON, vd C1
+    DB-KS cha mẹ hỏi → «con (thí sinh)»): tên người ấy — câu sách có chủ ngữ «Bạn» nói về người ấy. None = người hỏi là chủ ngữ."""
+    for (ma, v, yt), ten in TEN_VAI_CHON.items():
+        if ma == m.ma and tuple(vai.get(v, ())) == yt and la_ta(TEN_VAI.get((ma, v), "")) and not la_ta(ten):
+            return ten
+    return None
+
+
+def _cau_ap(m, kq, vai_ta=None, vai: dict | None = None):
     """Đối tượng câu cho lõi lời luận: .ma, .nguon (chuỗi dẫn sách + trang). Mục hôn nhân có phía người hỏi (vai_ta 男家 / 女家,
-    bước 4 (3a)): lời «nhà trai / nhà gái / bên nam / bên nữ» đổi thành «phía bạn (…)» / «bên kia (…)» — chỉ đổi chữ, giữ nhãn."""
-    if phia_loi(vai_ta) and kq.ma in NHAN_CAU:
+    bước 4 (3a)): lời «nhà trai / nhà gái / bên nam / bên nữ» đổi thành «phía bạn (…)» / «bên kia (…)» — chỉ đổi chữ, giữ nhãn.
+    Vai người hỏi đổi người (`ten_chu_ngu`, vd DB-KS cha mẹ hỏi cho con): chủ ngữ «Bạn» đầu câu → tên người ấy (sửa sau lô kiểm mù
+    23 điểm, 19/12/2026 — trước đó câu L5D-KS-01/02/04 vẫn gọi thí sinh là «bạn»)."""
+    if kq.ma in NHAN_CAU:
         tc, ph, md, nghia = NHAN_CAU[kq.ma]
-        moi = doi_loi(nghia, vai_ta)
+        moi = doi_loi(nghia, vai_ta) if phia_loi(vai_ta) else nghia
+        ten = ten_chu_ngu(m, vai or {})
+        if ten and moi.startswith("Bạn "):
+            moi = ten[0].upper() + ten[1:] + moi[len("Bạn"):]
         if moi != nghia:
             return SimpleNamespace(ma=kq.ma, khoa=kq.ma, nguon=kq.nguon, nhan_cau=(tc, ph, md, moi))
     return SimpleNamespace(ma=kq.ma, nguon=kq.nguon)
@@ -310,17 +323,17 @@ def loi_luan_db(nc, m, ldm, vai_ta: str | None, gy: dict | None = None, huong_ch
           for ma_nl, _, tt, _ in kq.ngoai_le if tt == "ap" and ma_nl in NGOAI_LE_DB}
     for kq in ldm.cau:
         if kq.trang_thai == "ap" and kq.ma in CAU_PHUONG_TIEN:
-            luu_y.append(_cau_ap(m, kq))
+            luu_y.append(_cau_ap(m, kq, vai=vai))
         elif kq.trang_thai == "ap" and kq.ma in bo:   # câu chính có lời 「但…则不碍事」 áp: dùng câu ghép thay
             ma_nl = next(x for x, (goc, _) in NGOAI_LE_DB.items() if goc == kq.ma)
             ap.append(SimpleNamespace(ma=ma_nl, khoa=ma_nl, nguon=kq.nguon, nhan_cau=NGOAI_LE_DB[ma_nl][1]))
         elif kq.trang_thai == "ap":
-            ap.append(_cau_ap(m, kq, phia))
+            ap.append(_cau_ap(m, kq, phia, vai))
         elif kq.trang_thai == "khong_xet":
             cau = next(c for c in m.cau if c.ma == kq.ma)
             lt = _loai_thieu(cau, vai, ldm.vi_tri, nc.nam_menh)
             thieu_ca |= lt
-            chua_xet.append((_cau_ap(m, kq), "huong" if "huong" in lt else "nien_menh" if lt else None))
+            chua_xet.append((_cau_ap(m, kq, vai=vai), "huong" if "huong" in lt else "nien_menh" if lt else None))
 
     def dien_cho(c, nghia, gy_):
         con = list(CHO_DIEN[c.ma])   # Dương Bàn: chỉ cờ lúc / số (không có câu chỉ nơi cần điền)
@@ -533,8 +546,25 @@ def huong_chon(m, vai: dict) -> int | None:
     return None
 
 
+# C8 (anh Dũng chốt phương án A 18/12/2026, bao-cao/nguyen-ly-3-truc/04-diem-can-anh-chon.md): TKCM tr.pdf 382 có hai câu gần nhau
+# dùng can ngày cho hai phía — 「日干加庚，则主胜」 (can ngày là bên chủ) và 「也可以日干为我方，以时干为敌方」 (can ngày là phe ta). Người
+# dùng ở phía khách: thêm chú thích ở dòng mục xem câu thứ hai; không đổi kết luận. (mục, mã mục xem, vai_ta) → chú thích.
+CHU_XEM_PHIA = {("DB-JS", "L5D-JS-30", "客"): "Cách xem phụ trong sách coi can ngày là phe bạn (khác cách trên coi can ngày là "
+                                              "bên chủ — chỉ tham khảo khi xét riêng cặp can ngày – can giờ)"}
+
+
+def chu_xem_phia(ldm, vai_ta: str | None):
+    """LuanDoanMucDB với ghi chú dòng mục xem theo phía người hỏi (CHU_XEM_PHIA); không có thì giữ nguyên."""
+    if not any((ldm.muc, x.ma, vai_ta) in CHU_XEM_PHIA for x in ldm.xem):
+        return ldm
+    return replace(ldm, xem=tuple(
+        replace(x, ghi_chu="; ".join(filter(None, (x.ghi_chu, CHU_XEM_PHIA[(ldm.muc, x.ma, vai_ta)]))))
+        if (ldm.muc, x.ma, vai_ta) in CHU_XEM_PHIA else x for x in ldm.xem))
+
+
 def gan_loi_luan(nc, ldm, vai_ta: str | None = None, goi_y_huong: bool = True):
-    """LuanDoanMucDB có thêm loi_luan, goi_y_huong (goi_y_huong=False → None)."""
+    """LuanDoanMucDB có thêm loi_luan, goi_y_huong (goi_y_huong=False → None); dòng mục xem có chú thích theo phía (C8)."""
     m = D.MUC[ldm.muc]
+    ldm = chu_xem_phia(ldm, vai_ta)
     gy = goi_y_huong_db(nc, m, ldm, vai_ta) if goi_y_huong else None
     return replace(ldm, loi_luan=loi_luan_db(nc, m, ldm, vai_ta, gy, huong_chon(m, ldm.vai)), goi_y_huong=gy)

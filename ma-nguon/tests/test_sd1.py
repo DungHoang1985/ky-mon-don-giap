@@ -108,7 +108,7 @@ def test_dong_sd_trong_bang_quy_tac():
 # ---------------------------------------------------------------- 2. câu nhóm C đã mở
 MO = ("BE-03 BJ-09 YS-07 DJ-01 DJ-03 XR-01 XR-02 RL-02 FY-02 CH-04 QM-05 QM-06 QC-07 MY-03 MY-05 HH-04 KD-04 TQ-05 TS-07 "
       "SK-04 SK-05 DS-05 MM-02 CM-02 HN-09 MF-04 LY-02 SU-04").split()
-CON_KET = ("ZR-02", "FM-07", "FM-08")   # 月建 / 吉干 凶干, cung không rõ: vẫn ChuaHoTro
+CON_KET = ("FM-07", "FM-08")   # 吉干 凶干, cung không rõ: vẫn ChuaHoTro (ZR-02 mở 18/12/2026, A2 anh Dũng chốt A; 月建 = chi tháng, Thủy Còi quyết 18/12/2026)
 CAU = {c.ma: c for m in MUC.values() for c in m.cau}
 
 

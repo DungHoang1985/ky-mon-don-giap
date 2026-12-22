@@ -484,6 +484,15 @@ GP = 233   # 工作
 # (ca TKCM-027) không áp các câu đó. 职门 thêm 生门 (đơn vị liên quan tiền — ví dụ tác giả TKCM-032, tr.pdf 244).
 SU_VIEC_DB = {"DB-GZ": {"tai_chuc": "bạn đang giữ chức (hỏi thăng chức, điều chuyển, giữ chức)"}}
 TAI_CHUC = ("viec", "tai_chuc", "người hỏi đang giữ chức (thăng chức / điều chuyển)")
+# C1 (anh Dũng chốt phương án A 18/12/2026, bao-cao/nguyen-ly-3-truc/04-diem-can-anh-chon.md): mục Thi cử hỏi rõ «ai là người hỏi»
+# — TKCM tr.pdf 221 「如果是考生本人求测，则以日干为考生；如果是父母求测子女考学情况，则以时干为考生」. Mỗi lựa chọn là một vai_chon sẵn
+# có (phương án đầu = mặc định, kết quả y như trước); nhan_nam_sinh: nhãn ô năm sinh (năm sinh của thí sinh, không phải người hỏi).
+NGUOI_HOI_DB = {"DB-KS": {
+    "hoi": "Ai là người hỏi?",
+    "chon": ({"ma": "thi_sinh", "loi": "Chính thí sinh hỏi", "vai_chon": {"考生": ("日干",)},
+              "nhan_nam_sinh": "Năm sinh của thí sinh (của bạn)"},
+             {"ma": "cha_me", "loi": "Cha mẹ hỏi cho con", "vai_chon": {"考生": ("时干",)},
+              "nhan_nam_sinh": "Năm sinh của thí sinh (của con, không phải của cha mẹ)"})}}
 
 # ======================================================================================================================
 MUC_DB = [
