@@ -5,6 +5,10 @@ Máy không được thêm ý: mỗi vế có mã và trang đúng của mã, si
 hướng khớp bảng hướng, từ chuyên môn có giải nghĩa ở lần đầu, chỉ xin nhập khi có giá trị đổi được kết luận. Mỗi phép kiểm có ca cố ý sai.
 """
 import copy
+import shutil
+import subprocess
+import sys
+from pathlib import Path
 
 import pytest
 
@@ -228,3 +232,22 @@ def test_mau_moi_da_khai_va_ghi_nguon_duyet():
         assert "anh Dũng duyệt 23/12/2026" in LL.MAU[ma]
     assert set(TL.LOI_GON) <= set(NHAN_CAU)
     assert set(TL.HANH_DONG) <= set(MUC_PB) | set(MUC_DB) | set(MUC_MP)
+
+
+def _luan_o_ban_chep(goc: Path) -> subprocess.CompletedProcess:
+    lenh = ("from kmdg import xuat_json as X; T = '2027-02-21T09:15:00+07:00'; "
+            "[print(len(f(T, m)['luan_doan']['loi_luan']['tra_loi'])) for f, m in ((X.lap_luan_doan_json, 'DT-GY'), "
+            "(X.lap_luan_doan_muc_chuyen_ban_json, 'DB-DK'), (X.lap_luan_doan_muc_minh_phap_json, 'MP-QC'))]")
+    return subprocess.run([sys.executable, "-c", lenh], cwd=goc, capture_output=True, text=True, encoding="utf-8")
+
+
+@pytest.mark.slow
+def test_chay_duoc_khi_chi_co_thu_muc_kmdg(tmp_path):
+    """Web chỉ chép `kmdg/`, không có `quy-tac/` (GHEP_WEB mục 3 điều 5): lúc chạy không được kéo theo mô-đun đọc tệp (suy_dien đọc CSV
+    lúc nạp — đã gặp 23/12/2026). Ca cố ý sai: vi_dieu_kien mượn bảng từ suy_dien → phải hỏng."""
+    shutil.copytree(Path(TL.__file__).parent, tmp_path / "kmdg", ignore=shutil.ignore_patterns("__pycache__"))
+    r = _luan_o_ban_chep(tmp_path)
+    assert r.returncode == 0 and len(r.stdout.split()) == 3, r.stderr[-600:]
+    f = tmp_path / "kmdg" / "vi_dieu_kien.py"
+    f.write_text(f.read_text(encoding="utf-8").replace("from .co_so import VO_KHI", "from .suy_dien import VO_KHI"), encoding="utf-8")
+    assert "cuc_tinh_vai.csv" in _luan_o_ban_chep(tmp_path).stderr

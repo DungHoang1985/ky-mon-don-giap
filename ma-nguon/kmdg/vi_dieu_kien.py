@@ -9,8 +9,8 @@ từ không có nguồn ở hệ nào thì hệ ấy không dùng được (KeyE
 """
 import re
 
+from .co_so import VO_KHI
 from .loi import ChuaCoNguon
-from .suy_dien import VO_KHI
 
 HE = ("PB", "DB", "MP")
 # khóa → (từ, giải nghĩa, {hệ: mã nguồn}, mẫu tìm từ trong lời)

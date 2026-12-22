@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import bang_tot_xau as B
-from .co_so import HANH_CUNG, HANH_MON, HANH_SAO, KHAC, SINH
+from .co_so import HANH_CUNG, HANH_MON, HANH_SAO, KHAC, SINH, VO_KHI
 from .loi_luan import VUONG_5
 
 GOC = Path(__file__).resolve().parents[2]
@@ -169,7 +169,6 @@ def cung_mp(kq, p: int) -> Cung:
 
 
 # ---------------------------------------------------------------- điểm một cung (LL-SD-01)
-VO_KHI = {"休", "囚", "死", "废"}
 
 
 def diem_cung(he: str, c: Cung) -> tuple:
