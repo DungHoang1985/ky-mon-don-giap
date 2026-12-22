@@ -286,7 +286,7 @@ def luan_doan(ban, muc: str, nam: str | None = None, thang: str | None = None, n
     if goi_y_huong:
         from ..goi_y_huong import goi_y_huong as _gyh
         kq.goi_y_huong = _gyh(m, kq, nc, vai, l3, l4, vai_ta)
-    kq.loi_luan = loi_luan(m, kq, l3, l4, l3.gio, l3.ngay, vai_ta, kq.goi_y_huong, huong)
+    kq.loi_luan = loi_luan(m, kq, l3, l4, l3.gio, l3.ngay, vai_ta, kq.goi_y_huong, huong, nc, vai)
     return kq
 
 

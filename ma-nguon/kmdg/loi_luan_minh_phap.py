@@ -26,6 +26,7 @@ lúc chạy theo công thức từ nhãn câu LL-1, không viết sẵn bằng A
 from dataclasses import replace
 from types import SimpleNamespace
 
+from .co_so import CAN, CHI
 from .goi_y_huong import HUONG_8, TOI_DA_HANG_DAU
 from .hon_nhan_hai_ben import doi_loi, phia_loi
 from .l5_minh_phap import qh_cung
@@ -34,8 +35,10 @@ from .loi_luan import (GIUA, PHAN_CUA, PHUONG, VUONG_5, VaoLoiLuan, _ghep_ten, _
                        loi_vuong, tach_ten_sach)
 from .nhan_cau_bang import CHE_DO_HUONG, CHO_DIEN, CHUA_CHAC, NHAN_CAU, TEN_VAI
 from .ten_viet import TEN_TRANG_THAI_VIET, viet
+from .vi_dieu_kien import vi_minh_phap
 
 VUONG_MP = VUONG_5
+NAM_SINH_THU = tuple(CAN[i % 10] + CHI[i % 12] for i in range(60))
 MA_XUAT_HANH = "L5M-ZS-50"   # XY-H tr.pdf 63 出行 (thêm vào bảng quy tắc ở LL-5)
 XEP_XUAT_HANH = {"生": ("nen", "nâng đỡ (sinh) chỗ năm sinh của người đi: đi tốt"),
                  "比和": ("nen", "cùng hành với chỗ năm sinh của người đi (phù trợ): đi tốt"),
@@ -159,7 +162,7 @@ def ngay_mang_can(ngay, cac_can, so: int = SO_NGAY_CAN) -> list:
 
 
 def loi_luan_mp(cc, m, ldm, vai_ta: str | None, gy: dict | None = None, huong_chon: int | None = None,
-                ngay=None) -> dict:
+                ngay=None, thu=None) -> dict:
     """Lời luận một mục Minh Pháp (ldm = LuanDoanMucMP; cc = CachCucMP của bàn). vai_ta '男家' / '女家' (MP-HY): chỉ đổi chữ
     «bên bạn / bên kia», phần còn lại xét như không nhập phía (bước 4 (3a)). ngay: ngày dương lịch của trụ ngày lúc lập bàn
     (tùy chọn) — có thì câu ứng kỳ theo can ghi thêm các ngày dương lịch gần nhất mang can đó (SD-4 câu 3 A)."""
@@ -198,7 +201,9 @@ def loi_luan_mp(cc, m, ldm, vai_ta: str | None, gy: dict | None = None, huong_ch
         cung_vai=lambda x: {menh} if x == "年命" else ({vt[x]} if vt.get(x) is not None else set()),
         ten_vai=lambda x: ten_vai(m, x), cap_cung=cap_cung, giai_cuu=[],
         the=lambda: the_cung_mp(cc, m, ldm, menh, vai_ta), cb=lambda: [], dien_cho=dien_cho, cau_huong=cau_huong_mp,
-        nien_loi=NIEN_LOI)
+        nien_loi=NIEN_LOI, muc=m.ma, he="MP", thu=thu,
+        vi=lambda c: vi_minh_phap(c.khoa.split(":", 1)[1], chinh.vai if chinh else "", lambda x: TEN_VAI.get((m.ma, x), x),
+                                  menh is not None))
     ll = loi_luan_chung(v, vai_ta, vai_ta, gy, huong_chon)
     if len(ldm.hai_ben) == 1:   # bước 4 (3a): chỉ một bên có năm sinh — không suy thay bên kia
         ben = "bên nữ" if ldm.hai_ben[0].vai == "男命" else "bên nam"
@@ -316,8 +321,18 @@ def _phuong_sach_mp(cc, m, ldm) -> dict:
 
 # ---------------------------------------------------------------- gắn vào luận đoán
 
-def gan_loi_luan(cc, ldm, vai_ta: str | None = None, goi_y_huong: bool = True, cung_phuong: int | None = None, ngay=None):
+def gan_loi_luan(cc, ldm, vai_ta: str | None = None, goi_y_huong: bool = True, cung_phuong: int | None = None, ngay=None,
+                 lap_lai=None):
     """LuanDoanMucMP có thêm loi_luan, goi_y_huong (goi_y_huong=False → None). ngay: xem loi_luan_mp."""
     m = MUC[ldm.muc]
     gy = goi_y_huong_mp(cc, m, ldm) if goi_y_huong else None
-    return replace(ldm, loi_luan=loi_luan_mp(cc, m, ldm, vai_ta, gy, cung_phuong, ngay), goi_y_huong=gy)
+    # tra_loi (23/12/2026): lap_lai(năm sinh, cung phương) → LuanDoanMucMP của cùng thời điểm, để thử ô nhập có đổi kết luận không
+    thieu, thu = {_loai_thieu(ly) for _, ly in ldm.chua_xet}, {}
+
+    def cau_ap(x):
+        return list({c.cau: _cau(c) for c in x.cau if c.cau in NHAN_CAU}.values())
+    if lap_lai and "nien_menh" in thieu:
+        thu["nien_menh"] = lambda: (cau_ap(lap_lai(x, cung_phuong)) for x in NAM_SINH_THU)
+    if lap_lai and "huong" in thieu:
+        thu["huong"] = lambda: (cau_ap(lap_lai(None, p)) for p in sorted(HUONG_8))
+    return replace(ldm, loi_luan=loi_luan_mp(cc, m, ldm, vai_ta, gy, cung_phuong, ngay, thu), goi_y_huong=gy)

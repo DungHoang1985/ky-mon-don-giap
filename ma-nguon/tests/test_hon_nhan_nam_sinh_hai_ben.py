@@ -33,6 +33,12 @@ def _bam(x) -> str:
     return hashlib.sha256(json.dumps(x, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
 
 
+def _bam_cu(r) -> str:
+    """Băm phần đã có trước 23/12/2026 (không kể khối `tra_loi`)."""
+    r["luan_doan"]["loi_luan"].pop("tra_loi")
+    return _bam(r)
+
+
 def db(**kw):
     return X.lap_luan_doan_muc_chuyen_ban_json(T, "DB-HN", **kw)
 
@@ -55,11 +61,13 @@ def mp(**kw):
 # sd4_khung 2.316 ca) không đổi.
 # 18/12 B1: bốn bản DB đổi cách ghi vị trí @N trong trường Việt, khung cũ vẫn đối chiếu qua sd4_khung.
 # 18/12 B2(i): MP 17/12/2026 15:10 (nghieng=chua_ro) không còn phát dòng L5M-DT-46 ở Chuyên sâu.
+# 23/12/2026 chụp lại 4 băm (DB ×3, MP 17/12/2026): bỏ câu dặn «hỏi lại vào một giờ khác» (anh Dũng chốt). Khối mới `tra_loi` bỏ ra
+# trước khi băm (test_tra_loi.py kiểm riêng); bỏ hai thứ ấy thì 8 / 8 ca khớp bản 01b9c0b.
 BAM_MAIN = {
-    ("DB", "2025-07-21T22:30:00+07:00"): "bb07075fd22d62ea", ("DB", "2026-03-05T08:00:00+07:00"): "84427f319af61be3",
-    ("DB", "2026-11-13T09:30:00+07:00"): "1acae8ebd26cce46", ("DB", "2026-12-17T15:10:00+07:00"): "56b2e9b5e1fbded4",
-    ("MP", "2025-07-21T22:30:00+07:00"): "2e8ccd92ff51646d", ("MP", "2026-03-05T08:00:00+07:00"): "0e550136d093df1f",
-    ("MP", "2026-11-13T09:30:00+07:00"): "628580291a487e79", ("MP", "2026-12-17T15:10:00+07:00"): "e8c9d7bbfc6c2ea1",
+    ("DB", "2025-07-21T22:30:00+07:00"): "47c1f2a942a935ac", ("DB", "2026-03-05T08:00:00+07:00"): "a4afe77d6af8924b",
+    ("DB", "2026-11-13T09:30:00+07:00"): "583bc47bc8fdf08c", ("DB", "2026-12-17T15:10:00+07:00"): "da21241f19666eda",
+    ("MP", "2025-07-21T22:30:00+07:00"): "079f3d5127100224", ("MP", "2026-03-05T08:00:00+07:00"): "f513d7f1448a34d0",
+    ("MP", "2026-11-13T09:30:00+07:00"): "59cb355509f29f0c", ("MP", "2026-12-17T15:10:00+07:00"): "e81f521c4b37864f",
 }
 
 
@@ -71,17 +79,19 @@ def _ra(he, t, **kw):
 # SD-4 (17/12/2026): md5 khung ngoài lời (cong_cu/sd4_khung.bo_loi — che lời, giữ kiểu, nguồn, bảng phương) chụp từ main 770481f
 # trước SD-4: phần ngoài lời của 8 ca không đổi qua SD-4 (Codex vòng 1, tiêu chí 4).
 KHUNG_MAIN_770481F = {
+    # 22/12/2026 (bỏ ngoặc lặp «Sinh môn (Sinh môn)»): chụp lại băm khung và băm main của DB, MP; tắt bước bỏ ngoặc thì
+    # khớp đúng mọi băm cũ, nên chỉ chữ trong ngoặc lặp đổi.
     # 18/12/2026 (điều phối Claude, hậu kiểm B1 / B2(i)): chụp lại 5 băm — 4 DB (B1: khóa *_viet mới / đổi cách ghi vị trí),
     # 1 MP chua_ro (B2(i): bỏ dòng L5M-DT-46). Đã so độc lập main ↔ nhánh: chỉ đổi có chủ đích, nghiêng không đổi
     # (bao-cao/luot-sd4/kiem_khung_18_12/). Băm cũ: DB 1a847635670c, 9f10cb2d43c4, 5e41822462a9, f7f6bf02d1ad; MP 0eefff2b14b2.
-    ("DB", "2025-07-21T22:30:00+07:00"): "9103a75c1d4e",
-    ("DB", "2026-03-05T08:00:00+07:00"): "952dd2da28cd",
-    ("DB", "2026-11-13T09:30:00+07:00"): "ec2c19a5c3f1",
-    ("DB", "2026-12-17T15:10:00+07:00"): "63bdfc98fcf5",
-    ("MP", "2025-07-21T22:30:00+07:00"): "b5adc4d28a78",
-    ("MP", "2026-03-05T08:00:00+07:00"): "670a11504139",
-    ("MP", "2026-11-13T09:30:00+07:00"): "10ef64e37b0d",
-    ("MP", "2026-12-17T15:10:00+07:00"): "803a0c15e82e",
+    ("DB", "2025-07-21T22:30:00+07:00"): "95ea18ab9424",
+    ("DB", "2026-03-05T08:00:00+07:00"): "37ead26b6e07",
+    ("DB", "2026-11-13T09:30:00+07:00"): "9754a91aa3ba",
+    ("DB", "2026-12-17T15:10:00+07:00"): "e6ebca9fbf6b",
+    ("MP", "2025-07-21T22:30:00+07:00"): "fd6aa3b45313",
+    ("MP", "2026-03-05T08:00:00+07:00"): "445f7977a9f5",
+    ("MP", "2026-11-13T09:30:00+07:00"): "9957185d1fe7",
+    ("MP", "2026-12-17T15:10:00+07:00"): "637ffe47be61",
 }
 
 
@@ -95,9 +105,9 @@ def test_khung_ngoai_loi_y_nhu_main_truoc_sd4(he, t):
 
 @pytest.mark.parametrize("he,t", sorted(BAM_MAIN))
 def test_khong_nhap_y_nhu_main(he, t):
-    assert _bam(_ra(he, t)) == BAM_MAIN[(he, t)]
+    assert _bam_cu(_ra(he, t)) == BAM_MAIN[(he, t)]
     # truyền None tường minh cũng y như vậy
-    assert _bam(_ra(he, t, nam_sinh_nam=None, nam_sinh_nu=None)) == BAM_MAIN[(he, t)]
+    assert _bam_cu(_ra(he, t, nam_sinh_nam=None, nam_sinh_nu=None)) == BAM_MAIN[(he, t)]
 
 
 def test_khong_nhap_ca_co_y_sai_phai_truot():

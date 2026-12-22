@@ -313,6 +313,37 @@ def cap_cung_cung_db(m, ldm):
 
 # ---------------------------------------------------------------- lời luận
 
+def _vi_db(nc, m, vai: dict):
+    """Hàm (câu áp) → lời «vì» từ điều kiện của câu (vi_dieu_kien); None = chưa phủ."""
+    from .vi_dieu_kien import NguCanhVi, TenBen
+    cau = {c.ma: c for c in m.cau}
+
+    def vi_tri(x):
+        return D.vi_tri_vai(nc, vai, x) if x in vai else ()
+    ng = NguCanhVi("DB", TenBen(lambda x: ten_vai(m, vai, x), vai), lambda dk: D.danh_gia(nc, dk, vai).dung, vi_tri,
+                   lambda p: nc.ban[p].mon)
+    return lambda c: ng.va(cau[c.ma].dk) if c.ma in cau else None
+
+
+def _thu_db(nc, m, ldm, ap: list, vai: dict) -> dict:
+    """{ô nhập: hàm sinh danh sách câu áp theo từng giá trị}: tám hướng, 60 năm sinh. Chỉ xét lại các câu đang chờ ô ấy."""
+    from .co_so import CAN, CHI
+    cho = {"huong": [], "nien_menh": []}
+    for kq in ldm.cau:
+        if kq.trang_thai == "khong_xet" and kq.ma not in CAU_PHUONG_TIEN:
+            c = next(x for x in m.cau if x.ma == kq.ma)
+            for k in _loai_thieu(c, vai, ldm.vi_tri, nc.nam_menh):
+                cho[k].append(c)
+    ra = {}
+    if cho["huong"]:
+        ra["huong"] = lambda: (ap + _xet(nc, m, cho["huong"], {**vai, **{t: (f"cung:{p}",) for t in vai_huong(m)}})[0]
+                               for p in sorted(HUONG_8))
+    if cho["nien_menh"]:
+        ra["nien_menh"] = lambda: (ap + _xet(replace(nc, nam_menh=CAN[i % 10] + CHI[i % 12], canh_bao=[]), m, cho["nien_menh"], vai)[0]
+                                   for i in range(60))
+    return ra
+
+
 def loi_luan_db(nc, m, ldm, vai_ta: str | None, gy: dict | None = None, huong_chon: int | None = None) -> dict:
     """Lời luận một mục Dương Bàn trên luận đoán mục đã có (ldm = LuanDoanMucDB). vai_ta '男家' / '女家' (mục hôn nhân): chỉ đổi
     chữ «bên bạn / bên kia», phần còn lại xét như không nhập phía (bước 4 (3a))."""
@@ -347,7 +378,8 @@ def loi_luan_db(nc, m, ldm, vai_ta: str | None, gy: dict | None = None, huong_ch
         cung_vai=lambda x: {p.cung for p in ldm.vi_tri.get(x, ())}, ten_vai=lambda x: ten_vai(m, vai, x),
         cap_cung=lambda: cap_cung_cung_db(m, ldm), giai_cuu=[], the=lambda: the_cung_db(nc, m, ldm, vai_ta),
         cb=lambda: canh_bao_toan_ban_db(nc), dien_cho=dien_cho, luu_y=(MO_PHUONG_TIEN, luu_y),
-        nien_loi=ten_nam_sinh(m, vai), cau_huong=cau_huong_db)
+        nien_loi=ten_nam_sinh(m, vai), cau_huong=cau_huong_db, muc=m.ma, he="DB", vi=_vi_db(nc, m, vai),
+        cap_nguoc=[x[:2] for x in m.cap_nguoc], thu=_thu_db(nc, m, ldm, ap, vai))
     ll = loi_luan_chung(v, vai_ta, vai_ta, gy, huong_chon)
     hai = D.nam_sinh_hai_ben(nc, m.ma)
     if len(hai) == 1:   # bước 4 (3a): chỉ một bên có năm sinh — không suy thay bên kia

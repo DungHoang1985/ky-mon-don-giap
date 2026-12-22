@@ -152,6 +152,8 @@ SUA_TAY = [
      "ảnh CQ tr.pdf 65 [in 50] 「以时干为我」; BTDT §884 cũng vậy — NL-1 A, anh Dũng duyệt 11/12/2026"),
     ("CQ", 65, "此天乙乃时千也", "此天乙乃时干也",
      "ảnh CQ tr.pdf 65 chú ① 「此天乙乃时干也」 — NL-1 A, anh Dũng duyệt 11/12/2026"),
+    ("TKCM", 133, "四季未月", "四季末月",
+     "ảnh TKCM tr.pdf 133 [in 113] 「死于四季末月」 (休门) — Thủy Còi giao 22/12/2026"),
 ]
 
 

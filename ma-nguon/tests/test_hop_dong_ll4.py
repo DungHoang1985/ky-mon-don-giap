@@ -16,11 +16,11 @@ T = "2026-12-08T17:45:00+07:00"   # ca A5 của kế hoạch (cầu cạnh, hư�
 # khóa mới bắt buộc phải ghi trong mục 3 (việc LL-4 điều 1)
 KHOA_PHAI_GHI = ["loi_luan", "goi_y_huong", "may_chua_dien", "che_do_huong", "can_nhap_huong", "goi_y_phuong_phap",
                  "huong_dan", "TEN_TRANG_THAI_VIET", "_viet", "ket_qua", "nghieng", "nghieng_loi", "tam_thoi", "vi_sao",
-                 "can_nhap_them", "canh_bao_toan_ban", "hang_dau", "phuong_sach", "ban_than", "viec_hoi", "nen_dung",
+                 "can_nhap_them", "canh_bao_toan_ban", "tra_loi", "can_cu", "hang_dau", "phuong_sach", "ban_than", "viec_hoi", "nen_dung",
                  "can_nhap", "PHIEN_BAN", "lop_hien", "ten_cach"]
 
 KHOA_Y = {"loai", "loi", "ma", "nguon", "may_chua_dien", "lop_hien", "ten_cach"}
-KHOA_LOI_LUAN = {"ket_qua", "nghieng", "nghieng_loi", "tam_thoi", "vi_sao", "can_nhap_them", "canh_bao_toan_ban"}
+KHOA_LOI_LUAN = {"ket_qua", "nghieng", "nghieng_loi", "tam_thoi", "vi_sao", "can_nhap_them", "canh_bao_toan_ban", "tra_loi"}
 KHOA_GOI_Y_HUONG = {"che_do", "huong", "hang_dau", "phuong_sach", "vi_sao", "ban_than"}
 KHOA_HUONG = {"cung", "phuong", "xep", "theo", "diem", "ly_do"}
 KHOA_VIEC_HOI = {"ma", "ten", "vi_du", "ghi_chu", "nen_dung", "dong_goi_y", "bac_khop", "diem", "ly_do", "muc", "can_nhap"}

@@ -59,6 +59,7 @@ from .co_so import CHI
 from .duong_ban import LuanDoanDB
 from .duong_ban import luan_doan_tu_thoi_diem as _luan_doan_cb
 from .duong_ban import luan_doan_muc_tu_thoi_diem as _luan_doan_muc_cb
+from .l5_duong_ban_dung_than import GHI_CHU_NGUOI_XEM as GHI_CHU_NGUOI_XEM_DB
 from .l5_duong_ban_dung_than import MUC as MUC_DB_CB, NGUOI_HOI_DB, SU_VIEC_DB, ma_vai as ma_vai_cb
 from .l3_duong_ban import trang_thai as trang_thai_db
 from .l4_duong_ban import cach_cuc as cach_cuc_db
@@ -519,7 +520,9 @@ def _dieu_kien(d) -> dict:
 
 
 def _cau_luan(c) -> dict:
-    return {"ma": c.ma, "loi": c.loi, "ghi_chu": c.ghi_chu, "dieu_kien": [_dieu_kien(d) for d in c.dieu_kien],
+    # Ghi chú của câu Phi Bàn là ghi chú biên tập (đối chiếu ảnh, OCR, cách lập câu): căn cứ soát sách, không phải lời cho người
+    # xem. Đi trường kỹ thuật riêng (giao diện chỉ hiện ở Chuyên sâu); ghi_chu giữ khóa, để rỗng (22/12/2026).
+    return {"ma": c.ma, "loi": c.loi, "ghi_chu": "", "ghi_chu_ky_thuat": c.ghi_chu, "dieu_kien": [_dieu_kien(d) for d in c.dieu_kien],
             "nguon": nguon(c.ma, c.nguon)}
 
 
@@ -806,6 +809,21 @@ def _nguoi_hoi(ma: str, n: dict) -> dict:
          "nhan_nam_sinh": c["nhan_nam_sinh"], "mac_dinh": i == 0} for i, c in enumerate(nh["chon"])]}}
 
 
+GHI_CHU_GOC_DB = {c.ma: c.ghi_chu for m in MUC_DB_CB.values() for c in m.cau if c.ma in GHI_CHU_NGUOI_XEM_DB}
+
+
+def _ghi_chu_db(c) -> dict:
+    """Ghi chú biên tập của câu Dương Bàn đi ghi_chu_ky_thuat; ghi_chu chỉ còn câu cho người xem (kèm phần lời luận nối
+    thêm sau ghi chú gốc, nếu có)."""
+    if c.ma not in GHI_CHU_NGUOI_XEM_DB:
+        return {"ghi_chu": c.ghi_chu}
+    goc = GHI_CHU_GOC_DB[c.ma]
+    if not c.ghi_chu.startswith(goc):   # ghi chú bị ghép kiểu khác: không cắt mò, giữ cả chuỗi ở trường kỹ thuật
+        return {"ghi_chu": GHI_CHU_NGUOI_XEM_DB[c.ma], "ghi_chu_ky_thuat": c.ghi_chu}
+    them = c.ghi_chu[len(goc):].lstrip("; ")
+    return {"ghi_chu": "; ".join(filter(None, (GHI_CHU_NGUOI_XEM_DB[c.ma], them))), "ghi_chu_ky_thuat": goc}
+
+
 def _dk_cb(d) -> dict:
     return {"ten": d.ten, "dung": d.dung, "bang_chung": d.bang_chung, "nguon": nguon(d.quy_tac) if d.quy_tac else None}
 
@@ -820,7 +838,7 @@ def luan_doan_muc_chuyen_ban_json(ldm) -> dict:
         "cau": [{"ma": c.ma, "loi": c.loi, "trang_thai": c.trang_thai, "dieu_kien": [_dk_cb(d) for d in c.dieu_kien],
                  "ngoai_le": [{"ma": ma, "loi": loi, "trang_thai": tt, "dieu_kien": [_dk_cb(d) for d in con],
                                "nguon": nguon(ma, c.nguon)} for ma, loi, tt, con in c.ngoai_le],
-                 "ghi_chu": c.ghi_chu, "nguon": nguon(c.ma, c.nguon)} for c in ldm.cau],
+                 **_ghi_chu_db(c), "nguon": nguon(c.ma, c.nguon)} for c in ldm.cau],
         "xem": [{"ma": x.ma, "ten": x.ten, "noi_dung": list(x.noi_dung), "ghi_chu": x.ghi_chu, "nguon": nguon(x.ma, x.nguon)}
                 for x in ldm.xem],
         "cap_nguoc": [{"a": a, "b": b, "ghi_chu": g} for a, b, g in ldm.cap_nguoc],

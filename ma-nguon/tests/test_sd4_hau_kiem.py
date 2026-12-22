@@ -62,19 +62,12 @@ def _kiem_dong_dau_ket_qua(ban, ca=()):
 
 
 def _kiem_thuan_nghich_cau_dan(ban, ca=()):
-    """Việc 4 (anh Dũng chọn A, 18/12/2026): nhánh thuận + nghịch cùng áp có đúng một câu dặn riêng ngay sau ở Kết quả;
-    ca chỉ thuận / chỉ nghịch không được có câu dặn này."""
-    from kmdg import loi_luan as LL
+    """Anh Dũng chốt 23/12/2026 (thay việc 4 ngày 18/12): không ca nào khuyên «hỏi lại vào một giờ khác», ở Kết quả lẫn khối tra_loi."""
     ll = (ban.get("luan_doan") or {}).get("loi_luan")
     if not ll:
         return
-    kq = ll.get("ket_qua") or []
-    dan = LL.CAU_HUONG_DAN_THUAN_NGHICH + "."
-    if kq and kq[0].startswith("Sách có câu nói thuận và câu nói nghịch"):
-        assert len(kq) >= 2 and kq[1] == dan, (ca, kq)
-        assert not any(s.startswith(LL.CAU_HUONG_DAN) for s in kq), (ca, kq)
-    else:
-        assert dan not in kq, (ca, ll.get("nghieng"), kq)
+    ds = (ll.get("ket_qua") or []) + [e["loi"] for e in ll.get("tra_loi") or []]
+    assert not any("giờ khác" in s for s in ds), (ca, ll.get("nghieng"), ds)
 
 
 @pytest.mark.slow
@@ -87,37 +80,31 @@ def test_quet_ba_he():
 
 
 def test_viec4_thuan_nghich_ban_hang_va_chi_thuan():
-    """Việc 4: DB-MM (Bán hàng) 28/08/2026 05:27 (TKCM tr. 232) giữ câu thuận + nghịch và hai câu ở Vì sao, thêm ngay sau ở Kết quả
-    câu dặn riêng (chỉ một câu dặn); ca chỉ thuận (DB-MM 29/08/2026 07:27) không có câu dặn."""
+    """DB-MM (Bán hàng) 28/08/2026 05:27 (TKCM tr. 232): giữ câu thuận + nghịch và hai câu ở Vì sao; không còn câu dặn hỏi lại giờ khác
+    (anh Dũng chốt 23/12/2026), khối tra_loi nêu thẳng hai câu."""
     from kmdg import loi_luan as LL
     r = X.lap_luan_doan_muc_chuyen_ban_json("2026-08-28T05:27:00+07:00", "DB-MM")
     ll = r["luan_doan"]["loi_luan"]
     assert ll["nghieng"] == "lan"
     assert ll["ket_qua"][0].startswith("Sách có câu nói thuận và câu nói nghịch")
-    assert ll["ket_qua"][1] == ("Lần này sách cho cả dấu hiệu tốt lẫn xấu — nên hỏi lại vào một giờ khác, "
-                                "hoặc xem hai dấu hiệu ở phần Vì sao để tự cân.")
-    assert not any(s.startswith(LL.CAU_HUONG_DAN) for s in ll["ket_qua"])
     sach = {y["ma"] for y in ll["vi_sao"] if y["loai"] == "sach" and y["lop_hien"] == "chinh"}
     assert {"L5D-MM-02", "L5D-MM-06"} <= sach
+    assert {"cau_thuan", "cau_nghich", "trai_chieu"} <= {e["phan"] for e in ll["tra_loi"]}
     assert LL.kiem_loi_luan(ll) == []
     _kiem_thuan_nghich_cau_dan(r, ("DB-MM",))
 
     tot = X.lap_luan_doan_muc_chuyen_ban_json("2026-08-29T07:27:00+07:00", "DB-MM")
     assert tot["luan_doan"]["loi_luan"]["nghieng"] == "tot"
-    assert not any(s.startswith((LL.CAU_HUONG_DAN, LL.CAU_HUONG_DAN_THUAN_NGHICH)) for s in tot["luan_doan"]["loi_luan"]["ket_qua"])
     _kiem_thuan_nghich_cau_dan(tot, ("DB-MM-tot",))
 
 
 @pytest.mark.parametrize("kq, ng", [
-    (["Sách có câu nói thuận và câu nói nghịch cho lúc này — chưa đủ căn cứ để nói tốt hay xấu (các câu ở phần Vì sao)."], "lan"),
     (["Sách có câu nói thuận và câu nói nghịch cho lúc này — chưa đủ căn cứ để nói tốt hay xấu (các câu ở phần Vì sao).",
-      "Lần này sách cho cả dấu hiệu tốt lẫn xấu — nên hỏi lại vào một giờ khác, hoặc xem hai dấu hiệu ở phần Vì sao để tự cân.",
-      "Lần này sách chưa cho câu trả lời rõ cho việc bạn hỏi — có thể hỏi lại vào một giờ khác."], "lan"),
-    (["Nghiêng về tốt: hàng bán được.",
-      "Lần này sách cho cả dấu hiệu tốt lẫn xấu — nên hỏi lại vào một giờ khác, hoặc xem hai dấu hiệu ở phần Vì sao để tự cân."], "tot"),
+      "Lần này sách cho cả dấu hiệu tốt lẫn xấu — nên hỏi lại vào một giờ khác, hoặc xem hai dấu hiệu ở phần Vì sao để tự cân."], "lan"),
+    (["Lần này sách chưa cho câu trả lời rõ cho việc bạn hỏi — có thể hỏi lại vào một giờ khác."], "chua_ro"),
 ])
 def test_viec4_thuan_nghich_co_y_sai(kq, ng):
-    """Ca cố ý sai: thiếu câu dặn, lặp cả CAU_HUONG_DAN, hoặc hiện câu dặn ở ca chỉ thuận → phép kiểm phải trượt."""
+    """Ca cố ý sai: câu dặn cũ quay lại Kết quả → phép kiểm phải trượt."""
     sai = {"luan_doan": {"loi_luan": {"nghieng": ng, "ket_qua": kq}}}
     with pytest.raises(AssertionError):
         _kiem_thuan_nghich_cau_dan(sai, ("co_y_sai",))
@@ -199,8 +186,8 @@ def test_dem_mau_doc_thu_dem_ca_chuyen_sau():
 def test_dt_tj_giu_goc_va_tach_ghi_chu():
     ld = X.lap_luan_doan_json("2023-01-01T00:00+07:00", "DT-TJ")["luan_doan"]
     c = next(c for c in ld["khong_ap"] if c["ma"] == "DT-TJ-02")
-    assert c["ghi_chu_ky_thuat"] == c["ghi_chu"] == "OCR in 官 thay 宫"
-    assert c["ghi_chu_viet"] == "" and "ghi_chu_ky_thuat_viet" not in c
+    assert c["ghi_chu_ky_thuat"] == "OCR in 官 thay 宫" and c["ghi_chu"] == ""    # 22/12/2026: ghi chú biên tập chỉ ở trường kỹ thuật
+    assert "ghi_chu_viet" not in c and "ghi_chu_ky_thuat_viet" not in c
     for d in c["thieu"] + c["dieu_kien"]:
         assert "sao:辅@4(thiên bàn)" in d["bang_chung"]
         assert "sao Thiên Phụ (cung 4, thiên bàn)" in d["bang_chung_viet"]

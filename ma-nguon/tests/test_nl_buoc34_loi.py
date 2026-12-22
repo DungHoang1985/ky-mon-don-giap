@@ -350,16 +350,16 @@ def _chuoi(x):
 
 
 def _loi_zr05_xuat_ra() -> list:
-    """Lời người dùng đọc ở một bàn DT-ZR-05 áp: mọi dòng loi_luan + phần dịch câu sách (trong “…” đầu ghi_chu_viet) của các câu
+    """Lời người dùng đọc ở một bàn DT-ZR-05 áp: mọi dòng loi_luan + phần dịch câu sách (trong “…” đầu bản dịch ghi chú) của các câu
     có 月建 (DT-ZR-02, DT-ZR-05). Không lấy phần ghi chú kỹ thuật sau dấu “:” (có ghi lịch sử «đổi từ can tháng»)."""
-    from kmdg.ten_viet import them_viet
+    from kmdg.ten_viet import them_viet, viet
     i = next(i for i in range(SO_BAN) if tt(i, "DT-ZR", "DT-ZR-05") == "ap")
     b, (nam, thang, ngay, sinh), l3, l4 = ban(i)
     j = them_viet(X.luan_doan_json(luan_doan(b, "DT-ZR", nam, thang, ngay, Q.nguoi_quet(sinh, b), l3=l3, l4=l4)))
     ra = list(_chuoi(j["loi_luan"]))
     for c in j["ap"] + j["khong_ap"] + j["chua_xet"]:
         if c["ma"] in ("DT-ZR-02", "DT-ZR-05"):
-            g = c.get("ghi_chu_viet", "")
+            g = viet(c["ghi_chu_ky_thuat"])          # bản dịch của ghi chú (không còn xuất ở ghi_chu_viet từ 22/12/2026)
             ra.append(g[:g.index("”")] if g.startswith("“") and "”" in g else g)
     return ra
 
