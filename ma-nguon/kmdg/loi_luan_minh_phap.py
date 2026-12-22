@@ -26,7 +26,7 @@ lúc chạy theo công thức từ nhãn câu LL-1, không viết sẵn bằng A
 from dataclasses import replace
 from types import SimpleNamespace
 
-from .co_so import CAN, CHI
+from .co_so import LUC_THAP
 from .goi_y_huong import HUONG_8, TOI_DA_HANG_DAU
 from .hon_nhan_hai_ben import doi_loi, phia_loi
 from .l5_minh_phap import qh_cung
@@ -38,7 +38,6 @@ from .ten_viet import TEN_TRANG_THAI_VIET, viet
 from .vi_dieu_kien import vi_minh_phap
 
 VUONG_MP = VUONG_5
-NAM_SINH_THU = tuple(CAN[i % 10] + CHI[i % 12] for i in range(60))
 MA_XUAT_HANH = "L5M-ZS-50"   # XY-H tr.pdf 63 出行 (thêm vào bảng quy tắc ở LL-5)
 XEP_XUAT_HANH = {"生": ("nen", "nâng đỡ (sinh) chỗ năm sinh của người đi: đi tốt"),
                  "比和": ("nen", "cùng hành với chỗ năm sinh của người đi (phù trợ): đi tốt"),
@@ -332,7 +331,7 @@ def gan_loi_luan(cc, ldm, vai_ta: str | None = None, goi_y_huong: bool = True, c
     def cau_ap(x):
         return list({c.cau: _cau(c) for c in x.cau if c.cau in NHAN_CAU}.values())
     if lap_lai and "nien_menh" in thieu:
-        thu["nien_menh"] = lambda: (cau_ap(lap_lai(x, cung_phuong)) for x in NAM_SINH_THU)
+        thu["nien_menh"] = lambda: (cau_ap(lap_lai(x, cung_phuong)) for x in LUC_THAP)
     if lap_lai and "huong" in thieu:
         thu["huong"] = lambda: (cau_ap(lap_lai(None, p)) for p in sorted(HUONG_8))
     return replace(ldm, loi_luan=loi_luan_mp(cc, m, ldm, vai_ta, gy, cung_phuong, ngay, thu), goi_y_huong=gy)

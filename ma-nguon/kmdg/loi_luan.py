@@ -469,7 +469,7 @@ def _thu_pb(m, ld, nc, vai: dict) -> dict:
     """{ô nhập: hàm sinh danh sách câu áp theo từng giá trị} cho các câu đang chờ (hướng; năm sinh / ngày sinh). Chỉ xét lại các câu
     ấy, không chạy lại cả bàn. Năm sinh và ngày sinh thử cùng một can chi (60 giá trị)."""
     from dataclasses import replace
-    from .co_so import CAN, CHI
+    from .co_so import LUC_THAP
     from .l5_dung_than import cau_thua, xet_cau
     from .l5_yeu_to import NguoiHoi
     cau = {c.ma: c for c in m.cau}
@@ -485,8 +485,7 @@ def _thu_pb(m, ld, nc, vai: dict) -> dict:
         ra["huong"] = lambda: sinh("huong", (replace(nc, huong=p, canh_bao=[]) for p in sorted(PHUONG)))
     if cho["nien_menh"]:
         def ds():
-            for i in range(60):
-                cc = CAN[i % 10] + CHI[i % 12]
+            for cc in LUC_THAP:
                 cu = nc.nguoi
                 yield replace(nc, canh_bao=[], nguoi=NguoiHoi(cu and cu.nam_sinh or cc, cu and cu.ngay_sinh or cc))
         ra["nien_menh"] = lambda: sinh("nien_menh", ds())

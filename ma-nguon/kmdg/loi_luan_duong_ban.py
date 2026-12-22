@@ -327,7 +327,7 @@ def _vi_db(nc, m, vai: dict):
 
 def _thu_db(nc, m, ldm, ap: list, vai: dict) -> dict:
     """{ô nhập: hàm sinh danh sách câu áp theo từng giá trị}: tám hướng, 60 năm sinh. Chỉ xét lại các câu đang chờ ô ấy."""
-    from .co_so import CAN, CHI
+    from .co_so import LUC_THAP
     cho = {"huong": [], "nien_menh": []}
     for kq in ldm.cau:
         if kq.trang_thai == "khong_xet" and kq.ma not in CAU_PHUONG_TIEN:
@@ -339,8 +339,7 @@ def _thu_db(nc, m, ldm, ap: list, vai: dict) -> dict:
         ra["huong"] = lambda: (ap + _xet(nc, m, cho["huong"], {**vai, **{t: (f"cung:{p}",) for t in vai_huong(m)}})[0]
                                for p in sorted(HUONG_8))
     if cho["nien_menh"]:
-        ra["nien_menh"] = lambda: (ap + _xet(replace(nc, nam_menh=CAN[i % 10] + CHI[i % 12], canh_bao=[]), m, cho["nien_menh"], vai)[0]
-                                   for i in range(60))
+        ra["nien_menh"] = lambda: (ap + _xet(replace(nc, nam_menh=cc, canh_bao=[]), m, cho["nien_menh"], vai)[0] for cc in LUC_THAP)
     return ra
 
 

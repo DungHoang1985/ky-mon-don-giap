@@ -50,7 +50,7 @@ mã tính đã ghi sẵn (vd "CQ tr.pdf 46 [in 31]"), rỗng nếu không có. M
 thái "Cần soát: …" (test bắt trường hợp này).
 """
 import dataclasses
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from enum import Enum
 
 from .bien_the import BIEN_THE, CHUA_NOI, CHUYEN_BAN, DA_KHOA, HE_MINH_PHAP, PHI_BAN, ThamSo, bien_the_cua
@@ -213,12 +213,13 @@ def _doi_gio(tt, tham_so) -> dict:
             "gio_dong_ho": thuan(dh), "gio_chan_thai_duong": thuan(chan), "lech_giay": lech,
             "phuong_trinh_thoi_gian_giay": round(phuong_trinh_thoi_gian(tt.thoi_diem_utc)),
             "canh_dong_ho": canh[0], "canh_chan_thai_duong": canh[1], "doi_canh": canh[0] != canh[1], "doi_ngay": doi_ngay,
-            "loi": f"Giờ đồng hồ {dh:%H:%M}; giờ chân thái dương {chan:%H:%M:%S}, " + (
+            "loi": f"Giờ đồng hồ {dh:{'%H:%M:%S' if dh.second else '%H:%M'}}; giờ chân thái dương {chan:%H:%M:%S}, " + (
                 "trùng giờ đồng hồ." if lech == 0 else f"{'nhanh' if lech > 0 else 'chậm'} hơn đồng hồ {_phut_giay(lech)}.")}
     s = sat_ranh_gioi_gio(g)
     if s is not None:
-        ra["sat_ranh_gioi_gio"] = {**s, "loi": f"Sát ranh giới giờ: {ten[0].lower() + ten[1:]} {g:%H:%M:%S} chỉ cách mốc {s['moc']} có "
-                                               f"{s['cach_giay']} giây, là lúc đổi canh giờ" + (" và đổi ngày" if s["doi_ngay"] else "")
+        ra["sat_ranh_gioi_gio"] = {**s, "loi": f"Sát ranh giới giờ: {ten[0].lower() + ten[1:]} {g:%H:%M:%S} " + (
+                                                   f"chỉ cách mốc {s['moc']} có {s['cach_giay']} giây" if s["cach_giay"] else
+                                                   f"rơi đúng mốc {s['moc']}") + f", là lúc đổi canh giờ" + (" và đổi ngày" if s["doi_ngay"] else "")
                                                + ". Đồng hồ hay kinh độ lệch một chút là ra bàn khác; nên lập thêm bàn của canh bên cạnh để so."}
     return ra
 

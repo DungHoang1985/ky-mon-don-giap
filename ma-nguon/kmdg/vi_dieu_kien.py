@@ -10,6 +10,7 @@ từ không có nguồn ở hệ nào thì hệ ấy không dùng được (KeyE
 import re
 
 from .loi import ChuaCoNguon
+from .suy_dien import VO_KHI
 
 HE = ("PB", "DB", "MP")
 # khóa → (từ, giải nghĩa, {hệ: mã nguồn}, mẫu tìm từ trong lời)
@@ -44,7 +45,6 @@ GIAI_TRONG_TIEN = "sách gọi vậy khi ô chưa đủ sức; không có nghĩa
 TU_NGUYEN = ("cua_tot", "cua_xau", "the_tot", "the_xau", "manh", "yeu")
 DAU = re.compile(r"\{([a-z_]+)\}")
 MON = {"休": "Hưu", "生": "Sinh", "伤": "Thương", "杜": "Đỗ", "景": "Cảnh", "死": "Tử", "惊": "Kinh", "开": "Khai"}
-SUY_DU = frozenset("休囚死废")
 MANH_DU = frozenset("旺相")
 
 
@@ -250,7 +250,7 @@ def _cung_db(c, dk, qh, A, B):
 def _bac_db(vi_tri_tap):
     def f(c, dk, A, *ar):
         tap = set(ar[vi_tri_tap])
-        return MANH(c, dk, A) if tap <= MANH_DU else YEU(c, dk, A) if tap <= SUY_DU else None
+        return MANH(c, dk, A) if tap <= MANH_DU else YEU(c, dk, A) if tap <= VO_KHI else None
     return f
 
 
@@ -266,7 +266,7 @@ def _tt_db(c, dk, A, tap, ma, ten):
 
 
 def _mon_dd(c, dk, A, bac, *_):
-    return MANH(c, dk, A) if set(bac) <= MANH_DU else YEU(c, dk, A) if set(bac) <= SUY_DU else None
+    return MANH(c, dk, A) if set(bac) <= MANH_DU else YEU(c, dk, A) if set(bac) <= VO_KHI else None
 
 
 def _hanh_db(c, dk, qh, A, B):
