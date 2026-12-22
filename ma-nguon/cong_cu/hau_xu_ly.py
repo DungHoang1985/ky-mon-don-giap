@@ -7,11 +7,16 @@ Mỗi chỗ sửa được đếm theo quy tắc để soát lại.
 Lệnh:
     python hau_xu_ly.py            # xử lý mọi sách đã có
     python hau_xu_ly.py --sach CQ  # một sách
+
+Báo cáo ghi ra BAO_CAO_CHUYEN_CHU.tu-dong.md (tệp riêng của script, ghi đè mỗi lượt; đầu tệp nêu sách có / thiếu). Script không
+ghi BAO_CAO_CHUYEN_CHU.md: tệp đó là của người.
 """
 import argparse
 import json
+import os
 import re
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -250,8 +255,30 @@ def xu_ly_docx(ma):
     return {"ma": ma, "so_doan": len(ds)}
 
 
+TEN_BAO_CAO = "BAO_CAO_CHUYEN_CHU.tu-dong.md"
+
+
+def ghi_thay(tep, chu):
+    """Ghi ra tệp tạm cùng thư mục rồi thay nguyên tử: bị ngắt giữa chừng thì bản cũ còn nguyên."""
+    fd, tam = tempfile.mkstemp(dir=tep.parent, prefix=tep.name, suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(chu)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tam, tep)
+    finally:
+        if os.path.exists(tam):
+            os.remove(tam)
+
+
 def bao_cao(kq):
-    ra = ["# Báo cáo chuyển chữ sách gốc", "",
+    co = [k["ma"] for k in kq]
+    thieu = [ma for ma in SACH if ma not in co]
+    ra = ["<!-- Tệp do hau_xu_ly.py sinh ra; sửa tay sẽ mất ở lần chạy sau. -->",
+          "# Báo cáo chuyển chữ sách gốc" + (" (MỘT PHẦN)" if thieu else ""), "",
+          f"- Sách có ({len(co)}/{len(SACH)}): {', '.join(co) or 'không có'}",
+          f"- Sách thiếu (không chạy lượt này hoặc không có dữ liệu): {', '.join(thieu) or 'không'}", "",
           "| Sách | Trang PDF | OCR | Lớp chữ | Tin cậy TB | Trang in đọc được | suy ra | không xác định | Số chỗ sửa tự động | Trang cần soát |",
           "|---|---|---|---|---|---|---|---|---|---|"]
     chi_tiet = []
@@ -267,15 +294,22 @@ def bao_cao(kq):
             chi_tiet.append("| Trang PDF | Trang in | Cờ | Tin cậy |\n|---|---|---|---|")
             for p, tp, c, t in k["co"]:
                 chi_tiet.append(f"| {p} | {tp if tp is not None else '?'} | {', '.join(c)} | {t} |")
-    (RA / "BAO_CAO_CHUYEN_CHU.md").write_text("\n".join(ra + chi_tiet) + "\n", encoding="utf-8")
+    ghi_thay(RA / TEN_BAO_CAO, "\n".join(ra + chi_tiet) + "\n")
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sach", nargs="*", default=list(SACH))
-    ns = ap.parse_args()
+    ap.add_argument("--sach", nargs="*", action="extend")
+    ns = ap.parse_args(argv)
+    # Kiểm hết tham số trước khi ghi bất cứ gì.
+    if ns.sach == []:
+        ap.error("--sach cần ít nhất một mã sách")
+    chon = list(dict.fromkeys(ns.sach or SACH))
+    sai = [ma for ma in chon if ma not in SACH]
+    if sai:
+        ap.error(f"mã sách không có: {', '.join(sai)} (có: {', '.join(SACH)})")
     kq = []
-    for ma in ns.sach:
+    for ma in chon:
         k = xu_ly_docx(ma) if SACH[ma].endswith(".docx") else xu_ly(ma)
         if k:
             kq.append(k)
