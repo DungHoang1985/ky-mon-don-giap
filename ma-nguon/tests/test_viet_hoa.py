@@ -64,7 +64,7 @@ def mau():
         X.lap_luan_doan_muc_chuyen_ban_json(T, "DB-QT", "甲辰"),
         X.lap_luan_doan_muc_minh_phap_json(T, "MP-QC" if "MP-QC" in {m["ma"] for m in X.muc_minh_phap_json()}
                                            else X.muc_minh_phap_json()[0]["ma"], None, None, "甲辰", 2),
-        X.danh_muc_json(False),
+        X.danh_muc_json(),
     ]
 
 
@@ -115,7 +115,7 @@ def test_khoa_han_co_ban_viet():
 
 
 def test_tu_dien_viet_trong_danh_muc():
-    td = X.danh_muc_json(False)["tu_dien_viet"]
+    td = X.danh_muc_json()["tu_dien_viet"]
     assert td["nhan"] == "dịch máy, chưa hiệu đính"
     assert len(td["sao"]) == 9 and len(td["mon"]) == 9 and td["tiet_khi"]["立冬"] == "Lập Đông"
 

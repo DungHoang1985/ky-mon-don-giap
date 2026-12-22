@@ -65,7 +65,7 @@ def ca(rong: bool = True):
         if t not in chup_json.THOI_DIEM_MUC:
             for m in pb:
                 ra.append(("pb_muc", f"{t}|{m}", lambda t=t, m=m: X.lap_luan_doan_json(t, m, nien_menh="乙巳")))
-    ra.append(("dm", "", lambda: X.danh_muc_json(False)))
+    ra.append(("dm", "", lambda: X.danh_muc_json()))
     ra.append(("bang", "khac_ung", X.bang_khac_ung_json))
     ra.append(("bang", "loai_than", X.bang_loai_than_json))
     return ra

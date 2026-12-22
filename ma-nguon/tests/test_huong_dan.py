@@ -150,7 +150,7 @@ def test_trang_in_theo_do_lech(hd):
 
 
 def test_danh_muc_mang_huong_dan_va_json_doc_lai(hd):
-    dm = X.danh_muc_json(False)
+    dm = X.danh_muc_json()
     assert dm["huong_dan"] == hd
     assert json.loads(json.dumps(dm["huong_dan"], ensure_ascii=False)) == hd
     dm["huong_dan"]["khai_niem"].clear()  # bản sao: sửa không ảnh hưởng gốc
