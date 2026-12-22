@@ -1,0 +1,48 @@
+# Git chỉ dùng tại máy, KHÔNG đẩy lên mạng (sách còn bản quyền; CLAUDE.md quy tắc 6).
+
+# Bản số sách gốc: không sửa, không commit (CLAUDE.md "Cấu trúc thư mục")
+/sach-goc/
+
+# PDF bản dịch: còn bản quyền, lớn (146 MB), sinh lại được bằng cong_cu/lap_pdf_ban_dich.py.
+# Giữ lại hai bảng nhỏ không sinh lại được (sửa tay, đánh dấu trang có hình).
+/ban-dich-pdf/*
+!/ban-dich-pdf/sua_tay.csv
+!/ban-dich-pdf/trang_co_hinh.csv
+
+# Đồ tạm, bộ đệm
+_tam/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Môi trường Python dựng tại máy (xem README.md)
+.venv*/
+venv/
+
+# Kết quả quét 1.080 bàn lưu theo mã băm kmdg (ma-nguon/cong_cu/quet_1080.py), sinh lại được
+.luu-quet/
+
+# Ảnh trang xuất từ sach-goc để thử nghiệm: không commit
+/bao-cao/thu-nghiem-dieu-phoi/*.png
+/KEY.txt
+# Khóa một tiến trình của công cụ lô (gui-lo-batch tạo lúc chạy)
+lo/*/dang-chay.khoa
+bao-cao/luot-sd/do_sd2.json
+
+# Chuyển Orca 14/12/2026 (C3): khóa, bí mật, tạm. Không commit ở bất kỳ thư mục nào.
+KEY.txt
+*-KEY.txt
+.env
+.env.*
+keys.json
+cookies.txt
+cookies*.txt
+*.cookies
+cookies.json
+token.json
+*_token.json
+*-token.json
+client_secret*.json
+node_modules/
+*.tmp
+# Tệp trên 50 MB: không commit (git không tự chặn theo dung lượng; kiểm trước khi commit)

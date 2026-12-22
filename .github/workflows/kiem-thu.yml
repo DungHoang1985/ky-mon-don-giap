@@ -1,0 +1,64 @@
+# Chạy lớp nhanh của bộ pytest Kỳ Môn (bỏ test slow) ở mỗi PR và push main.
+# Bản xuất không có văn bản sách, phần lớn đáp án trích từ sách, báo cáo, tài liệu gốc kho: phép kiểm cần các thứ đó được bỏ
+# theo .github/kiem-thu-bo-qua.txt (mỗi dòng một tham số --ignore / --deselect của pytest) và vẫn chạy trên máy với kho đủ.
+name: kiem-thu
+on:
+  pull_request:
+  push:
+    branches: [main]
+concurrency:
+  group: kiem-thu-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ma-nguon
+    env:
+      PYTHONIOENCODING: utf-8
+      OPENBLAS_NUM_THREADS: "1"
+      KMDG_THIEN_VAN: ${{ github.workspace }}/_thien_van
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-test.txt
+      - run: pip install -r ../requirements-test.txt
+      # Lịch thiên văn de421.bsp (JPL, công khai) để ngoài kho; giữ trong bộ đệm Actions
+      - uses: actions/cache@v4
+        with:
+          path: _thien_van
+          key: de421-v1
+      - name: Tải de421.bsp nếu chưa có
+        working-directory: .
+        run: |
+          mkdir -p _thien_van
+          # JPL đã chuyển de421.bsp vào thư mục a_old_versions (đường cũ trả 404)
+          URL=https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/a_old_versions/de421.bsp
+          SHA=08b20db2ae22488650641c5a9033e5bfda4b1c4b440cfeaf20f621cfa18ecdb3
+          F=_thien_van/de421.bsp
+          if [ -f "$F" ] && ! echo "$SHA  $F" | sha256sum -c --quiet -; then rm -f "$F"; fi
+          if [ ! -f "$F" ]; then
+            curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -o "$F" "$URL"
+            echo "$SHA  $F" | sha256sum -c -
+          fi
+      - name: Lớp nhanh
+        # Danh sách bỏ qua phải có và đọc được; không có dòng `--` nào thì vẫn chạy pytest (không tham số bỏ qua).
+        run: |
+          F=../.github/kiem-thu-bo-qua.txt
+          if [ ! -f "$F" ] || [ ! -r "$F" ]; then echo "thiếu hoặc không đọc được $F" >&2; exit 1; fi
+          BO_QUA=()
+          while IFS= read -r DONG || [ -n "$DONG" ]; do
+            DONG=${DONG%$'\r'}
+            case "$DONG" in --*) BO_QUA+=("$DONG") ;; esac
+          done < "$F"
+          echo "tham số bỏ qua: ${#BO_QUA[@]}"
+          python -m pytest -m "not slow" -p no:cacheprovider "${BO_QUA[@]}"

@@ -1,0 +1,6 @@
+# Chạy bộ test (ma-nguon/tests): engine + pytest + ephem (test_cq_quyen38 tính tiết khí độc lập bằng PyEphem).
+-r requirements.txt
+pytest==9.1.1
+ephem==4.2.1
+# Đo độ phủ (audit N5, Đợt 2 13/11/2026): python -m coverage run --branch --source=kmdg,cong_cu -m pytest
+coverage==7.10.7

@@ -1,0 +1,748 @@
+he,ma_muc,ten_viec,kieu_viec,phia,vai,ten_vai,cuc_tinh,nhay_cam,nguon,ghi_chu
+PB,DT-TJ,Đi tòng quân,thanh_bai,-,武士,bạn,ta,0,CQ tr.pdf 46 [in 31] 「占投军」,
+PB,DT-TJ,Đi tòng quân,thanh_bai,-,主帅,người chỉ huy,mong_hop,0,CQ tr.pdf 46 [in 31] 「占投军」,
+PB,DT-ZL,Giặc đến hay đi,mo_ta_2_chieu,-,庚,quân địch,doi,1,CQ tr.pdf 46 [in 31] 「占贼来去」,
+PB,DT-ZL,Giặc đến hay đi,mo_ta_2_chieu,-,白入荧,giặc kéo đến,trung,1,CQ tr.pdf 46 [in 31] 「占贼来去」,
+PB,DT-ZL,Giặc đến hay đi,mo_ta_2_chieu,-,荧入白,giặc rút đi,trung,1,CQ tr.pdf 46 [in 31] 「占贼来去」,
+PB,DT-SB,Thắng hay bại,doi_khang,主,主,bên chủ,ta,1,CQ tr.pdf 47 [in 32] 「占胜败」,
+PB,DT-SB,Thắng hay bại,doi_khang,主,客,bên khách,doi,1,CQ tr.pdf 47 [in 32] 「占胜败」,
+PB,DT-SB,Thắng hay bại,doi_khang,主,景惊,thế trận chính,trung,1,CQ tr.pdf 47 [in 32] 「占胜败」,
+PB,DT-SB,Thắng hay bại,doi_khang,主,日干,bên chủ (can ngày),ta,1,CQ tr.pdf 47 [in 32] 「占胜败」,
+PB,DT-SB,Thắng hay bại,doi_khang,客,主,bên chủ,doi,1,CQ tr.pdf 47 [in 32] 「占胜败」,
+PB,DT-SB,Thắng hay bại,doi_khang,客,客,bên khách,ta,1,CQ tr.pdf 47 [in 32] 「占胜败」,
+PB,DT-SB,Thắng hay bại,doi_khang,客,景惊,thế trận chính,trung,1,CQ tr.pdf 47 [in 32] 「占胜败」,
+PB,DT-SB,Thắng hay bại,doi_khang,客,日干,bên chủ (can ngày),doi,1,CQ tr.pdf 47 [in 32] 「占胜败」,
+PB,DT-WV,"Quan văn, quan võ thăng chức",thanh_bai,-,门,chức vụ,mong_dat,0,CQ tr.pdf 49 [in 34] 「占文武升迁」,
+PB,DT-WV,"Quan văn, quan võ thăng chức",thanh_bai,-,年命,bạn,ta,0,CQ tr.pdf 49 [in 34] 「占文武升迁」,
+PB,DT-WV,"Quan văn, quan võ thăng chức",thanh_bai,-,太岁,nhà vua,mong_hop,0,CQ tr.pdf 49 [in 34] 「占文武升迁」,
+PB,DT-WV,"Quan văn, quan võ thăng chức",thanh_bai,-,值符,cấp trên,mong_hop,0,CQ tr.pdf 49 [in 34] 「占文武升迁」,
+PB,DT-WV,"Quan văn, quan võ thăng chức",thanh_bai,-,月建,quan bộ (tháng — nguyệt kiến),mong_hop,0,CQ tr.pdf 49 [in 34] 「占文武升迁」,
+PB,DT-ZR,Đang tại chức có được thăng không,thanh_bai,-,开,chức vụ,ta,0,CQ tr.pdf 49 [in 34] 「占在任升迁」,
+PB,DT-ZR,Đang tại chức có được thăng không,thanh_bai,-,岁干,can năm,mong_hop,0,CQ tr.pdf 49 [in 34] 「占在任升迁」,
+PB,DT-ZR,Đang tại chức có được thăng không,thanh_bai,-,月建,quan bộ (tháng — nguyệt kiến),mong_hop,0,CQ tr.pdf 49 [in 34] 「占在任升迁」,
+PB,DT-QG,"Cầu quan, xin chức",thanh_bai,-,开,chức quan,mong_dat,0,CQ tr.pdf 49 [in 34] 「占求官」,
+PB,DT-QG,"Cầu quan, xin chức",thanh_bai,-,年命,bạn,ta,0,CQ tr.pdf 49 [in 34] 「占求官」,
+PB,DT-CR,Ra làm quan ở phương nào,mo_ta,-,开,nơi nhậm chức,trung,0,CQ tr.pdf 50 [in 35] 「占出任何方」,
+PB,DT-YG,Ra mắt người quyền quý,thanh_bai,-,贵,người quyền quý,mong_hop,0,CQ tr.pdf 50 [in 35] 「占谒贵」,
+PB,DT-YG,Ra mắt người quyền quý,thanh_bai,-,日干,bạn,ta,0,CQ tr.pdf 50 [in 35] 「占谒贵」,
+PB,DT-BE,Bệnh tật,benh,-,病人,người bệnh,ta,1,CQ tr.pdf 59 [in 44] 「占病」,người bệnh có thể không phải người hỏi: vẫn là phía mình bênh (ta)
+PB,DT-BE,Bệnh tật,benh,-,病神,bệnh tình,doi,1,CQ tr.pdf 59 [in 44] 「占病」,người bệnh có thể không phải người hỏi: vẫn là phía mình bênh (ta)
+PB,DT-BJ,Bệnh lành hay dữ,benh,-,病神,bệnh tình,doi,1,CQ tr.pdf 60 [in 45] 「占病吉凶」,日干 = người bệnh
+PB,DT-BJ,Bệnh lành hay dữ,benh,-,日干,người bệnh,ta,1,CQ tr.pdf 60 [in 45] 「占病吉凶」,日干 = người bệnh
+PB,DT-KC,Khoa cử,thanh_bai,-,主考,chủ khảo,mong_hop,0,CQ tr.pdf 58 [in 43] 「占科举」,
+PB,DT-KC,Khoa cử,thanh_bai,-,副,phó chủ khảo,mong_hop,0,CQ tr.pdf 58 [in 43] 「占科举」,
+PB,DT-KC,Khoa cử,thanh_bai,-,帘官,quan coi thi,mong_hop,0,CQ tr.pdf 58 [in 43] 「占科举」,
+PB,DT-KC,Khoa cử,thanh_bai,-,朱雀,quan tiến cử bài,mong_hop,0,CQ tr.pdf 58 [in 43] 「占科举」,
+PB,DT-KC,Khoa cử,thanh_bai,-,文章,bài thi,mong_dat,0,CQ tr.pdf 58 [in 43] 「占科举」,
+PB,DT-KC,Khoa cử,thanh_bai,-,士子,bạn,ta,0,CQ tr.pdf 58 [in 43] 「占科举」,
+PB,DT-XH,"Thi Hương, thi Hội",thanh_bai,-,士子,bạn,ta,0,CQ tr.pdf 59 [in 44] 「占乡会试」,
+PB,DT-XH,"Thi Hương, thi Hội",thanh_bai,-,总裁,chủ khảo,mong_hop,0,CQ tr.pdf 59 [in 44] 「占乡会试」,
+PB,DT-XH,"Thi Hương, thi Hội",thanh_bai,-,房师,thầy chấm bài,mong_hop,0,CQ tr.pdf 59 [in 44] 「占乡会试」,
+PB,DT-XH,"Thi Hương, thi Hội",thanh_bai,-,文章,bài thi,mong_dat,0,CQ tr.pdf 59 [in 44] 「占乡会试」,
+PB,DT-YS,"Có mang, ngày nào sinh",benh,-,产室,nơi sinh,trung,1,CQ tr.pdf 67 [in 52] 「占孕何日生」,thai sản: mẹ và con đều là phía mình bênh
+PB,DT-YS,"Có mang, ngày nào sinh",benh,-,产母,người mẹ,ta,1,CQ tr.pdf 67 [in 52] 「占孕何日生」,thai sản: mẹ và con đều là phía mình bênh
+PB,DT-YS,"Có mang, ngày nào sinh",benh,-,小儿,đứa bé,ta,1,CQ tr.pdf 67 [in 52] 「占孕何日生」,thai sản: mẹ và con đều là phía mình bênh
+PB,DT-YS,"Có mang, ngày nào sinh",benh,-,地星,thân mẹ,ta,1,CQ tr.pdf 67 [in 52] 「占孕何日生」,thai sản: mẹ và con đều là phía mình bênh
+PB,DT-TX,Thai là trai hay gái,mo_ta,-,母,người mẹ,ta,1,CQ tr.pdf 67 [in 52] 「占胎息男女」,
+PB,DT-TX,Thai là trai hay gái,mo_ta,-,胎,thai nhi,ta,1,CQ tr.pdf 67 [in 52] 「占胎息男女」,
+PB,DT-TX,Thai là trai hay gái,mo_ta,-,产室,nơi sinh,trung,1,CQ tr.pdf 67 [in 52] 「占胎息男女」,
+PB,DT-YX,Thư tin từ xa,thanh_bai,-,信,tin tức,mong_dat,0,CQ tr.pdf 63 [in 48] 「占远信」,
+PB,DT-XS,Tin tức thật hay giả,mo_ta_2_chieu,-,景,tin tức,trung,0,CQ tr.pdf 63 [in 48] 「占信息虚实」,
+PB,DT-XS,Tin tức thật hay giả,mo_ta_2_chieu,-,朱,lời đồn,trung,0,CQ tr.pdf 63 [in 48] 「占信息虚实」,
+PB,DT-GK,Người đi xa bao giờ về,mo_ta,-,行人,người đi xa,mong_hop,0,CQ tr.pdf 54 [in 39] 「占行人归期」,
+PB,DT-SW,Mất đồ vật,thanh_bai,-,失主,bạn,ta,0,CQ tr.pdf 61 [in 46] 「占失物」,
+PB,DT-SW,Mất đồ vật,thanh_bai,-,失物,đồ bị mất,mong_dat,0,CQ tr.pdf 61 [in 46] 「占失物」,
+PB,DT-GO,Đánh thành,doi_khang,-,攻,bên tấn công,ta,1,CQ tr.pdf 46 [in 31] 「占攻城」,việc đối kháng sách định sẵn phía người hỏi (theo tên mục): không chọn phía (đánh thành: ta là bên tấn công)
+PB,DT-GO,Đánh thành,doi_khang,-,守,bên giữ thành,doi,1,CQ tr.pdf 46 [in 31] 「占攻城」,việc đối kháng sách định sẵn phía người hỏi (theo tên mục): không chọn phía (đánh thành: ta là bên tấn công)
+PB,DT-GO,Đánh thành,doi_khang,-,地禽,tướng giữ thành,doi,1,CQ tr.pdf 46 [in 31] 「占攻城」,việc đối kháng sách định sẵn phía người hỏi (theo tên mục): không chọn phía (đánh thành: ta là bên tấn công)
+PB,DT-SC,Giữ thành,doi_khang,-,守,bên giữ thành,ta,1,CQ tr.pdf 46 [in 31] 「占守城」,việc đối kháng sách định sẵn phía người hỏi (theo tên mục): không chọn phía (giữ thành: ta là bên giữ)
+PB,DT-SC,Giữ thành,doi_khang,-,攻,bên tấn công,doi,1,CQ tr.pdf 46 [in 31] 「占守城」,việc đối kháng sách định sẵn phía người hỏi (theo tên mục): không chọn phía (giữ thành: ta là bên giữ)
+PB,DT-LJ,"Giặc đến biên giới, thành giữ được không",doi_khang,-,客,giặc,doi,1,CQ tr.pdf 46 [in 31] 「占贼临境城可守否」,việc đối kháng sách định sẵn phía người hỏi (theo tên mục): không chọn phía (ta_sach 主)
+PB,DT-LJ,"Giặc đến biên giới, thành giữ được không",doi_khang,-,主,bên giữ thành,ta,1,CQ tr.pdf 46 [in 31] 「占贼临境城可守否」,việc đối kháng sách định sẵn phía người hỏi (theo tên mục): không chọn phía (ta_sach 主)
+PB,DT-ZF,Giặc có đến không,mo_ta_2_chieu,-,-,,trung,1,CQ tr.pdf 47 [in 32] 「占贼来否」,mục không có vai: giặc đến / không đến
+PB,DT-ZF,Giặc có đến không,mo_ta_2_chieu,-,天上,quân giặc (thiên bàn),doi,1,CQ tr.pdf 47 [in 32] 「占贼来否」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+PB,DT-ZF,Giặc có đến không,mo_ta_2_chieu,-,地上,phe bạn (địa bàn),ta,1,CQ tr.pdf 47 [in 32] 「占贼来否」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+PB,DT-CJ,"Vào chầu, được dẫn ra mắt vua",thanh_bai,-,休,đường ra mắt,trong_tai,0,CQ tr.pdf 49 [in 34] 「占朝觐引见」,
+PB,DT-CJ,"Vào chầu, được dẫn ra mắt vua",thanh_bai,-,天子,nhà vua,mong_hop,0,CQ tr.pdf 49 [in 34] 「占朝觐引见」,
+PB,DT-CJ,"Vào chầu, được dẫn ra mắt vua",thanh_bai,-,引见人,bạn,ta,0,CQ tr.pdf 49 [in 34] 「占朝觐引见」,
+PB,DT-JD,"Bị giáng chức, điều chuyển",thanh_bai,-,门,chức vụ của bạn,ta,0,CQ tr.pdf 49 [in 34] 「占降调」,"NL-9 A (anh Dũng duyệt 12/12/2026): 门 = chức vụ của chính người hỏi, đứng thay ta (CQ tr.pdf 49 「开门受克，文官降调」)"
+PB,DT-JD,"Bị giáng chức, điều chuyển",thanh_bai,-,太岁,nhà vua,mong_hop,0,CQ tr.pdf 49 [in 34] 「占降调」,"NL-9 A (anh Dũng duyệt 12/12/2026): 门 = chức vụ của chính người hỏi, đứng thay ta (CQ tr.pdf 49 「开门受克，文官降调」)"
+PB,DT-JD,"Bị giáng chức, điều chuyển",thanh_bai,-,值符,cấp trên,mong_hop,0,CQ tr.pdf 49 [in 34] 「占降调」,"NL-9 A (anh Dũng duyệt 12/12/2026): 门 = chức vụ của chính người hỏi, đứng thay ta (CQ tr.pdf 49 「开门受克，文官降调」)"
+PB,DT-JD,"Bị giáng chức, điều chuyển",thanh_bai,-,月干,bộ ngành,mong_hop,0,CQ tr.pdf 49 [in 34] 「占降调」,"NL-9 A (anh Dũng duyệt 12/12/2026): 门 = chức vụ của chính người hỏi, đứng thay ta (CQ tr.pdf 49 「开门受克，文官降调」)"
+PB,DT-DJ,Kỳ khảo hạch quan lại (đại kế),thanh_bai,-,吏部,người xét công,mong_hop,0,CQ tr.pdf 49 [in 34] 「占大计吉凶」,官星 = chức quan của chính người được xét
+PB,DT-DJ,Kỳ khảo hạch quan lại (đại kế),thanh_bai,-,官星,chức quan,ta,0,CQ tr.pdf 49 [in 34] 「占大计吉凶」,官星 = chức quan của chính người được xét
+PB,DT-XR,"Quan mới đến hiền hay kém, người xứ nào",mo_ta,-,官星,vị quan mới,mong_hop,0,CQ tr.pdf 50 [in 35] 「占新任官员贤劣及何处人」,
+PB,DT-GY,Đến cầu cạnh người khác,thanh_bai,-,所见,người cần gặp,mong_hop,0,CQ tr.pdf 50 [in 35] 「占干谒」,
+PB,DT-GY,Đến cầu cạnh người khác,thanh_bai,-,往见,bạn,ta,0,CQ tr.pdf 50 [in 35] 「占干谒」,
+PB,DT-GY,Đến cầu cạnh người khác,thanh_bai,-,方,hướng đi,trung,0,CQ tr.pdf 50 [in 35] 「占干谒」,
+PB,DT-FR,Đi thăm người,thanh_bai,-,我,bạn,ta,0,CQ tr.pdf 50 [in 35] 「占访人」,
+PB,DT-FR,Đi thăm người,thanh_bai,-,他,người cần gặp,mong_hop,0,CQ tr.pdf 50 [in 35] 「占访人」,
+PB,DT-FR,Đi thăm người,thanh_bai,-,方,hướng đi,trung,0,CQ tr.pdf 50 [in 35] 「占访人」,
+PB,DT-FR,Đi thăm người,thanh_bai,-,临干,người cần gặp,trung,0,CQ tr.pdf 50 [in 35] 「占访人」,
+PB,DT-RL,Có người đến thăm,thanh_bai,-,客,người đến thăm,mong_hop,0,CQ tr.pdf 51 [in 36] 「占人来访」,ta_sach 主
+PB,DT-RL,Có người đến thăm,thanh_bai,-,主,bạn,ta,0,CQ tr.pdf 51 [in 36] 「占人来访」,ta_sach 主
+PB,DT-QK,Mời khách,thanh_bai,-,客,người được mời,mong_hop,0,CQ tr.pdf 51 [in 36] 「占请客」,ta_sach 主
+PB,DT-QK,Mời khách,thanh_bai,-,主,bạn,ta,0,CQ tr.pdf 51 [in 36] 「占请客」,ta_sach 主
+PB,DT-QK,Mời khách,thanh_bai,-,时干,người được mời,mong_hop,0,CQ tr.pdf 51 [in 36] 「占请客」,ta_sach 主
+PB,DT-QK,Mời khách,thanh_bai,-,日干,bạn,ta,0,CQ tr.pdf 51 [in 36] 「占请客」,ta_sach 主
+PB,DT-RS,Vào núi tìm đạo,thanh_bai,-,访,bạn,ta,0,CQ tr.pdf 51 [in 36] 「占入山访道」,
+PB,DT-RS,Vào núi tìm đạo,thanh_bai,-,传,thầy truyền đạo,mong_hop,0,CQ tr.pdf 51 [in 36] 「占入山访道」,
+PB,DT-FY,Đi thăm bạn,thanh_bai,-,主,người cần gặp,mong_hop,0,CQ tr.pdf 51 [in 36] 「占访友」,ta_sach 客
+PB,DT-FY,Đi thăm bạn,thanh_bai,-,客,bạn,ta,0,CQ tr.pdf 51 [in 36] 「占访友」,ta_sach 客
+PB,DT-FY,Đi thăm bạn,thanh_bai,-,方,hướng đi,trung,0,CQ tr.pdf 51 [in 36] 「占访友」,ta_sach 客
+PB,DT-TC,Nhờ người tiến cử có được không,thanh_bai,-,求荐,bạn,ta,0,CQ tr.pdf 52 [in 37] 「占求人推荐否」,
+PB,DT-TC,Nhờ người tiến cử có được không,thanh_bai,-,推荐,người tiến cử,mong_hop,0,CQ tr.pdf 52 [in 37] 「占求人推荐否」,
+PB,DT-TC,Nhờ người tiến cử có được không,thanh_bai,-,值符,cấp trên,phe_ta,0,CQ tr.pdf 52 [in 37] 「占求人推荐否」,
+PB,DT-MG,Xin làm mạc khách (phụ tá phủ quan),thanh_bai,-,宾,bạn,ta,0,CQ tr.pdf 52 [in 37] 「占幕馆」,
+PB,DT-MG,Xin làm mạc khách (phụ tá phủ quan),thanh_bai,-,开,quan chủ,mong_hop,0,CQ tr.pdf 52 [in 37] 「占幕馆」,
+PB,DT-MG,Xin làm mạc khách (phụ tá phủ quan),thanh_bai,-,官长,quan chủ,mong_hop,0,CQ tr.pdf 52 [in 37] 「占幕馆」,
+PB,DT-SG,Nhận dạy học (thư quán),thanh_bai,-,师,bạn,ta,0,CQ tr.pdf 52 [in 37] 「占书馆」,
+PB,DT-SG,Nhận dạy học (thư quán),thanh_bai,-,弟,học trò,mong_hop,0,CQ tr.pdf 52 [in 37] 「占书馆」,
+PB,DT-YY,Vào làm sai dịch ở nha môn,thanh_bai,-,官,quan trên,mong_hop,0,CQ tr.pdf 52 [in 37] 「占应役」,
+PB,DT-YY,Vào làm sai dịch ở nha môn,thanh_bai,-,日干,bạn,ta,0,CQ tr.pdf 52 [in 37] 「占应役」,
+PB,DT-CY,Được cử đi công cán,thanh_bai,-,官,việc được cử,mong_dat,0,CQ tr.pdf 52 [in 37] 「占差遗」,
+PB,DT-CY,Được cử đi công cán,thanh_bai,-,人,bạn,ta,0,CQ tr.pdf 52 [in 37] 「占差遗」,
+PB,DT-TY,Xin thôi việc,thanh_bai,-,官,quan trên,mong_hop,0,CQ tr.pdf 53 [in 38] 「占退役」,"việc muốn rời: 官 sinh ta là 「官有眷恋之情，不准退」 (xấu), khắc ta 准退 — đảo chiều thường; SD-2 xét theo câu sách; soát độc lập SD-1 #6; B5 A (anh Dũng chốt 18/12/2026): 官 = bên kia (mong_hop), giữ ngoại lệ câu riêng — quan sinh ta là không cho thôi"
+PB,DT-TY,Xin thôi việc,thanh_bai,-,日干,bạn,ta,0,CQ tr.pdf 53 [in 38] 「占退役」,"việc muốn rời: 官 sinh ta là 「官有眷恋之情，不准退」 (xấu), khắc ta 准退 — đảo chiều thường; SD-2 xét theo câu sách; soát độc lập SD-1 #6; B5 A (anh Dũng chốt 18/12/2026): 官 = bên kia (mong_hop), giữ ngoại lệ câu riêng — quan sinh ta là không cho thôi"
+PB,DT-QY,Dời chỗ ở tốt hay xấu,thanh_bai,-,方,hướng dọn đến,trung,0,CQ tr.pdf 53 [in 38] 「占迁移吉凶」,
+PB,DT-QY,Dời chỗ ở tốt hay xấu,thanh_bai,-,天乙,nơi ở mới,trung,0,CQ tr.pdf 53 [in 38] 「占迁移吉凶」,
+PB,DT-CH,Đi xa mưu việc,thanh_bai,-,日干,bạn,ta,0,CQ tr.pdf 53 [in 38] 「占出行谋干」,
+PB,DT-CH,Đi xa mưu việc,thanh_bai,-,吉门,đường thuận lợi,trung,0,CQ tr.pdf 53 [in 38] 「占出行谋干」,
+PB,DT-CH,Đi xa mưu việc,thanh_bai,-,人,bạn,ta,0,CQ tr.pdf 53 [in 38] 「占出行谋干」,
+PB,DT-CH,Đi xa mưu việc,thanh_bai,-,年命,năm sinh của bạn,ta,0,CQ tr.pdf 53 [in 38] 「占出行谋干」,
+PB,DT-CH,Đi xa mưu việc,thanh_bai,-,八门,cửa (xét cửa xấu),trung,0,CQ tr.pdf 53 [in 38] 「占出行谋干」,
+PB,DT-SL,"Đi đường thủy, đường bộ tốt hay xấu",thanh_bai,-,休,đường thủy,ta,0,CQ tr.pdf 53 [in 38] 「占出行水陆吉凶」,
+PB,DT-SL,"Đi đường thủy, đường bộ tốt hay xấu",thanh_bai,-,景,đường bộ,ta,0,CQ tr.pdf 53 [in 38] 「占出行水陆吉凶」,
+PB,DT-SL,"Đi đường thủy, đường bộ tốt hay xấu",thanh_bai,-,伤,thuyền xe,ta,0,CQ tr.pdf 53 [in 38] 「占出行水陆吉凶」,
+PB,DT-SL,"Đi đường thủy, đường bộ tốt hay xấu",thanh_bai,-,惊,điềm kinh hãi,trung,0,CQ tr.pdf 53 [in 38] 「占出行水陆吉凶」,
+PB,DT-CZ,Chủ thuyền tốt hay xấu,thanh_bai,-,船主,chủ thuyền,mong_hop,0,CQ tr.pdf 53 [in 38] 「占船主善恶」,
+PB,DT-YD,"Đi xa, định trước ngày về",mo_ta,-,四维,ngày về,trung,0,CQ tr.pdf 54 [in 39] 「占出外预定归期」,
+PB,DT-JA,"Đi xa, ở nhà có yên không",thanh_bai,-,四维,tình hình nhà,phe_ta,0,CQ tr.pdf 54 [in 39] 「占出外不知家中安否」,
+PB,DT-WA,Người đi xa có yên không,thanh_bai,-,方,hướng người ấy đi,mong_hop,0,CQ tr.pdf 54 [in 39] 「占出外之人安否」,方 = chỗ người đi xa đang ở (người thân)
+PB,DT-XW,Người đi xa ở ngoài tốt hay xấu,thanh_bai,-,行人,người đi xa,mong_hop,0,CQ tr.pdf 54 [in 39] 「占行人在外吉凶」,
+PB,DT-QM,"Cầu tài, mưu việc mong muốn",thanh_bai,-,体,chỗ của việc cầu tài — phần của bạn,ta,0,CQ tr.pdf 55 [in 40] 「占求财谋望」,"sách tự phân: 「用生体吉，体生用则不吉」, 体克用 「不为大吉」 — không có câu ta khắc nó là được; soát độc lập SD-1 #4"
+PB,DT-QM,"Cầu tài, mưu việc mong muốn",thanh_bai,-,门,thứ cần được,mong_dat,0,CQ tr.pdf 55 [in 40] 「占求财谋望」,"sách tự phân: 「用生体吉，体生用则不吉」, 体克用 「不为大吉」 — không có câu ta khắc nó là được; soát độc lập SD-1 #4"
+PB,DT-QM,"Cầu tài, mưu việc mong muốn",thanh_bai,-,星,thứ cần được,mong_dat,0,CQ tr.pdf 55 [in 40] 「占求财谋望」,"sách tự phân: 「用生体吉，体生用则不吉」, 体克用 「不为大吉」 — không có câu ta khắc nó là được; soát độc lập SD-1 #4"
+PB,DT-QM,"Cầu tài, mưu việc mong muốn",thanh_bai,-,用,thứ cần được,mong_dat,0,CQ tr.pdf 55 [in 40] 「占求财谋望」,"sách tự phân: 「用生体吉，体生用则不吉」, 体克用 「不为大吉」 — không có câu ta khắc nó là được; soát độc lập SD-1 #4"
+PB,DT-QC,Cầu tài,thanh_bai,-,财神,tiền của,mong_dat,0,CQ tr.pdf 55 [in 40] 「占求财」,
+PB,DT-QC,Cầu tài,thanh_bai,-,财方,nguồn tiền,mong_dat,0,CQ tr.pdf 55 [in 40] 「占求财」,
+PB,DT-QC,Cầu tài,thanh_bai,-,二宫,tiền của và nguồn tiền,mong_dat,0,CQ tr.pdf 55 [in 40] 「占求财」,
+PB,DT-MY,Buôn bán,thanh_bai,-,资本,vốn liếng,ta,0,CQ tr.pdf 55 [in 40] 「占贸易」,"资本 = vốn của chính người hỏi; 利息 sinh vốn 「倍利」, khắc vốn 「折本」 (soát độc lập SD-1 #5); B1 A (anh Dũng chốt 18/12/2026): 利息 = thứ cần được (mong_dat), giữ ngoại lệ câu riêng — tiền lãi sinh vốn mới được, không suy «ta khắc nó là được»"
+PB,DT-MY,Buôn bán,thanh_bai,-,利息,tiền lãi,mong_dat,0,CQ tr.pdf 55 [in 40] 「占贸易」,"资本 = vốn của chính người hỏi; 利息 sinh vốn 「倍利」, khắc vốn 「折本」 (soát độc lập SD-1 #5); B1 A (anh Dũng chốt 18/12/2026): 利息 = thứ cần được (mong_dat), giữ ngoại lệ câu riêng — tiền lãi sinh vốn mới được, không suy «ta khắc nó là được»"
+PB,DT-HH,Hùn vốn làm ăn,thanh_bai,-,我,bạn,ta,0,CQ tr.pdf 55 [in 40] 「占合伙求财」,
+PB,DT-HH,Hùn vốn làm ăn,thanh_bai,-,伙,người hùn vốn,mong_hop,0,CQ tr.pdf 55 [in 40] 「占合伙求财」,
+PB,DT-HH,Hùn vốn làm ăn,thanh_bai,-,生门,nguồn lợi (cửa Sinh),mong_dat,0,CQ tr.pdf 55 [in 40] 「占合伙求财」,
+PB,DT-KD,Mở cửa hàng,thanh_bai,-,开,việc mở tiệm,mong_dat,0,CQ tr.pdf 56 [in 41] 「占开店肆」,
+PB,DT-KD,Mở cửa hàng,thanh_bai,-,日干,bạn,ta,0,CQ tr.pdf 56 [in 41] 「占开店肆」,
+PB,DT-JY,"Giao dịch, mua bán",doi_khang,我,我,bạn,ta,0,CQ tr.pdf 56 [in 41] 「占交易」,"我 = bên bán, 他 = bên mua (JY-05 「经纪人向卖主」 khi 经纪 sinh 我); người hỏi có thể là bên mua: chọn phía; soát độc lập SD-1 #3"
+PB,DT-JY,"Giao dịch, mua bán",doi_khang,我,他,đối tác,mong_hop,0,CQ tr.pdf 56 [in 41] 「占交易」,"我 = bên bán, 他 = bên mua (JY-05 「经纪人向卖主」 khi 经纪 sinh 我); người hỏi có thể là bên mua: chọn phía; soát độc lập SD-1 #3"
+PB,DT-JY,"Giao dịch, mua bán",doi_khang,我,经纪,người môi giới,trong_tai,0,CQ tr.pdf 56 [in 41] 「占交易」,"我 = bên bán, 他 = bên mua (JY-05 「经纪人向卖主」 khi 经纪 sinh 我); người hỏi có thể là bên mua: chọn phía; soát độc lập SD-1 #3"
+PB,DT-JY,"Giao dịch, mua bán",doi_khang,他,我,bạn,mong_hop,0,CQ tr.pdf 56 [in 41] 「占交易」,"我 = bên bán, 他 = bên mua (JY-05 「经纪人向卖主」 khi 经纪 sinh 我); người hỏi có thể là bên mua: chọn phía; soát độc lập SD-1 #3"
+PB,DT-JY,"Giao dịch, mua bán",doi_khang,他,他,đối tác,ta,0,CQ tr.pdf 56 [in 41] 「占交易」,"我 = bên bán, 他 = bên mua (JY-05 「经纪人向卖主」 khi 经纪 sinh 我); người hỏi có thể là bên mua: chọn phía; soát độc lập SD-1 #3"
+PB,DT-JY,"Giao dịch, mua bán",doi_khang,他,经纪,người môi giới,trong_tai,0,CQ tr.pdf 56 [in 41] 「占交易」,"我 = bên bán, 他 = bên mua (JY-05 「经纪人向卖主」 khi 经纪 sinh 我); người hỏi có thể là bên mua: chọn phía; soát độc lập SD-1 #3"
+PB,DT-MH,Mua hàng,thanh_bai,-,人,bạn,ta,0,CQ tr.pdf 56 [in 41] 「占买货」,
+PB,DT-MH,Mua hàng,thanh_bai,-,货,hàng hóa,mong_dat,0,CQ tr.pdf 56 [in 41] 「占买货」,
+PB,DT-TH,Bán tống hàng có được không,thanh_bai,-,我,bạn,ta,0,CQ tr.pdf 56 [in 41] 「占脱货可否」,
+PB,DT-TH,Bán tống hàng có được không,thanh_bai,-,值符,bạn,ta,0,CQ tr.pdf 56 [in 41] 「占脱货可否」,
+PB,DT-TH,Bán tống hàng có được không,thanh_bai,-,甲子戊,bạn,ta,0,CQ tr.pdf 56 [in 41] 「占脱货可否」,
+PB,DT-TH,Bán tống hàng có được không,thanh_bai,-,脱货,người nhận hàng,mong_hop,0,CQ tr.pdf 56 [in 41] 「占脱货可否」,
+PB,DT-TH,Bán tống hàng có được không,thanh_bai,-,经纪,người môi giới,trong_tai,0,CQ tr.pdf 56 [in 41] 「占脱货可否」,
+PB,DT-TQ,Bán tống hàng có lời không,thanh_bai,-,货主,bạn,ta,0,CQ tr.pdf 56 [in 41] 「占脱货求财」,
+PB,DT-TQ,Bán tống hàng có lời không,thanh_bai,-,货物,hàng hóa,mong_dat,0,CQ tr.pdf 56 [in 41] 「占脱货求财」,
+PB,DT-TQ,Bán tống hàng có lời không,thanh_bai,-,资本,vốn liếng,ta,0,CQ tr.pdf 56 [in 41] 「占脱货求财」,
+PB,DT-TQ,Bán tống hàng có lời không,thanh_bai,-,利息,tiền lãi,mong_dat,0,CQ tr.pdf 56 [in 41] 「占脱货求财」,
+PB,DT-JE,Vay mượn,thanh_bai,-,求借,bạn,ta,0,CQ tr.pdf 57 [in 42] 「占借贷」,
+PB,DT-JE,Vay mượn,thanh_bai,-,借家,người cho vay,mong_hop,0,CQ tr.pdf 57 [in 42] 「占借贷」,
+PB,DT-JE,Vay mượn,thanh_bai,-,方,hướng đi,trung,0,CQ tr.pdf 57 [in 42] 「占借贷」,
+PB,DT-JE,Vay mượn,thanh_bai,-,临干,người cho vay,trung,0,CQ tr.pdf 57 [in 42] 「占借贷」,
+PB,DT-JE,Vay mượn,thanh_bai,-,物主,chủ đồ,mong_hop,0,CQ tr.pdf 57 [in 42] 「占借贷」,
+PB,DT-JE,Vay mượn,thanh_bai,-,往借,bạn,ta,0,CQ tr.pdf 57 [in 42] 「占借贷」,
+PB,DT-FZ,Cho vay,thanh_bai,-,放债,bạn,ta,0,CQ tr.pdf 57 [in 42] 「占放债」,
+PB,DT-FZ,Cho vay,thanh_bai,-,天乙,người vay nợ,muc_tieu,0,CQ tr.pdf 57 [in 42] 「占放债」,
+PB,DT-FZ,Cho vay,thanh_bai,-,干仪,người vay nợ,muc_tieu,0,CQ tr.pdf 57 [in 42] 「占放债」,
+PB,DT-TZ,Đòi nợ,thanh_bai,-,欠债,người mắc nợ,muc_tieu,0,CQ tr.pdf 57 [in 42] 「占讨债」,
+PB,DT-TZ,Đòi nợ,thanh_bai,-,讨,người đi đòi,phe_ta,0,CQ tr.pdf 57 [in 42] 「占讨债」,
+PB,DT-TZ,Đòi nợ,thanh_bai,-,值符,bạn,ta,0,CQ tr.pdf 57 [in 42] 「占讨债」,
+PB,DT-DF,Đi nhờ vả xin tiền người giàu (đả trừu phong),thanh_bai,-,人,bạn,ta,0,CQ tr.pdf 57 [in 42] 「占打抽丰」,
+PB,DT-DF,Đi nhờ vả xin tiền người giàu (đả trừu phong),thanh_bai,-,处,người được xin (theo hướng nơi ở),mong_hop,0,CQ tr.pdf 57 [in 42] 「占打抽丰」,
+PB,DT-TS,Thi đồng sinh,thanh_bai,-,试官,quan chấm thi,mong_hop,0,CQ tr.pdf 58 [in 43] 「占童试」,休 = cửa Hưu chỉ là chỗ xét điềm (DT-TS-07)
+PB,DT-TS,Thi đồng sinh,thanh_bai,-,文章,bài thi,mong_dat,0,CQ tr.pdf 58 [in 43] 「占童试」,休 = cửa Hưu chỉ là chỗ xét điềm (DT-TS-07)
+PB,DT-TS,Thi đồng sinh,thanh_bai,-,童生,bạn,ta,0,CQ tr.pdf 58 [in 43] 「占童试」,休 = cửa Hưu chỉ là chỗ xét điềm (DT-TS-07)
+PB,DT-TS,Thi đồng sinh,thanh_bai,-,休,cửa Hưu,trung,0,CQ tr.pdf 58 [in 43] 「占童试」,休 = cửa Hưu chỉ là chỗ xét điềm (DT-TS-07)
+PB,DT-SK,Thứ hạng kỳ khảo hằng năm,thanh_bai,-,试官,quan chấm thi,mong_hop,0,CQ tr.pdf 58 [in 43] 「占岁考等第」,
+PB,DT-SK,Thứ hạng kỳ khảo hằng năm,thanh_bai,-,试子,bạn,ta,0,CQ tr.pdf 58 [in 43] 「占岁考等第」,
+PB,DT-SK,Thứ hạng kỳ khảo hằng năm,thanh_bai,-,文章,bài thi,mong_dat,0,CQ tr.pdf 58 [in 43] 「占岁考等第」,
+PB,DT-DS,Thi Đình,thanh_bai,-,文章,bài thi,ta,0,CQ tr.pdf 59 [in 44] 「占殿试」,
+PB,DT-DS,Thi Đình,thanh_bai,-,岁干,nhà vua,mong_hop,0,CQ tr.pdf 59 [in 44] 「占殿试」,
+PB,DT-WK,Thi võ,thanh_bai,-,主考,chủ khảo,mong_hop,0,CQ tr.pdf 59 [in 44] 「占武科举」,
+PB,DT-WK,Thi võ,thanh_bai,-,举子,bạn,ta,0,CQ tr.pdf 59 [in 44] 「占武科举」,
+PB,DT-WK,Thi võ,thanh_bai,-,箭,mũi tên,mong_dat,0,CQ tr.pdf 59 [in 44] 「占武科举」,
+PB,DT-WK,Thi võ,thanh_bai,-,红心,đích bắn,mong_dat,0,CQ tr.pdf 59 [in 44] 「占武科举」,
+PB,DT-WK,Thi võ,thanh_bai,-,策论,bài luận,mong_dat,0,CQ tr.pdf 59 [in 44] 「占武科举」,
+PB,DT-WK,Thi võ,thanh_bai,-,监试,giám khảo,mong_hop,0,CQ tr.pdf 59 [in 44] 「占武科举」,
+PB,DT-WK,Thi võ,thanh_bai,-,弓,cây cung,mong_dat,0,CQ tr.pdf 59 [in 44] 「占武科举」,
+PB,DT-WK,Thi võ,thanh_bai,-,矢,mũi tên,mong_dat,0,CQ tr.pdf 59 [in 44] 「占武科举」,
+PB,DT-WK,Thi võ,thanh_bai,-,马,ngựa,mong_dat,0,CQ tr.pdf 59 [in 44] 「占武科举」,
+PB,DT-BY,Bao giờ khỏi bệnh,mo_ta,-,病症,bệnh tình,doi,1,CQ tr.pdf 60 [in 45] 「占病愈」,
+PB,DT-QI,Mời thầy thuốc,benh,-,医,thầy thuốc,thuoc,1,CQ tr.pdf 60 [in 45] 「占请医」,
+PB,DT-QI,Mời thầy thuốc,benh,-,病神,bệnh tình,doi,1,CQ tr.pdf 60 [in 45] 「占请医」,
+PB,DT-HB,Mắc bệnh gì,mo_ta,-,病神,bệnh tình,doi,1,CQ tr.pdf 60 [in 45] 「占何病症」,
+PB,DT-BN,Lánh nạn,thanh_bai,-,杜,đường lánh nạn,ta,1,CQ tr.pdf 66 [in 51] 「占避难」,
+PB,DT-BN,Lánh nạn,thanh_bai,-,日干,bạn,ta,1,CQ tr.pdf 66 [in 51] 「占避难」,
+PB,DT-QZ,Chim sẻ kêu ríu rít,mo_ta_2_chieu,-,朱,chim sẻ,trung,0,CQ tr.pdf 66 [in 51] 「占雀噪」,
+PB,DT-QZ,Chim sẻ kêu ríu rít,mo_ta_2_chieu,-,景,điềm chim kêu,trung,0,CQ tr.pdf 66 [in 51] 「占雀噪」,
+PB,DT-QZ,Chim sẻ kêu ríu rít,mo_ta_2_chieu,-,雀门,điềm chim kêu,trung,0,CQ tr.pdf 66 [in 51] 「占雀噪」,
+PB,DT-QZ,Chim sẻ kêu ríu rít,mo_ta_2_chieu,-,雀奇,điềm chim kêu,trung,0,CQ tr.pdf 66 [in 51] 「占雀噪」,
+PB,DT-QN,Chim chóc kêu lạ,mo_ta_2_chieu,-,禽,điềm chim kêu,trung,0,CQ tr.pdf 66 [in 51] 「占禽鸟怪鸣」,
+PB,DT-HG,Là điềm quái gì,mo_ta_2_chieu,-,蛇,điềm quái lạ,trung,1,CQ tr.pdf 66 [in 51] 「占何怪」,
+PB,DT-MM,Giấc mộng tốt hay xấu,mo_ta_2_chieu,-,蛇,giấc mộng,trung,0,CQ tr.pdf 67 [in 52] 「占梦吉凶」,
+PB,DT-MM,Giấc mộng tốt hay xấu,mo_ta_2_chieu,-,蛇门,giấc mộng,trung,0,CQ tr.pdf 67 [in 52] 「占梦吉凶」,
+PB,DT-MM,Giấc mộng tốt hay xấu,mo_ta_2_chieu,-,蛇仪,giấc mộng,trung,0,CQ tr.pdf 67 [in 52] 「占梦吉凶」,
+PB,DT-CM,Con sinh ra có sống lâu không,thanh_bai,-,生时,đứa trẻ,ta,1,CQ tr.pdf 67 [in 52] 「占生男女长命否」,đứa trẻ là phía mình bênh
+PB,DT-LX,Gia súc đi lạc,thanh_bai,-,畜,gia súc,mong_dat,0,CQ tr.pdf 61 [in 46] 「占走失六畜」,
+PB,DT-ZS,"Người bỏ đi, đi lạc",thanh_bai,-,失主,bạn,ta,1,CQ tr.pdf 61 [in 46] 「占走失」,
+PB,DT-ZS,"Người bỏ đi, đi lạc",thanh_bai,-,日干,can ngày lúc hỏi,trung,1,CQ tr.pdf 61 [in 46] 「占走失」,
+PB,DT-ZS,"Người bỏ đi, đi lạc",thanh_bai,-,逃,người bỏ đi,mong_dat,1,CQ tr.pdf 61 [in 46] 「占走失」,
+PB,DT-ZS,"Người bỏ đi, đi lạc",thanh_bai,-,合星,nơi người ấy ở,trung,1,CQ tr.pdf 61 [in 46] 「占走失」,
+PB,DT-ZS,"Người bỏ đi, đi lạc",thanh_bai,-,九地,nơi người ấy trốn,trung,1,CQ tr.pdf 61 [in 46] 「占走失」,
+PB,DT-ZS,"Người bỏ đi, đi lạc",thanh_bai,-,太阴,nơi người ấy trốn,trung,1,CQ tr.pdf 61 [in 46] 「占走失」,
+PB,DT-ZS,"Người bỏ đi, đi lạc",thanh_bai,-,九天,điềm đi xa,trung,1,CQ tr.pdf 61 [in 46] 「占走失」,
+PB,DT-ZS,"Người bỏ đi, đi lạc",thanh_bai,-,元武,kẻ gian,trung,1,CQ tr.pdf 61 [in 46] 「占走失」,
+PB,DT-ZS,"Người bỏ đi, đi lạc",thanh_bai,-,螣蛇,việc rắc rối,trung,1,CQ tr.pdf 61 [in 46] 「占走失」,
+PB,DT-ZS,"Người bỏ đi, đi lạc",thanh_bai,-,朱雀,tin tức,trung,1,CQ tr.pdf 61 [in 46] 「占走失」,
+PB,DT-ZS,"Người bỏ đi, đi lạc",thanh_bai,-,勾陈,kẻ dụ dỗ,trung,1,CQ tr.pdf 61 [in 46] 「占走失」,
+PB,DT-HD,Ai lấy trộm,mo_ta,-,盗,kẻ trộm,doi,0,CQ tr.pdf 62 [in 47] 「占何人盗」,
+PB,DT-BD,Bắt trộm cướp,thanh_bai,-,贼,kẻ trộm,doi,0,CQ tr.pdf 62 [in 47] 「占捕盗贼」,
+PB,DT-BD,Bắt trộm cướp,thanh_bai,-,捕,người bắt trộm,phe_ta,0,CQ tr.pdf 62 [in 47] 「占捕盗贼」,
+PB,DT-BD,Bắt trộm cướp,thanh_bai,-,方,hướng để bắt,trung,0,CQ tr.pdf 62 [in 47] 「占捕盗贼」,
+PB,DT-BW,Bắt kẻ trốn,thanh_bai,-,逃,kẻ bỏ trốn,muc_tieu,1,CQ tr.pdf 62 [in 47] 「占捕亡」,
+PB,DT-BW,Bắt kẻ trốn,thanh_bai,-,捕,người đuổi bắt,phe_ta,1,CQ tr.pdf 62 [in 47] 「占捕亡」,
+PB,DT-BW,Bắt kẻ trốn,thanh_bai,-,网,điềm bị chặn,trung,1,CQ tr.pdf 62 [in 47] 「占捕亡」,
+PB,DT-NB,Nô tỳ bỏ trốn,thanh_bai,-,奴,người hầu bỏ trốn,mong_dat,1,CQ tr.pdf 62 [in 47] 「占走失奴婢」,
+PB,DT-NB,Nô tỳ bỏ trốn,thanh_bai,-,合,kẻ rủ rê,doi,1,CQ tr.pdf 62 [in 47] 「占走失奴婢」,
+PB,DT-HF,Người đi mất ở phương nào,mo_ta,-,人,người bỏ đi,mong_dat,1,CQ tr.pdf 62 [in 47] 「占走失何方」,"người thân đi lạc (「失去小儿…若失女婢」), như DT-ZB; soát độc lập SD-1 #2"
+PB,DT-HF,Người đi mất ở phương nào,mo_ta,-,日干,bạn,ta,1,CQ tr.pdf 62 [in 47] 「占走失何方」,"người thân đi lạc (「失去小儿…若失女婢」), như DT-ZB; soát độc lập SD-1 #2"
+PB,DT-CS,Kiện tụng,doi_khang,原告,原告,nguyên đơn,ta,1,CQ tr.pdf 63 [in 48] 「占词讼」,
+PB,DT-CS,Kiện tụng,doi_khang,原告,被告,bị đơn,doi,1,CQ tr.pdf 63 [in 48] 「占词讼」,
+PB,DT-CS,Kiện tụng,doi_khang,被告,原告,nguyên đơn,doi,1,CQ tr.pdf 63 [in 48] 「占词讼」,
+PB,DT-CS,Kiện tụng,doi_khang,被告,被告,bị đơn,ta,1,CQ tr.pdf 63 [in 48] 「占词讼」,
+PB,DT-GS,Việc quan (vụ việc ở cửa quan),doi_khang,原告,原告,nguyên đơn,ta,1,CQ tr.pdf 63 [in 48] 「占官司」,"壬, 蛇, 大格 là điềm xấu chung (giam, rắc rối, đại hung): doi cả hai phía"
+PB,DT-GS,Việc quan (vụ việc ở cửa quan),doi_khang,原告,被告,bị đơn,doi,1,CQ tr.pdf 63 [in 48] 「占官司」,"壬, 蛇, 大格 là điềm xấu chung (giam, rắc rối, đại hung): doi cả hai phía"
+PB,DT-GS,Việc quan (vụ việc ở cửa quan),doi_khang,原告,问官,quan xét xử,trong_tai,1,CQ tr.pdf 63 [in 48] 「占官司」,"壬, 蛇, 大格 là điềm xấu chung (giam, rắc rối, đại hung): doi cả hai phía"
+PB,DT-GS,Việc quan (vụ việc ở cửa quan),doi_khang,原告,壬,điềm bị giam,trung,1,CQ tr.pdf 63 [in 48] 「占官司」,"壬, 蛇, 大格 là điềm xấu chung (giam, rắc rối, đại hung): doi cả hai phía"
+PB,DT-GS,Việc quan (vụ việc ở cửa quan),doi_khang,原告,蛇,điềm rắc rối,trung,1,CQ tr.pdf 63 [in 48] 「占官司」,"壬, 蛇, 大格 là điềm xấu chung (giam, rắc rối, đại hung): doi cả hai phía"
+PB,DT-GS,Việc quan (vụ việc ở cửa quan),doi_khang,原告,大格,điềm đại hung,trung,1,CQ tr.pdf 63 [in 48] 「占官司」,"壬, 蛇, 大格 là điềm xấu chung (giam, rắc rối, đại hung): doi cả hai phía"
+PB,DT-GS,Việc quan (vụ việc ở cửa quan),doi_khang,被告,原告,nguyên đơn,doi,1,CQ tr.pdf 63 [in 48] 「占官司」,"壬, 蛇, 大格 là điềm xấu chung (giam, rắc rối, đại hung): doi cả hai phía"
+PB,DT-GS,Việc quan (vụ việc ở cửa quan),doi_khang,被告,被告,bị đơn,ta,1,CQ tr.pdf 63 [in 48] 「占官司」,"壬, 蛇, 大格 là điềm xấu chung (giam, rắc rối, đại hung): doi cả hai phía"
+PB,DT-GS,Việc quan (vụ việc ở cửa quan),doi_khang,被告,问官,quan xét xử,trong_tai,1,CQ tr.pdf 63 [in 48] 「占官司」,"壬, 蛇, 大格 là điềm xấu chung (giam, rắc rối, đại hung): doi cả hai phía"
+PB,DT-GS,Việc quan (vụ việc ở cửa quan),doi_khang,被告,壬,điềm bị giam,trung,1,CQ tr.pdf 63 [in 48] 「占官司」,"壬, 蛇, 大格 là điềm xấu chung (giam, rắc rối, đại hung): doi cả hai phía"
+PB,DT-GS,Việc quan (vụ việc ở cửa quan),doi_khang,被告,蛇,điềm rắc rối,trung,1,CQ tr.pdf 63 [in 48] 「占官司」,"壬, 蛇, 大格 là điềm xấu chung (giam, rắc rối, đại hung): doi cả hai phía"
+PB,DT-GS,Việc quan (vụ việc ở cửa quan),doi_khang,被告,大格,điềm đại hung,trung,1,CQ tr.pdf 63 [in 48] 「占官司」,"壬, 蛇, 大格 là điềm xấu chung (giam, rắc rối, đại hung): doi cả hai phía"
+PB,DT-DL,Khi xét xử có được lý không,doi_khang,原告,问官,quan xét xử,trong_tai,1,CQ tr.pdf 63 [in 48] 「占审官司得理否」,
+PB,DT-DL,Khi xét xử có được lý không,doi_khang,原告,原告,nguyên đơn,ta,1,CQ tr.pdf 63 [in 48] 「占审官司得理否」,
+PB,DT-DL,Khi xét xử có được lý không,doi_khang,原告,被告,bị đơn,doi,1,CQ tr.pdf 63 [in 48] 「占审官司得理否」,
+PB,DT-DL,Khi xét xử có được lý không,doi_khang,原告,干证,người làm chứng,trong_tai,1,CQ tr.pdf 63 [in 48] 「占审官司得理否」,
+PB,DT-DL,Khi xét xử có được lý không,doi_khang,被告,问官,quan xét xử,trong_tai,1,CQ tr.pdf 63 [in 48] 「占审官司得理否」,
+PB,DT-DL,Khi xét xử có được lý không,doi_khang,被告,原告,nguyên đơn,doi,1,CQ tr.pdf 63 [in 48] 「占审官司得理否」,
+PB,DT-DL,Khi xét xử có được lý không,doi_khang,被告,被告,bị đơn,ta,1,CQ tr.pdf 63 [in 48] 「占审官司得理否」,
+PB,DT-DL,Khi xét xử có được lý không,doi_khang,被告,干证,người làm chứng,trong_tai,1,CQ tr.pdf 63 [in 48] 「占审官司得理否」,
+PB,DT-ZT,Quan có nhận lời nhờ cậy không,doi_khang,原告,官,quan xét xử,trong_tai,1,CQ tr.pdf 64 [in 49] 「占官嘱托否」,
+PB,DT-ZT,Quan có nhận lời nhờ cậy không,doi_khang,原告,原告,nguyên đơn,ta,1,CQ tr.pdf 64 [in 49] 「占官嘱托否」,
+PB,DT-ZT,Quan có nhận lời nhờ cậy không,doi_khang,原告,被告,bị đơn,doi,1,CQ tr.pdf 64 [in 49] 「占官嘱托否」,
+PB,DT-ZT,Quan có nhận lời nhờ cậy không,doi_khang,被告,官,quan xét xử,trong_tai,1,CQ tr.pdf 64 [in 49] 「占官嘱托否」,
+PB,DT-ZT,Quan có nhận lời nhờ cậy không,doi_khang,被告,原告,nguyên đơn,doi,1,CQ tr.pdf 64 [in 49] 「占官嘱托否」,
+PB,DT-ZT,Quan có nhận lời nhờ cậy không,doi_khang,被告,被告,bị đơn,ta,1,CQ tr.pdf 64 [in 49] 「占官嘱托否」,
+PB,DT-BZ,Ra hầu xét xử có bị phạt không,doi_khang,原告,庚,điềm bị phạt,trung,1,CQ tr.pdf 64 [in 49] 「占临审被责否」,
+PB,DT-BZ,Ra hầu xét xử có bị phạt không,doi_khang,原告,原告,nguyên đơn,ta,1,CQ tr.pdf 64 [in 49] 「占临审被责否」,
+PB,DT-BZ,Ra hầu xét xử có bị phạt không,doi_khang,原告,被告,bị đơn,doi,1,CQ tr.pdf 64 [in 49] 「占临审被责否」,
+PB,DT-BZ,Ra hầu xét xử có bị phạt không,doi_khang,原告,干证,người làm chứng,trong_tai,1,CQ tr.pdf 64 [in 49] 「占临审被责否」,
+PB,DT-BZ,Ra hầu xét xử có bị phạt không,doi_khang,被告,庚,điềm bị phạt,trung,1,CQ tr.pdf 64 [in 49] 「占临审被责否」,
+PB,DT-BZ,Ra hầu xét xử có bị phạt không,doi_khang,被告,原告,nguyên đơn,doi,1,CQ tr.pdf 64 [in 49] 「占临审被责否」,
+PB,DT-BZ,Ra hầu xét xử có bị phạt không,doi_khang,被告,被告,bị đơn,ta,1,CQ tr.pdf 64 [in 49] 「占临审被责否」,
+PB,DT-BZ,Ra hầu xét xử có bị phạt không,doi_khang,被告,干证,người làm chứng,trong_tai,1,CQ tr.pdf 64 [in 49] 「占临审被责否」,
+PB,DT-ZC,Đơn kiện (đơn trạng),thanh_bai,-,状词,đơn kiện,ta,1,CQ tr.pdf 64 [in 49] 「占状词」,
+PB,DT-ZC,Đơn kiện (đơn trạng),thanh_bai,-,官,quan xét xử,mong_hop,1,CQ tr.pdf 64 [in 49] 「占状词」,
+PB,DT-CX,Kiện tụng tốt hay xấu,thanh_bai,-,二门,thế vụ kiện,trung,1,CQ tr.pdf 64 [in 49] 「占词讼吉凶」,
+PB,DT-QJ,Bị giam cầm,thanh_bai,-,罪人,người bị giam,ta,1,CQ tr.pdf 64 [in 49] 「占囚禁」,người bị giam có thể là người thân: phía mình bênh
+PB,DT-QJ,Bị giam cầm,thanh_bai,-,日干,bạn,ta,1,CQ tr.pdf 64 [in 49] 「占囚禁」,người bị giam có thể là người thân: phía mình bênh
+PB,DT-QJ,Bị giam cầm,thanh_bai,-,天狱,ngục trời (Tân địa bàn),trung,1,CQ tr.pdf 64 [in 49] 「占囚禁」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+PB,DT-QJ,Bị giam cầm,thanh_bai,-,壬,lao đất (Nhâm),trung,1,CQ tr.pdf 64 [in 49] 「占囚禁」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+PB,DT-QJ,Bị giam cầm,thanh_bai,-,癸,lưới đất (Quý),trung,1,CQ tr.pdf 64 [in 49] 「占囚禁」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+PB,DT-WZ,Tội nặng hay nhẹ,mo_ta_2_chieu,-,罪人,người có tội,ta,1,CQ tr.pdf 64 [in 49] 「占问罪轻重」,
+PB,DT-WZ,Tội nặng hay nhẹ,mo_ta_2_chieu,-,官,quan xét xử,mong_hop,1,CQ tr.pdf 64 [in 49] 「占问罪轻重」,
+PB,DT-CT,Việc quan bị đòi gấp hay hoãn,mo_ta_2_chieu,-,我,bạn,ta,1,CQ tr.pdf 65 [in 50] 「占官事催提缓急」,"NL-1 (anh Dũng duyệt 11/12/2026): 天乙 = can giờ = ta theo chú ① CQ tr.pdf 65; quan là bên đòi ta; NL-7 A (anh Dũng duyệt 11/12/2026): 值符 = quan xét hỏi (BTDT §1193 「值符，问官」), ở mục này là bên đòi ta → doi"
+PB,DT-CT,Việc quan bị đòi gấp hay hoãn,mo_ta_2_chieu,-,官长,quan trên,doi,1,CQ tr.pdf 65 [in 50] 「占官事催提缓急」,"NL-1 (anh Dũng duyệt 11/12/2026): 天乙 = can giờ = ta theo chú ① CQ tr.pdf 65; quan là bên đòi ta; NL-7 A (anh Dũng duyệt 11/12/2026): 值符 = quan xét hỏi (BTDT §1193 「值符，问官」), ở mục này là bên đòi ta → doi"
+PB,DT-CT,Việc quan bị đòi gấp hay hoãn,mo_ta_2_chieu,-,公文,giấy tờ đòi,trung,1,CQ tr.pdf 65 [in 50] 「占官事催提缓急」,"NL-1 (anh Dũng duyệt 11/12/2026): 天乙 = can giờ = ta theo chú ① CQ tr.pdf 65; quan là bên đòi ta; NL-7 A (anh Dũng duyệt 11/12/2026): 值符 = quan xét hỏi (BTDT §1193 「值符，问官」), ở mục này là bên đòi ta → doi"
+PB,DT-CT,Việc quan bị đòi gấp hay hoãn,mo_ta_2_chieu,-,公差,người đi đòi,doi,1,CQ tr.pdf 65 [in 50] 「占官事催提缓急」,"NL-1 (anh Dũng duyệt 11/12/2026): 天乙 = can giờ = ta theo chú ① CQ tr.pdf 65; quan là bên đòi ta; NL-7 A (anh Dũng duyệt 11/12/2026): 值符 = quan xét hỏi (BTDT §1193 「值符，问官」), ở mục này là bên đòi ta → doi"
+PB,DT-CT,Việc quan bị đòi gấp hay hoãn,mo_ta_2_chieu,-,值符,quan xét hỏi,doi,1,CQ tr.pdf 65 [in 50] 「占官事催提缓急」,"NL-1 (anh Dũng duyệt 11/12/2026): 天乙 = can giờ = ta theo chú ① CQ tr.pdf 65; quan là bên đòi ta; NL-7 A (anh Dũng duyệt 11/12/2026): 值符 = quan xét hỏi (BTDT §1193 「值符，问官」), ở mục này là bên đòi ta → doi"
+PB,DT-CT,Việc quan bị đòi gấp hay hoãn,mo_ta_2_chieu,-,天乙,bạn,ta,1,CQ tr.pdf 65 [in 50] 「占官事催提缓急」,"NL-1 (anh Dũng duyệt 11/12/2026): 天乙 = can giờ = ta theo chú ① CQ tr.pdf 65; quan là bên đòi ta; NL-7 A (anh Dũng duyệt 11/12/2026): 值符 = quan xét hỏi (BTDT §1193 「值符，问官」), ở mục này là bên đòi ta → doi"
+PB,DT-CT,Việc quan bị đòi gấp hay hoãn,mo_ta_2_chieu,-,庚,điềm bị cản,trung,1,CQ tr.pdf 65 [in 50] 「占官事催提缓急」,"NL-1 (anh Dũng duyệt 11/12/2026): 天乙 = can giờ = ta theo chú ① CQ tr.pdf 65; quan là bên đòi ta; NL-7 A (anh Dũng duyệt 11/12/2026): 值符 = quan xét hỏi (BTDT §1193 「值符，问官」), ở mục này là bên đòi ta → doi"
+PB,DT-PW,Nhận văn phê nhanh hay chậm,mo_ta_2_chieu,-,公文,giấy phê,mong_dat,0,CQ tr.pdf 65 [in 50] 「占领批文迟速」,
+PB,DT-PW,Nhận văn phê nhanh hay chậm,mo_ta_2_chieu,-,值符,quan phê duyệt,mong_hop,0,CQ tr.pdf 65 [in 50] 「占领批文迟速」,
+PB,DT-HN,Hôn nhân,thanh_bai,-,女,bên nữ,mong_hop,0,CQ tr.pdf 68 [in 53] 「占婚姻」,người hỏi có thể là nhà trai hoặc nhà gái: hai bên đều cần hòa hợp
+PB,DT-HN,Hôn nhân,thanh_bai,-,男,bên nam,mong_hop,0,CQ tr.pdf 68 [in 53] 「占婚姻」,người hỏi có thể là nhà trai hoặc nhà gái: hai bên đều cần hòa hợp
+PB,DT-HN,Hôn nhân,thanh_bai,-,媒,người làm mai,trong_tai,0,CQ tr.pdf 68 [in 53] 「占婚姻」,người hỏi có thể là nhà trai hoặc nhà gái: hai bên đều cần hòa hợp
+PB,DT-NC,Lấy thiếp,thanh_bai,-,妻,vợ cả,mong_hop,0,CQ tr.pdf 68 [in 53] 「占纳宠」,
+PB,DT-NC,Lấy thiếp,thanh_bai,-,妾,người thiếp,mong_hop,0,CQ tr.pdf 68 [in 53] 「占纳宠」,
+PB,DT-NC,Lấy thiếp,thanh_bai,-,夫,người chồng,ta,0,CQ tr.pdf 68 [in 53] 「占纳宠」,
+PB,DT-MN,Mua nô tỳ,thanh_bai,-,买主,bạn,ta,0,CQ tr.pdf 68 [in 53] 「占买奴婢」,
+PB,DT-MN,Mua nô tỳ,thanh_bai,-,奴,người hầu,mong_hop,0,CQ tr.pdf 68 [in 53] 「占买奴婢」,
+PB,DT-MN,Mua nô tỳ,thanh_bai,-,蓬地,điềm xấu về người,trung,0,CQ tr.pdf 68 [in 53] 「占买奴婢」,
+PB,DT-XP,Tuyển phi,thanh_bai,-,差官,quan tuyển chọn,mong_hop,0,CQ tr.pdf 68 [in 53] 「占选妃」,
+PB,DT-XP,Tuyển phi,thanh_bai,-,天子,nhà vua,mong_hop,0,CQ tr.pdf 68 [in 53] 「占选妃」,
+PB,DT-XP,Tuyển phi,thanh_bai,-,室女,cô gái được chọn,ta,0,CQ tr.pdf 68 [in 53] 「占选妃」,
+PB,DT-XP,Tuyển phi,thanh_bai,-,命,cô gái được chọn,ta,0,CQ tr.pdf 68 [in 53] 「占选妃」,
+PB,DT-XQ,Được tuyển chọn rồi sẽ ra sao,thanh_bai,-,岁,nhà vua,mong_hop,0,CQ tr.pdf 69 [in 54] 「占选后如何」,
+PB,DT-XQ,Được tuyển chọn rồi sẽ ra sao,thanh_bai,-,命,cô gái được chọn,ta,0,CQ tr.pdf 69 [in 54] 「占选后如何」,
+PB,DT-XQ,Được tuyển chọn rồi sẽ ra sao,thanh_bai,-,室女,cô gái được chọn,ta,0,CQ tr.pdf 69 [in 54] 「占选后如何」,
+PB,DT-XQ,Được tuyển chọn rồi sẽ ra sao,thanh_bai,-,戊,sự sủng ái,mong_dat,0,CQ tr.pdf 69 [in 54] 「占选后如何」,
+PB,DT-MF,Mua nhà đất tốt hay xấu,thanh_bai,-,买主,bạn,ta,0,CQ tr.pdf 69 [in 54] 「占买房产吉凶」,
+PB,DT-MF,Mua nhà đất tốt hay xấu,thanh_bai,-,宅,nhà ở,mong_dat,0,CQ tr.pdf 69 [in 54] 「占买房产吉凶」,
+PB,DT-MF,Mua nhà đất tốt hay xấu,thanh_bai,-,地,đất,mong_dat,0,CQ tr.pdf 69 [in 54] 「占买房产吉凶」,
+PB,DT-FM,Mồ mả,thanh_bai,-,死门,mồ mả,trung,0,CQ tr.pdf 69 [in 54] 「占坟墓」,
+PB,DT-FM,Mồ mả,thanh_bai,-,死者,người đã khuất,phe_ta,0,CQ tr.pdf 69 [in 54] 「占坟墓」,
+PB,DT-FM,Mồ mả,thanh_bai,-,生人,con cháu,ta,0,CQ tr.pdf 69 [in 54] 「占坟墓」,
+PB,DT-KW,Đào khơi đường nước,thanh_bai,-,开,việc đào nước,ta,0,CQ tr.pdf 69 [in 54] 「占开挖水道」,
+PB,DT-HS,Nước sông rút hay dâng,mo_ta_2_chieu,-,休,nước sông,trung,1,CQ tr.pdf 69 [in 54] 「占河水消涨」,"壬, 蛇 = giao long (hiểm họa)"
+PB,DT-HS,Nước sông rút hay dâng,mo_ta_2_chieu,-,蓬,nước sông,trung,1,CQ tr.pdf 69 [in 54] 「占河水消涨」,"壬, 蛇 = giao long (hiểm họa)"
+PB,DT-HS,Nước sông rút hay dâng,mo_ta_2_chieu,-,壬,giao long,trung,1,CQ tr.pdf 69 [in 54] 「占河水消涨」,"壬, 蛇 = giao long (hiểm họa)"
+PB,DT-HS,Nước sông rút hay dâng,mo_ta_2_chieu,-,蛇,giao long,trung,1,CQ tr.pdf 69 [in 54] 「占河水消涨」,"壬, 蛇 = giao long (hiểm họa)"
+PB,DT-WG,Gieo trồng ngũ cốc,thanh_bai,-,门,loại cây trồng,ta,0,CQ tr.pdf 70 [in 55] 「占布种五谷」,
+PB,DT-WG,Gieo trồng ngũ cốc,thanh_bai,-,星,loại cây trồng,ta,0,CQ tr.pdf 70 [in 55] 「占布种五谷」,
+PB,DT-YU,Mưa hay tạnh,mo_ta_2_chieu,-,禽,chủ mưa,trung,0,CQ tr.pdf 70 [in 55] 「占雨」,
+PB,DT-YU,Mưa hay tạnh,mo_ta_2_chieu,-,柱,mây mưa,trung,0,CQ tr.pdf 70 [in 55] 「占雨」,
+PB,DT-YU,Mưa hay tạnh,mo_ta_2_chieu,-,壬,nguồn mưa lớn,trung,0,CQ tr.pdf 70 [in 55] 「占雨」,
+PB,DT-YU,Mưa hay tạnh,mo_ta_2_chieu,-,心,tuyết,trung,0,CQ tr.pdf 70 [in 55] 「占雨」,
+PB,DT-YU,Mưa hay tạnh,mo_ta_2_chieu,-,任,"tuyết, giá lạnh mùa đông",trung,0,CQ tr.pdf 70 [in 55] 「占雨」,
+PB,DT-YU,Mưa hay tạnh,mo_ta_2_chieu,-,蛇地,sấm chớp,trung,0,CQ tr.pdf 70 [in 55] 「占雨」,
+PB,DT-YU,Mưa hay tạnh,mo_ta_2_chieu,-,朱地,điềm hạn hán,trung,0,CQ tr.pdf 70 [in 55] 「占雨」,
+PB,DT-YU,Mưa hay tạnh,mo_ta_2_chieu,-,虎狂,điềm gió bão,trung,0,CQ tr.pdf 70 [in 55] 「占雨」,
+PB,DT-YU,Mưa hay tạnh,mo_ta_2_chieu,-,龙逃,điềm không mưa,trung,0,CQ tr.pdf 70 [in 55] 「占雨」,
+PB,DT-YU,Mưa hay tạnh,mo_ta_2_chieu,-,白入荧,điềm mưa đá,trung,0,CQ tr.pdf 70 [in 55] 「占雨」,
+PB,DT-YU,Mưa hay tạnh,mo_ta_2_chieu,-,荧入白,điềm mưa tạnh,trung,0,CQ tr.pdf 70 [in 55] 「占雨」,
+PB,DT-YU,Mưa hay tạnh,mo_ta_2_chieu,-,冲,thần sấm (sao Thiên Xung),trung,0,CQ tr.pdf 70 [in 55] 「占雨」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+PB,DT-YU,Mưa hay tạnh,mo_ta_2_chieu,-,辅,thần gió (sao Thiên Phụ),trung,0,CQ tr.pdf 70 [in 55] 「占雨」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+PB,DT-YU,Mưa hay tạnh,mo_ta_2_chieu,-,蓬,thần nước (sao Thiên Bồng),trung,0,CQ tr.pdf 70 [in 55] 「占雨」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+PB,DT-XE,Tuyết,mo_ta_2_chieu,-,心,tuyết,trung,0,CQ tr.pdf 70 [in 55] 「占雪」,
+PB,DT-XE,Tuyết,mo_ta_2_chieu,-,柱,tuyết,trung,0,CQ tr.pdf 70 [in 55] 「占雪」,
+PB,DT-LY,Dựng lò nung,thanh_bai,-,景,lò nung,mong_dat,0,CQ tr.pdf 70 [in 55] 「占立窑」,
+PB,DT-LY,Dựng lò nung,thanh_bai,-,命,bạn,ta,0,CQ tr.pdf 70 [in 55] 「占立窑」,
+PB,DT-FQ,"Phương nào được mùa, mất mùa",mo_ta,-,-,,trung,0,CQ tr.pdf 71 [in 56] 「占何方丰歉」,mục không có vai: phương được / mất mùa
+PB,DT-YW,Có mưa hay không,mo_ta_2_chieu,-,壬,"long thần, chủ mưa",trung,0,CQ tr.pdf 71 [in 56] 「占雨有无」,
+PB,DT-YW,Có mưa hay không,mo_ta_2_chieu,-,蓬,thần nước,trung,0,CQ tr.pdf 71 [in 56] 「占雨有无」,
+PB,DT-YW,Có mưa hay không,mo_ta_2_chieu,-,蛇地,sấm sét lạ,trung,0,CQ tr.pdf 71 [in 56] 「占雨有无」,
+PB,DT-YW,Có mưa hay không,mo_ta_2_chieu,-,朱地,điềm hạn hán,trung,0,CQ tr.pdf 71 [in 56] 「占雨有无」,
+PB,DT-YW,Có mưa hay không,mo_ta_2_chieu,-,虎狂,"điềm gió lớn, không mưa",trung,0,CQ tr.pdf 71 [in 56] 「占雨有无」,
+PB,DT-YW,Có mưa hay không,mo_ta_2_chieu,-,龙逃,điềm không mưa,trung,0,CQ tr.pdf 71 [in 56] 「占雨有无」,
+PB,DT-YW,Có mưa hay không,mo_ta_2_chieu,-,白入荧,điềm mưa đá,trung,0,CQ tr.pdf 71 [in 56] 「占雨有无」,
+PB,DT-YW,Có mưa hay không,mo_ta_2_chieu,-,蛇矫,điềm cầu vồng,trung,0,CQ tr.pdf 71 [in 56] 「占雨有无」,
+PB,DT-YW,Có mưa hay không,mo_ta_2_chieu,-,禽,chủ việc mưa (sao Thiên Cầm),trung,0,CQ tr.pdf 71 [in 56] 「占雨有无」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+PB,DT-YW,Có mưa hay không,mo_ta_2_chieu,-,柱,thần mưa (sao Thiên Trụ),trung,0,CQ tr.pdf 71 [in 56] 「占雨有无」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+PB,DT-YW,Có mưa hay không,mo_ta_2_chieu,-,辅,thần gió (sao Thiên Phụ),trung,0,CQ tr.pdf 71 [in 56] 「占雨有无」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+PB,DT-YW,Có mưa hay không,mo_ta_2_chieu,-,冲,thần sấm (sao Thiên Xung),trung,0,CQ tr.pdf 71 [in 56] 「占雨有无」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+PB,DT-YW,Có mưa hay không,mo_ta_2_chieu,-,英,tia chớp (sao Thiên Anh),trung,0,CQ tr.pdf 71 [in 56] 「占雨有无」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+PB,DT-YW,Có mưa hay không,mo_ta_2_chieu,-,芮,mưa rào (sao Thiên Nhuế cưỡi long thần),trung,0,CQ tr.pdf 71 [in 56] 「占雨有无」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+PB,DT-YW,Có mưa hay không,mo_ta_2_chieu,-,任,mưa vùng núi (sao Thiên Nhậm cưỡi long thần),trung,0,CQ tr.pdf 71 [in 56] 「占雨有无」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+PB,DT-JQ,Mưa lâu không tạnh,mo_ta_2_chieu,-,景,trời tạnh,trung,0,CQ tr.pdf 71 [in 56] 「占久雨不晴」,
+PB,DT-JQ,Mưa lâu không tạnh,mo_ta_2_chieu,-,朱,trời tạnh,trung,0,CQ tr.pdf 71 [in 56] 「占久雨不晴」,
+PB,DT-JQ,Mưa lâu không tạnh,mo_ta_2_chieu,-,英,trời tạnh nhanh,trung,0,CQ tr.pdf 71 [in 56] 「占久雨不晴」,
+PB,DT-GQ,Tạnh hay mưa (phép họ Cam),mo_ta_2_chieu,-,景,mưa lúc có lúc không,trung,0,CQ tr.pdf 71 [in 56] 「又甘氏占晴雨」,
+PB,DT-BT,Bắt kẻ trốn (phép quyển 13),thanh_bai,-,癸,kẻ bỏ trốn,muc_tieu,1,CQ tr.pdf 72 [in 57] 「占捕逃」,
+PB,DT-BT,Bắt kẻ trốn (phép quyển 13),thanh_bai,-,时地,bạn (người đuổi theo),ta,1,CQ tr.pdf 72 [in 57] 「占捕逃」,
+PB,DT-BT,Bắt kẻ trốn (phép quyển 13),thanh_bai,-,时,bạn (người đuổi theo),ta,1,CQ tr.pdf 72 [in 57] 「占捕逃」,
+PB,DT-BT,Bắt kẻ trốn (phép quyển 13),thanh_bai,-,门,cửa nơi kẻ trốn,trung,1,CQ tr.pdf 72 [in 57] 「占捕逃」,
+PB,DT-ZB,Người đi lạc không biết phương nào,thanh_bai,-,人,người đi lạc,mong_dat,1,CQ tr.pdf 72 [in 57] 「占走失人不知何方」,"người đi lạc là người thân (mong_hop), khác kẻ trốn"
+PB,DT-ZB,Người đi lạc không biết phương nào,thanh_bai,-,勾,kẻ dụ dỗ,doi,1,CQ tr.pdf 72 [in 57] 「占走失人不知何方」,"người đi lạc là người thân (mong_hop), khác kẻ trốn"
+PB,DT-ZB,Người đi lạc không biết phương nào,thanh_bai,-,勾地,kẻ dụ dỗ,doi,1,CQ tr.pdf 72 [in 57] 「占走失人不知何方」,"người đi lạc là người thân (mong_hop), khác kẻ trốn"
+PB,DT-ZB,Người đi lạc không biết phương nào,thanh_bai,-,日干,người đi lạc,mong_dat,1,CQ tr.pdf 72 [in 57] 「占走失人不知何方」,"người đi lạc là người thân (mong_hop), khác kẻ trốn"
+PB,DT-ZN,Đầy tớ trai bỏ trốn,thanh_bai,-,奴,người hầu bỏ trốn,mong_dat,1,CQ tr.pdf 72 [in 57] 「占走失奴」,
+PB,DT-ZN,Đầy tớ trai bỏ trốn,thanh_bai,-,勾,kẻ dụ dỗ,doi,1,CQ tr.pdf 72 [in 57] 「占走失奴」,
+PB,DT-ZQ,Tỳ thiếp bỏ trốn,thanh_bai,-,人,người bỏ đi,mong_dat,1,CQ tr.pdf 72 [in 57] 「占走失婢妾」,
+PB,DT-ZQ,Tỳ thiếp bỏ trốn,thanh_bai,-,勾,kẻ dụ dỗ,doi,1,CQ tr.pdf 72 [in 57] 「占走失婢妾」,
+PB,DT-ZQ,Tỳ thiếp bỏ trốn,thanh_bai,-,元,kẻ dụ dỗ,doi,1,CQ tr.pdf 72 [in 57] 「占走失婢妾」,
+PB,DT-ZQ,Tỳ thiếp bỏ trốn,thanh_bai,-,勾地,kẻ dụ dỗ,doi,1,CQ tr.pdf 72 [in 57] 「占走失婢妾」,
+PB,DT-ZQ,Tỳ thiếp bỏ trốn,thanh_bai,-,元地,kẻ dụ dỗ,doi,1,CQ tr.pdf 72 [in 57] 「占走失婢妾」,
+PB,DT-ZM,"Mất la, ngựa, lừa, xe, thuyền",thanh_bai,-,畜,gia súc,mong_dat,0,CQ tr.pdf 73 [in 58] 「占走失骡马驴疋车船」,"景 = ngày có tin, phương tìm (CQ tr.pdf 73 「看景门所乘之干，为得信之日」; soát độc lập SD-1 #1)"
+PB,DT-ZM,"Mất la, ngựa, lừa, xe, thuyền",thanh_bai,-,船,chiếc thuyền,mong_dat,0,CQ tr.pdf 73 [in 58] 「占走失骡马驴疋车船」,"景 = ngày có tin, phương tìm (CQ tr.pdf 73 「看景门所乘之干，为得信之日」; soát độc lập SD-1 #1)"
+PB,DT-ZM,"Mất la, ngựa, lừa, xe, thuyền",thanh_bai,-,景,"ngày có tin, hướng tìm",trung,0,CQ tr.pdf 73 [in 58] 「占走失骡马驴疋车船」,"景 = ngày có tin, phương tìm (CQ tr.pdf 73 「看景门所乘之干，为得信之日」; soát độc lập SD-1 #1)"
+PB,DT-NY,"Mất trâu bò, dê cừu",thanh_bai,-,死,trâu bò dê,mong_dat,0,CQ tr.pdf 73 [in 58] 「占走失牛羊」,
+PB,DT-NY,"Mất trâu bò, dê cừu",thanh_bai,-,朱,tin tức (ngày có tin),trung,0,CQ tr.pdf 73 [in 58] 「占走失牛羊」,
+PB,DT-NY,"Mất trâu bò, dê cừu",thanh_bai,-,元地,kẻ trộm,doi,0,CQ tr.pdf 73 [in 58] 「占走失牛羊」,
+PB,DT-SF,Mất đồ có tìm được không,thanh_bai,-,主,bạn,ta,0,CQ tr.pdf 73 [in 58] 「占失物得否」,
+PB,DT-SF,Mất đồ có tìm được không,thanh_bai,-,物,đồ bị mất,mong_dat,0,CQ tr.pdf 73 [in 58] 「占失物得否」,
+PB,DT-SF,Mất đồ có tìm được không,thanh_bai,-,开门,cửa quan (cửa Khai),trong_tai,0,CQ tr.pdf 73 [in 58] 「占失物得否」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+PB,DT-HW,Người nào là kẻ trộm,mo_ta,-,盗,kẻ trộm,doi,0,CQ tr.pdf 73 [in 58] 「占何人为盗」,
+PB,DT-CF,Đồ bị trộm giấu ở phương nào,mo_ta,-,盗,kẻ trộm,doi,0,CQ tr.pdf 74 [in 59] 「占物盗去藏于何方」,
+PB,DT-BH,Bắt trộm có bắt được không,thanh_bai,-,贼,kẻ trộm,doi,0,CQ tr.pdf 74 [in 59] 「占补盗获否」,
+PB,DT-BH,Bắt trộm có bắt được không,thanh_bai,-,贼二,kẻ trộm,doi,0,CQ tr.pdf 74 [in 59] 「占补盗获否」,
+PB,DT-BH,Bắt trộm có bắt được không,thanh_bai,-,捕,người bắt trộm,phe_ta,0,CQ tr.pdf 74 [in 59] 「占补盗获否」,
+PB,DT-BH,Bắt trộm có bắt được không,thanh_bai,-,捕二,người bắt trộm,phe_ta,0,CQ tr.pdf 74 [in 59] 「占补盗获否」,
+PB,DT-BH,Bắt trộm có bắt được không,thanh_bai,-,方,hướng để bắt,trung,0,CQ tr.pdf 74 [in 59] 「占补盗获否」,
+PB,DT-BH,Bắt trộm có bắt được không,thanh_bai,-,庚格,kỳ hạn bắt trộm (Canh cách),trung,0,CQ tr.pdf 74 [in 59] 「占补盗获否」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+PB,DT-YB,Có nên đi lính (ứng binh) không,thanh_bai,-,伤,việc đi lính,mong_dat,0,CQ tr.pdf 74 [in 59] 「占应兵可应否」,
+PB,DT-YB,Có nên đi lính (ứng binh) không,thanh_bai,-,杜,việc đi lính,mong_dat,0,CQ tr.pdf 74 [in 59] 「占应兵可应否」,
+PB,DT-YB,Có nên đi lính (ứng binh) không,thanh_bai,-,日干,bạn,ta,0,CQ tr.pdf 74 [in 59] 「占应兵可应否」,
+PB,DT-DM,Đi lính có được ngựa không,thanh_bai,-,冲,con ngựa,mong_dat,0,CQ tr.pdf 75 [in 60] 「占应兵可得马否」,
+PB,DT-DM,Đi lính có được ngựa không,thanh_bai,-,日干,bạn,ta,0,CQ tr.pdf 75 [in 60] 「占应兵可得马否」,
+PB,DT-DU,Đường đi tốt hay xấu,thanh_bai,-,时,đường đi,ta,0,CQ tr.pdf 75 [in 60] 「占道途吉凶」,
+PB,DT-DU,Đường đi tốt hay xấu,thanh_bai,-,蓬,giặc cướp (sao Thiên Bồng ở cung trước),doi,0,CQ tr.pdf 75 [in 60] 「占道途吉凶」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+PB,DT-SU,Nghỉ trọ tốt hay xấu,thanh_bai,-,时,bạn (người nghỉ trọ),ta,0,CQ tr.pdf 75 [in 60] 「占宿店吉凶」,
+PB,DT-SU,Nghỉ trọ tốt hay xấu,thanh_bai,-,蓬英柱,"kẻ xấu ở quán (sao Bồng, Anh, Trụ)",doi,0,CQ tr.pdf 75 [in 60] 「占宿店吉凶」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+PB,DT-LQ,"Có người đến mời, nên đi không",thanh_bai,-,来门,lời mời,trung,0,CQ tr.pdf 75 [in 60] 「占人来请可去否」,ta_sach 主
+PB,DT-LQ,"Có người đến mời, nên đi không",thanh_bai,-,来星,người mời,mong_hop,0,CQ tr.pdf 75 [in 60] 「占人来请可去否」,ta_sach 主
+PB,DT-LQ,"Có người đến mời, nên đi không",thanh_bai,-,日干,bạn,ta,0,CQ tr.pdf 75 [in 60] 「占人来请可去否」,ta_sach 主
+PB,DT-LQ,"Có người đến mời, nên đi không",thanh_bai,-,值符,người mời,mong_hop,0,CQ tr.pdf 75 [in 60] 「占人来请可去否」,ta_sach 主
+PB,DT-LQ,"Có người đến mời, nên đi không",thanh_bai,-,天乙,bạn,ta,0,CQ tr.pdf 75 [in 60] 「占人来请可去否」,ta_sach 主
+PB,DT-QD,"Tìm đất (đất mộ) có được, có tốt không",thanh_bai,-,死,nơi đặt mộ,mong_dat,0,CQ tr.pdf 75 [in 60] 「占求地得否吉否」,
+PB,DT-QD,"Tìm đất (đất mộ) có được, có tốt không",thanh_bai,-,日干,bạn,ta,0,CQ tr.pdf 75 [in 60] 「占求地得否吉否」,
+PB,DT-TT,Thời tiết (phép tám tướng hội môn),mo_ta_2_chieu,-,将,diễn biến thời tiết,trung,0,CQ tr.pdf 184 [in 169] 「八将会门占天时」,
+PB,DT-TT,Thời tiết (phép tám tướng hội môn),mo_ta_2_chieu,-,使,diễn biến thời tiết,trung,0,CQ tr.pdf 184 [in 169] 「八将会门占天时」,
+PB,DT-XB,Hành binh (phép tám tướng hội môn),thanh_bai,-,将,diễn biến chiến sự,ta,1,CQ tr.pdf 184 [in 169] 「八将会门占行兵」,"将, 使 = diễn biến chiến sự (câu sách tự nói tốt / xấu); B3 A (anh Dũng chốt 18/12/2026): phần của bạn (ta); phép Tám tướng hội môn — tướng + cửa là khóa tra bảng, không suy sinh khắc"
+PB,DT-XB,Hành binh (phép tám tướng hội môn),thanh_bai,-,使,diễn biến chiến sự,ta,1,CQ tr.pdf 184 [in 169] 「八将会门占行兵」,"将, 使 = diễn biến chiến sự (câu sách tự nói tốt / xấu); B3 A (anh Dũng chốt 18/12/2026): phần của bạn (ta); phép Tám tướng hội môn — tướng + cửa là khóa tra bảng, không suy sinh khắc"
+PB,DT-ZJ,Chủ tướng (phép tám tướng hội môn),doi_khang,-,将,vị tướng chủ,phe_ta,1,CQ tr.pdf 184 [in 169] 「八将会门占主将」,việc đối kháng sách định sẵn phía người hỏi (theo tên mục): không chọn phía (chủ tướng: ta là bên chủ)
+PB,DT-ZJ,Chủ tướng (phép tám tướng hội môn),doi_khang,-,使,vị tướng chủ,phe_ta,1,CQ tr.pdf 184 [in 169] 「八将会门占主将」,việc đối kháng sách định sẵn phía người hỏi (theo tên mục): không chọn phía (chủ tướng: ta là bên chủ)
+PB,DT-KJ,Khách tướng (phép tám tướng hội môn),doi_khang,-,将,vị tướng khách,doi,1,CQ tr.pdf 184 [in 169] 「八将会门占客将」,"việc đối kháng sách định sẵn phía người hỏi (theo tên mục): không chọn phía (khách tướng); B5 A (anh Dũng chốt 18/12/2026): sách đứng từ góc nhìn chủ tướng xem vận tướng khách nên 将, 使 = bên kia (doi); phép Tám tướng hội môn — tướng + cửa là khóa tra bảng, không suy sinh khắc"
+PB,DT-KJ,Khách tướng (phép tám tướng hội môn),doi_khang,-,使,vị tướng khách,doi,1,CQ tr.pdf 184 [in 169] 「八将会门占客将」,"việc đối kháng sách định sẵn phía người hỏi (theo tên mục): không chọn phía (khách tướng); B5 A (anh Dũng chốt 18/12/2026): sách đứng từ góc nhìn chủ tướng xem vận tướng khách nên 将, 使 = bên kia (doi); phép Tám tướng hội môn — tướng + cửa là khóa tra bảng, không suy sinh khắc"
+PB,DT-BU,Truy bắt (phép tám tướng hội môn),thanh_bai,-,将,diễn biến cuộc truy bắt,ta,0,CQ tr.pdf 184 [in 169] 「八将会门占捕捉」,"B3 A (anh Dũng chốt 18/12/2026): phần của bạn (ta); phép Tám tướng hội môn — tướng + cửa là khóa tra bảng, không suy sinh khắc"
+PB,DT-BU,Truy bắt (phép tám tướng hội môn),thanh_bai,-,使,diễn biến cuộc truy bắt,ta,0,CQ tr.pdf 184 [in 169] 「八将会门占捕捉」,"B3 A (anh Dũng chốt 18/12/2026): phần của bạn (ta); phép Tám tướng hội môn — tướng + cửa là khóa tra bảng, không suy sinh khắc"
+PB,DT-VB,"Hướng xuất quân: môn, âm thần, dư khí (phú Vũ Hầu, trung thiên)",thanh_bai,-,本宫,hướng xuất quân,trung,1,CQ tr.pdf 200 [in 185] 「武侯玄机赋中篇·本宫」,
+PB,DT-VB,"Hướng xuất quân: môn, âm thần, dư khí (phú Vũ Hầu, trung thiên)",thanh_bai,-,阳将,thế trước mắt,trung,1,CQ tr.pdf 200 [in 185] 「武侯玄机赋中篇·本宫」,
+PB,DT-VB,"Hướng xuất quân: môn, âm thần, dư khí (phú Vũ Hầu, trung thiên)",thanh_bai,-,阴神,diễn biến về sau (thế ngầm),trung,1,CQ tr.pdf 200 [in 185] 「武侯玄机赋中篇·本宫」,
+PB,DT-VC,"Cách cục khi hành binh (phú Vũ Hầu, trung thiên)",doi_khang,主,符,bạn,ta,1,CQ tr.pdf 195 [in 180] 「武侯玄机赋中篇·格」,vai không đổi theo phía; nhãn câu chủ / khách đổi theo phía người dùng
+PB,DT-VC,"Cách cục khi hành binh (phú Vũ Hầu, trung thiên)",doi_khang,主,美格,thế đẹp,trung,1,CQ tr.pdf 195 [in 180] 「武侯玄机赋中篇·格」,vai không đổi theo phía; nhãn câu chủ / khách đổi theo phía người dùng
+PB,DT-VC,"Cách cục khi hành binh (phú Vũ Hầu, trung thiên)",doi_khang,客,符,bạn,ta,1,CQ tr.pdf 195 [in 180] 「武侯玄机赋中篇·格」,vai không đổi theo phía; nhãn câu chủ / khách đổi theo phía người dùng
+PB,DT-VC,"Cách cục khi hành binh (phú Vũ Hầu, trung thiên)",doi_khang,客,美格,thế đẹp,trung,1,CQ tr.pdf 195 [in 180] 「武侯玄机赋中篇·格」,vai không đổi theo phía; nhãn câu chủ / khách đổi theo phía người dùng
+PB,DT-VS,"Tam thắng và chỗ đóng quân (phú Vũ Hầu, trung thiên)",thanh_bai,-,值符,thế thắng,trung,1,CQ tr.pdf 196 [in 181] 「武侯玄机赋中篇·三胜」,
+PB,DT-VS,"Tam thắng và chỗ đóng quân (phú Vũ Hầu, trung thiên)",thanh_bai,-,九天,thế thắng,trung,1,CQ tr.pdf 196 [in 181] 「武侯玄机赋中篇·三胜」,
+PB,DT-VS,"Tam thắng và chỗ đóng quân (phú Vũ Hầu, trung thiên)",thanh_bai,-,生门,thế thắng,trung,1,CQ tr.pdf 196 [in 181] 「武侯玄机赋中篇·三胜」,
+PB,DT-YQ,"Môn, sao ở hướng làm việc có khí hay không (bát môn, cửu tinh chủ sự)",thanh_bai,-,本宫,cung của việc,trung,0,CQ tr.pdf 214 [in 199] 「八门九星主事·有气」,
+PB,DT-YQ,"Môn, sao ở hướng làm việc có khí hay không (bát môn, cửu tinh chủ sự)",thanh_bai,-,门,lối làm việc,trung,0,CQ tr.pdf 214 [in 199] 「八门九星主事·有气」,
+PB,DT-YQ,"Môn, sao ở hướng làm việc có khí hay không (bát môn, cửu tinh chủ sự)",thanh_bai,-,星,nguồn trợ lực,trung,0,CQ tr.pdf 214 [in 199] 「八门九星主事·有气」,
+PB,DT-ZK,Sao lợi cho chủ hay khách khi hành binh (cửu tinh chủ sự),doi_khang,主,-,,trung,1,CQ tr.pdf 214 [in 199] 「九星主事」,mục không có vai: sao lợi chủ hay khách
+PB,DT-ZK,Sao lợi cho chủ hay khách khi hành binh (cửu tinh chủ sự),doi_khang,客,-,,trung,1,CQ tr.pdf 214 [in 199] 「九星主事」,mục không có vai: sao lợi chủ hay khách
+DB,DB-JB,Bệnh tật,benh,-,病,bệnh,doi,1,TKCM tr.pdf 185 [in 165] 「人体疾病预测」,
+DB,DB-JB,Bệnh tật,benh,-,医,thầy thuốc / thuốc,thuoc,1,TKCM tr.pdf 185 [in 165] 「人体疾病预测」,
+DB,DB-JB,Bệnh tật,benh,-,本人,bạn,ta,1,TKCM tr.pdf 185 [in 165] 「人体疾病预测」,
+DB,DB-HN,"Tình yêu, hôn nhân",thanh_bai,-,女,bên nữ,mong_hop,0,TKCM tr.pdf 198 [in 178] 「恋爱婚姻预测」,
+DB,DB-HN,"Tình yêu, hôn nhân",thanh_bai,-,男,bên nam,mong_hop,0,TKCM tr.pdf 198 [in 178] 「恋爱婚姻预测」,
+DB,DB-HN,"Tình yêu, hôn nhân",thanh_bai,-,媒,người mai mối,trong_tai,0,TKCM tr.pdf 198 [in 178] 「恋爱婚姻预测」,
+DB,DB-HN,"Tình yêu, hôn nhân",thanh_bai,-,第三者女,người nữ thứ ba,doi,0,TKCM tr.pdf 198 [in 178] 「恋爱婚姻预测」,
+DB,DB-HN,"Tình yêu, hôn nhân",thanh_bai,-,第三者男,người nam thứ ba,doi,0,TKCM tr.pdf 198 [in 178] 「恋爱婚姻预测」,
+DB,DB-HN,"Tình yêu, hôn nhân",thanh_bai,-,年命,bạn,ta,0,TKCM tr.pdf 198 [in 178] 「恋爱婚姻预测」,
+DB,DB-HT,"Mang thai, sinh nở",benh,-,产室,phòng sinh,trung,1,TKCM tr.pdf 210 [in 190] 「怀孕分娩预测」,thai sản: mẹ và con đều là phía mình bênh
+DB,DB-HT,"Mang thai, sinh nở",benh,-,产母,người mẹ,ta,1,TKCM tr.pdf 210 [in 190] 「怀孕分娩预测」,thai sản: mẹ và con đều là phía mình bênh
+DB,DB-HT,"Mang thai, sinh nở",benh,-,胎儿,thai nhi,ta,1,TKCM tr.pdf 210 [in 190] 「怀孕分娩预测」,thai sản: mẹ và con đều là phía mình bênh
+DB,DB-HT,"Mang thai, sinh nở",benh,-,胎门,thai nhi (theo cửa),ta,1,TKCM tr.pdf 210 [in 190] 「怀孕分娩预测」,thai sản: mẹ và con đều là phía mình bênh
+DB,DB-HT,"Mang thai, sinh nở",benh,-,母,người mẹ,ta,1,TKCM tr.pdf 210 [in 190] 「怀孕分娩预测」,thai sản: mẹ và con đều là phía mình bênh
+DB,DB-HT,"Mang thai, sinh nở",benh,-,子,đứa con,ta,1,TKCM tr.pdf 210 [in 190] 「怀孕分娩预测」,thai sản: mẹ và con đều là phía mình bênh
+DB,DB-HT,"Mang thai, sinh nở",benh,-,时星,đứa con (sao trên can giờ),ta,1,TKCM tr.pdf 210 [in 190] 「怀孕分娩预测」,thai sản: mẹ và con đều là phía mình bênh
+DB,DB-KS,"Học hành, thi cử",thanh_bai,-,考生,bạn (thí sinh),ta,0,TKCM tr.pdf 221 [in 201] 「求学考试预测」,
+DB,DB-KS,"Học hành, thi cử",thanh_bai,-,院,trường thi,mong_hop,0,TKCM tr.pdf 221 [in 201] 「求学考试预测」,
+DB,DB-KS,"Học hành, thi cử",thanh_bai,-,主考,giám khảo chính,mong_hop,0,TKCM tr.pdf 221 [in 201] 「求学考试预测」,
+DB,DB-KS,"Học hành, thi cử",thanh_bai,-,副考,giám khảo phụ,mong_hop,0,TKCM tr.pdf 221 [in 201] 「求学考试预测」,
+DB,DB-KS,"Học hành, thi cử",thanh_bai,-,文章,bài văn,mong_dat,0,TKCM tr.pdf 221 [in 201] 「求学考试预测」,
+DB,DB-KS,"Học hành, thi cử",thanh_bai,-,试卷,bài thi,mong_dat,0,TKCM tr.pdf 221 [in 201] 「求学考试预测」,
+DB,DB-KS,"Học hành, thi cử",thanh_bai,-,学校,trường trúng tuyển,mong_hop,0,TKCM tr.pdf 221 [in 201] 「求学考试预测」,
+DB,DB-WS,Thi võ (xưa),thanh_bai,-,考生,bạn (thí sinh),ta,0,TKCM tr.pdf 221 [in 201] 「武试」,
+DB,DB-WS,Thi võ (xưa),thanh_bai,-,主考,quan chấm thi,mong_hop,0,TKCM tr.pdf 221 [in 201] 「武试」,
+DB,DB-WS,Thi võ (xưa),thanh_bai,-,监考,người giám thi,mong_hop,0,TKCM tr.pdf 221 [in 201] 「武试」,
+DB,DB-WS,Thi võ (xưa),thanh_bai,-,弓,cây cung,mong_dat,0,TKCM tr.pdf 221 [in 201] 「武试」,
+DB,DB-WS,Thi võ (xưa),thanh_bai,-,箭,mũi tên,mong_dat,0,TKCM tr.pdf 221 [in 201] 「武试」,
+DB,DB-WS,Thi võ (xưa),thanh_bai,-,马,ngựa,mong_dat,0,TKCM tr.pdf 221 [in 201] 「武试」,
+DB,DB-WS,Thi võ (xưa),thanh_bai,-,靶,bia bắn,mong_dat,0,TKCM tr.pdf 221 [in 201] 「武试」,
+DB,DB-WS,Thi võ (xưa),thanh_bai,-,策论,bài văn sách,mong_dat,0,TKCM tr.pdf 221 [in 201] 「武试」,
+DB,DB-WS,Thi võ (xưa),thanh_bai,-,年命,tuổi bạn,ta,0,TKCM tr.pdf 221 [in 201] 「武试」,
+DB,DB-FD,Bái sư học đạo (xưa),thanh_bai,-,访道,bạn (người tìm thầy),ta,0,TKCM tr.pdf 222 [in 202] 「拜师学艺、入山访道」,
+DB,DB-FD,Bái sư học đạo (xưa),thanh_bai,-,传道,người thầy truyền dạy,mong_hop,0,TKCM tr.pdf 222 [in 202] 「拜师学艺、入山访道」,
+DB,DB-TW,Bái sư học võ (xưa),thanh_bai,-,武士,bạn (người học võ),ta,0,TKCM tr.pdf 222 [in 202] 「投武」,
+DB,DB-TW,Bái sư học võ (xưa),thanh_bai,-,武师,thầy dạy võ,mong_hop,0,TKCM tr.pdf 222 [in 202] 「投武」,
+DB,DB-GZ,"Công việc, việc làm",thanh_bai,-,本人,bạn,ta,0,TKCM tr.pdf 233 [in 213] 「工作就业预测」,
+DB,DB-GZ,"Công việc, việc làm",thanh_bai,-,职门,"công việc, cơ quan",mong_dat,0,TKCM tr.pdf 233 [in 213] 「工作就业预测」,
+DB,DB-GZ,"Công việc, việc làm",thanh_bai,-,文职,công việc văn phòng,mong_dat,0,TKCM tr.pdf 233 [in 213] 「工作就业预测」,
+DB,DB-GZ,"Công việc, việc làm",thanh_bai,-,武职,công việc ngành võ,mong_dat,0,TKCM tr.pdf 233 [in 213] 「工作就业预测」,
+DB,DB-GZ,"Công việc, việc làm",thanh_bai,-,上级,lãnh đạo cấp cao,mong_hop,0,TKCM tr.pdf 233 [in 213] 「工作就业预测」,
+DB,DB-GZ,"Công việc, việc làm",thanh_bai,-,上司,cấp trên trực tiếp,mong_hop,0,TKCM tr.pdf 233 [in 213] 「工作就业预测」,
+DB,DB-GZ,"Công việc, việc làm",thanh_bai,-,同事,đồng nghiệp,mong_hop,0,TKCM tr.pdf 233 [in 213] 「工作就业预测」,
+DB,DB-GZ,"Công việc, việc làm",thanh_bai,-,下级,cấp dưới,mong_hop,0,TKCM tr.pdf 233 [in 213] 「工作就业预测」,
+DB,DB-TY,"Chuyển ngành, xuất ngũ",thanh_bai,-,官长,"cấp trên, lãnh đạo",mong_hop,0,TKCM tr.pdf 234 [in 214] 「转业或退役」,"việc muốn rời: 官长 sinh ta = 「领导有意留你，不准」, khắc ta = 「则准退」 — đảo chiều thường; soát độc lập SD-1 #7; B5 A (anh Dũng chốt 18/12/2026): 官长 = bên kia (mong_hop), giữ ngoại lệ câu riêng — cấp trên sinh ta là không cho xuất ngũ"
+DB,DB-TY,"Chuyển ngành, xuất ngũ",thanh_bai,-,退役,bạn,ta,0,TKCM tr.pdf 234 [in 214] 「转业或退役」,"việc muốn rời: 官长 sinh ta = 「领导有意留你，不准」, khắc ta = 「则准退」 — đảo chiều thường; soát độc lập SD-1 #7; B5 A (anh Dũng chốt 18/12/2026): 官长 = bên kia (mong_hop), giữ ngoại lệ câu riêng — cấp trên sinh ta là không cho xuất ngũ"
+DB,DB-QT,Kinh doanh cầu tài (chung),thanh_bai,-,本人,bạn,ta,0,TKCM tr.pdf 251 [in 231] 「经营求财预测」,
+DB,DB-QT,Kinh doanh cầu tài (chung),thanh_bai,-,财,tiền tài,mong_dat,0,TKCM tr.pdf 251 [in 231] 「经营求财预测」,
+DB,DB-QT,Kinh doanh cầu tài (chung),thanh_bai,-,资本,vốn liếng,ta,0,TKCM tr.pdf 251 [in 231] 「经营求财预测」,
+DB,DB-QT,Kinh doanh cầu tài (chung),thanh_bai,-,利息,lợi nhuận,mong_dat,0,TKCM tr.pdf 251 [in 231] 「经营求财预测」,
+DB,DB-QT,Kinh doanh cầu tài (chung),thanh_bai,-,货主,chủ hàng,mong_hop,0,TKCM tr.pdf 251 [in 231] 「经营求财预测」,
+DB,DB-QT,Kinh doanh cầu tài (chung),thanh_bai,-,购货,người mua hàng,mong_hop,0,TKCM tr.pdf 251 [in 231] 「经营求财预测」,
+DB,DB-QT,Kinh doanh cầu tài (chung),thanh_bai,-,经纪,người môi giới,trong_tai,0,TKCM tr.pdf 251 [in 231] 「经营求财预测」,
+DB,DB-QT,Kinh doanh cầu tài (chung),thanh_bai,-,同行,đối thủ cùng nghề,doi,0,TKCM tr.pdf 251 [in 231] 「经营求财预测」,
+DB,DB-QT,Kinh doanh cầu tài (chung),thanh_bai,-,财星,vận tài lộc,trung,0,TKCM tr.pdf 251 [in 231] 「经营求财预测」,
+DB,DB-QT,Kinh doanh cầu tài (chung),thanh_bai,-,行情,tình hình thị trường,trung,0,TKCM tr.pdf 251 [in 231] 「经营求财预测」,
+DB,DB-QT,Kinh doanh cầu tài (chung),thanh_bai,-,项目,dự án làm ăn,mong_dat,0,TKCM tr.pdf 251 [in 231] 「经营求财预测」,
+DB,DB-QT,Kinh doanh cầu tài (chung),thanh_bai,-,财方,hướng có tiền tài,trung,0,TKCM tr.pdf 251 [in 231] 「经营求财预测」,
+DB,DB-QT,Kinh doanh cầu tài (chung),thanh_bai,-,地盘时干,thời điểm có tiền,trung,0,TKCM tr.pdf 251 [in 231] 「经营求财预测」,
+DB,DB-QT,Kinh doanh cầu tài (chung),thanh_bai,-,开门,"cửa hàng, mặt bằng",mong_dat,0,TKCM tr.pdf 251 [in 231] 「经营求财预测」,
+DB,DB-JY,Giao dịch,doi_khang,买主,买主,bên mua,ta,0,TKCM tr.pdf 252 [in 232] 「交易求财」,"người hỏi có thể là bên mua hoặc bên bán; bên kia là đối tác (cần thuận), kết luận lợi bên nào đảo theo phía"
+DB,DB-JY,Giao dịch,doi_khang,买主,卖主,bên bán,mong_hop,0,TKCM tr.pdf 252 [in 232] 「交易求财」,"người hỏi có thể là bên mua hoặc bên bán; bên kia là đối tác (cần thuận), kết luận lợi bên nào đảo theo phía"
+DB,DB-JY,Giao dịch,doi_khang,买主,经纪,người môi giới,trong_tai,0,TKCM tr.pdf 252 [in 232] 「交易求财」,"người hỏi có thể là bên mua hoặc bên bán; bên kia là đối tác (cần thuận), kết luận lợi bên nào đảo theo phía"
+DB,DB-JY,Giao dịch,doi_khang,卖主,买主,bên mua,mong_hop,0,TKCM tr.pdf 252 [in 232] 「交易求财」,"người hỏi có thể là bên mua hoặc bên bán; bên kia là đối tác (cần thuận), kết luận lợi bên nào đảo theo phía"
+DB,DB-JY,Giao dịch,doi_khang,卖主,卖主,bên bán,ta,0,TKCM tr.pdf 252 [in 232] 「交易求财」,"người hỏi có thể là bên mua hoặc bên bán; bên kia là đối tác (cần thuận), kết luận lợi bên nào đảo theo phía"
+DB,DB-JY,Giao dịch,doi_khang,卖主,经纪,người môi giới,trong_tai,0,TKCM tr.pdf 252 [in 232] 「交易求财」,"người hỏi có thể là bên mua hoặc bên bán; bên kia là đối tác (cần thuận), kết luận lợi bên nào đảo theo phía"
+DB,DB-TZ,Đầu tư,thanh_bai,-,资本,vốn đầu tư,ta,0,TKCM tr.pdf 252 [in 232] 「投资求财」,
+DB,DB-TZ,Đầu tư,thanh_bai,-,利息,tiền lời,mong_dat,0,TKCM tr.pdf 252 [in 232] 「投资求财」,
+DB,DB-MH,Mua hàng,thanh_bai,-,买主,bạn (người mua),ta,0,TKCM tr.pdf 252 [in 232] 「买货求财」,
+DB,DB-MH,Mua hàng,thanh_bai,-,货物,món hàng,mong_dat,0,TKCM tr.pdf 252 [in 232] 「买货求财」,
+DB,DB-MM,Bán hàng,thanh_bai,-,卖方,bạn (bên bán),ta,0,TKCM tr.pdf 252 [in 232] 「卖货求财」,
+DB,DB-MM,Bán hàng,thanh_bai,-,买方,người mua,mong_hop,0,TKCM tr.pdf 252 [in 232] 「卖货求财」,
+DB,DB-MM,Bán hàng,thanh_bai,-,卖主,bạn,ta,0,TKCM tr.pdf 252 [in 232] 「卖货求财」,
+DB,DB-MM,Bán hàng,thanh_bai,-,货物,hàng hóa,mong_dat,0,TKCM tr.pdf 252 [in 232] 「卖货求财」,
+DB,DB-MM,Bán hàng,thanh_bai,-,资本,vốn,ta,0,TKCM tr.pdf 252 [in 232] 「卖货求财」,
+DB,DB-MM,Bán hàng,thanh_bai,-,利息,tiền lãi,mong_dat,0,TKCM tr.pdf 252 [in 232] 「卖货求财」,
+DB,DB-FC,Mua bán nhà đất,doi_khang,买主,房屋,căn nhà,mong_dat,0,TKCM tr.pdf 253 [in 233] 「买卖房地产求财」,FC-01 「对买主有利」 / FC-02 「对卖主有利」: lợi bên nào theo phía người hỏi (mua / bán); vai không đổi theo phía; soát độc lập SD-1 #10
+DB,DB-FC,Mua bán nhà đất,doi_khang,买主,地皮,mảnh đất,mong_dat,0,TKCM tr.pdf 253 [in 233] 「买卖房地产求财」,FC-01 「对买主有利」 / FC-02 「对卖主有利」: lợi bên nào theo phía người hỏi (mua / bán); vai không đổi theo phía; soát độc lập SD-1 #10
+DB,DB-FC,Mua bán nhà đất,doi_khang,买主,买卖人,bạn (người mua / bán nhà),ta,0,TKCM tr.pdf 253 [in 233] 「买卖房地产求财」,FC-01 「对买主有利」 / FC-02 「对卖主有利」: lợi bên nào theo phía người hỏi (mua / bán); vai không đổi theo phía; soát độc lập SD-1 #10
+DB,DB-FC,Mua bán nhà đất,doi_khang,买主,本人,bạn,ta,0,TKCM tr.pdf 253 [in 233] 「买卖房地产求财」,FC-01 「对买主有利」 / FC-02 「对卖主有利」: lợi bên nào theo phía người hỏi (mua / bán); vai không đổi theo phía; soát độc lập SD-1 #10
+DB,DB-FC,Mua bán nhà đất,doi_khang,买主,时干,căn nhà / mảnh đất (theo can giờ),mong_dat,0,TKCM tr.pdf 253 [in 233] 「买卖房地产求财」,FC-01 「对买主有利」 / FC-02 「对卖主有利」: lợi bên nào theo phía người hỏi (mua / bán); vai không đổi theo phía; soát độc lập SD-1 #10
+DB,DB-FC,Mua bán nhà đất,doi_khang,卖主,房屋,căn nhà,mong_dat,0,TKCM tr.pdf 253 [in 233] 「买卖房地产求财」,FC-01 「对买主有利」 / FC-02 「对卖主有利」: lợi bên nào theo phía người hỏi (mua / bán); vai không đổi theo phía; soát độc lập SD-1 #10
+DB,DB-FC,Mua bán nhà đất,doi_khang,卖主,地皮,mảnh đất,mong_dat,0,TKCM tr.pdf 253 [in 233] 「买卖房地产求财」,FC-01 「对买主有利」 / FC-02 「对卖主有利」: lợi bên nào theo phía người hỏi (mua / bán); vai không đổi theo phía; soát độc lập SD-1 #10
+DB,DB-FC,Mua bán nhà đất,doi_khang,卖主,买卖人,bạn (người mua / bán nhà),ta,0,TKCM tr.pdf 253 [in 233] 「买卖房地产求财」,FC-01 「对买主有利」 / FC-02 「对卖主有利」: lợi bên nào theo phía người hỏi (mua / bán); vai không đổi theo phía; soát độc lập SD-1 #10
+DB,DB-FC,Mua bán nhà đất,doi_khang,卖主,本人,bạn,ta,0,TKCM tr.pdf 253 [in 233] 「买卖房地产求财」,FC-01 「对买主有利」 / FC-02 「对卖主有利」: lợi bên nào theo phía người hỏi (mua / bán); vai không đổi theo phía; soát độc lập SD-1 #10
+DB,DB-FC,Mua bán nhà đất,doi_khang,卖主,时干,căn nhà / mảnh đất (theo can giờ),mong_dat,0,TKCM tr.pdf 253 [in 233] 「买卖房地产求财」,FC-01 「对买主有利」 / FC-02 「对卖主有利」: lợi bên nào theo phía người hỏi (mua / bán); vai không đổi theo phía; soát độc lập SD-1 #10
+DB,DB-KD,Mở cửa hàng,thanh_bai,-,本人,bạn,ta,0,TKCM tr.pdf 253 [in 233] 「开店求财」,
+DB,DB-KD,Mở cửa hàng,thanh_bai,-,店,cửa hàng,mong_dat,0,TKCM tr.pdf 253 [in 233] 「开店求财」,
+DB,DB-KD,Mở cửa hàng,thanh_bai,-,店铺,cửa tiệm,mong_dat,0,TKCM tr.pdf 253 [in 233] 「开店求财」,
+DB,DB-KD,Mở cửa hàng,thanh_bai,-,顾客,khách hàng,mong_dat,0,TKCM tr.pdf 253 [in 233] 「开店求财」,
+DB,DB-HH,Hùn hạp,thanh_bai,-,我,bạn,ta,0,TKCM tr.pdf 254 [in 234] 「合伙求财」,"chia lời: HH-05 「我克伙 → 对他不利」 nhãn cát, HH-02 「我生伙 → 对他方有利」 hung — không phải mong_hop; soát độc lập SD-1 #9"
+DB,DB-HH,Hùn hạp,thanh_bai,-,伙,người hùn hạp,mong_hop,0,TKCM tr.pdf 254 [in 234] 「合伙求财」,"chia lời: HH-05 「我克伙 → 对他不利」 nhãn cát, HH-02 「我生伙 → 对他方有利」 hung — không phải mong_hop; soát độc lập SD-1 #9"
+DB,DB-HH,Hùn hạp,thanh_bai,-,利息,lợi nhuận,mong_dat,0,TKCM tr.pdf 254 [in 234] 「合伙求财」,"chia lời: HH-05 「我克伙 → 对他不利」 nhãn cát, HH-02 「我生伙 → 对他方有利」 hung — không phải mong_hop; soát độc lập SD-1 #9"
+DB,DB-HH,Hùn hạp,thanh_bai,-,地日,bạn,ta,0,TKCM tr.pdf 254 [in 234] 「合伙求财」,"chia lời: HH-05 「我克伙 → 对他不利」 nhãn cát, HH-02 「我生伙 → 对他方有利」 hung — không phải mong_hop; soát độc lập SD-1 #9"
+DB,DB-HH,Hùn hạp,thanh_bai,-,天干,người hùn hạp,mong_hop,0,TKCM tr.pdf 254 [in 234] 「合伙求财」,"chia lời: HH-05 「我克伙 → 对他不利」 nhãn cát, HH-02 「我生伙 → 对他方有利」 hung — không phải mong_hop; soát độc lập SD-1 #9"
+DB,DB-DK,Vay tiền,thanh_bai,-,银行,bên cho vay,mong_hop,0,TKCM tr.pdf 254 [in 234] 「贷款或借钱」,"DK-01: ta khắc 银行 vẫn 「可以借到」 (soát độc lập SD-1 #8); B5 A (anh Dũng chốt 18/12/2026): 银行 = bên kia (mong_hop), giữ ngoại lệ câu riêng — người vay khắc ngân hàng vẫn vay được"
+DB,DB-DK,Vay tiền,thanh_bai,-,借贷,người đi vay (bạn),ta,0,TKCM tr.pdf 254 [in 234] 「贷款或借钱」,"DK-01: ta khắc 银行 vẫn 「可以借到」 (soát độc lập SD-1 #8); B5 A (anh Dũng chốt 18/12/2026): 银行 = bên kia (mong_hop), giữ ngoại lệ câu riêng — người vay khắc ngân hàng vẫn vay được"
+DB,DB-DK,Vay tiền,thanh_bai,-,方,hướng đi,trung,0,TKCM tr.pdf 254 [in 234] 「贷款或借钱」,"DK-01: ta khắc 银行 vẫn 「可以借到」 (soát độc lập SD-1 #8); B5 A (anh Dũng chốt 18/12/2026): 银行 = bên kia (mong_hop), giữ ngoại lệ câu riêng — người vay khắc ngân hàng vẫn vay được"
+DB,DB-DK,Vay tiền,thanh_bai,-,天盘星 (借贷),người đi vay (sao thiên bàn ở hướng đến),ta,0,TKCM tr.pdf 254 [in 234] 「贷款或借钱」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+DB,DB-DK,Vay tiền,thanh_bai,-,地盘星 (银行),bên cho vay (sao địa bàn ở hướng đến),mong_hop,0,TKCM tr.pdf 254 [in 234] 「贷款或借钱」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+DB,DB-FK,Cho vay,thanh_bai,-,放贷,bạn (người cho vay),ta,0,TKCM tr.pdf 254 [in 234] 「放贷」,
+DB,DB-FK,Cho vay,thanh_bai,-,借贷,người vay tiền,muc_tieu,0,TKCM tr.pdf 254 [in 234] 「放贷」,
+DB,DB-FK,Cho vay,thanh_bai,-,利息,tiền lãi,mong_dat,0,TKCM tr.pdf 254 [in 234] 「放贷」,
+DB,DB-TD,Đòi nợ,thanh_bai,-,债主,bạn (người cho vay),ta,0,TKCM tr.pdf 254 [in 234] 「讨债」,
+DB,DB-TD,Đòi nợ,thanh_bai,-,欠债,người mắc nợ,muc_tieu,0,TKCM tr.pdf 254 [in 234] 「讨债」,
+DB,DB-TD,Đòi nợ,thanh_bai,-,讨债,người đi đòi nợ,phe_ta,0,TKCM tr.pdf 254 [in 234] 「讨债」,
+DB,DB-TD,Đòi nợ,thanh_bai,-,资本,tiền vốn cho vay,mong_dat,0,TKCM tr.pdf 254 [in 234] 「讨债」,
+DB,DB-TD,Đòi nợ,thanh_bai,-,开门,đường thu hồi tiền,mong_dat,0,TKCM tr.pdf 254 [in 234] 「讨债」,
+DB,DB-CX,"Đi xa, xuất ngoại",thanh_bai,-,本人,bạn,ta,0,TKCM tr.pdf 291 [in 271] 「出行出国预测」,
+DB,DB-CX,"Đi xa, xuất ngoại",thanh_bai,-,方,hướng đi,trung,0,TKCM tr.pdf 291 [in 271] 「出行出国预测」,
+DB,DB-CX,"Đi xa, xuất ngoại",thanh_bai,-,时干,chuyến đi,trung,0,TKCM tr.pdf 291 [in 271] 「出行出国预测」,
+DB,DB-CX,"Đi xa, xuất ngoại",thanh_bai,-,年命,bản mệnh của bạn,ta,0,TKCM tr.pdf 291 [in 271] 「出行出国预测」,
+DB,DB-CX,"Đi xa, xuất ngoại",thanh_bai,-,道路,đường bộ,mong_dat,0,TKCM tr.pdf 291 [in 271] 「出行出国预测」,
+DB,DB-CX,"Đi xa, xuất ngoại",thanh_bai,-,车,xe cộ,mong_dat,0,TKCM tr.pdf 291 [in 271] 「出行出国预测」,
+DB,DB-CX,"Đi xa, xuất ngoại",thanh_bai,-,水路,đường thủy,mong_dat,0,TKCM tr.pdf 291 [in 271] 「出行出国预测」,
+DB,DB-CX,"Đi xa, xuất ngoại",thanh_bai,-,船,thuyền bè,mong_dat,0,TKCM tr.pdf 291 [in 271] 「出行出国预测」,
+DB,DB-CX,"Đi xa, xuất ngoại",thanh_bai,-,航线,đường bay,mong_dat,0,TKCM tr.pdf 291 [in 271] 「出行出国预测」,
+DB,DB-CX,"Đi xa, xuất ngoại",thanh_bai,-,飞机,máy bay,mong_dat,0,TKCM tr.pdf 291 [in 271] 「出行出国预测」,
+DB,DB-CX,"Đi xa, xuất ngoại",thanh_bai,-,开门,giờ xuất phát (can địa bàn ở cung cửa Khai),trung,0,TKCM tr.pdf 291 [in 271] 「出行出国预测」,
+DB,DB-XR,Người đi xa bao giờ về,mo_ta_2_chieu,-,时干,thời điểm về,trung,0,TKCM tr.pdf 292 [in 272] 「行人归期」,
+DB,DB-XR,Người đi xa bao giờ về,mo_ta_2_chieu,-,庚,dấu hiệu ngày về,trung,0,TKCM tr.pdf 292 [in 272] 「行人归期」,
+DB,DB-XR,Người đi xa bao giờ về,mo_ta_2_chieu,-,行人,người đi xa,mong_hop,0,TKCM tr.pdf 292 [in 272] 「行人归期」,
+DB,DB-XR,Người đi xa bao giờ về,mo_ta_2_chieu,-,行人星,người đi xa (theo sao đại diện),mong_hop,0,TKCM tr.pdf 292 [in 272] 「行人归期」,
+DB,DB-XS,"Người đi lạc, mất tích",thanh_bai,-,用神,người đi lạc,mong_dat,1,TKCM tr.pdf 306 [in 286] 「行人走失预测」,người đi lạc là người thân (mong_hop)
+DB,DB-XS,"Người đi lạc, mất tích",thanh_bai,-,年命,người đi lạc,mong_dat,1,TKCM tr.pdf 306 [in 286] 「行人走失预测」,người đi lạc là người thân (mong_hop)
+DB,DB-XS,"Người đi lạc, mất tích",thanh_bai,-,日干,người đi lạc,mong_dat,1,TKCM tr.pdf 306 [in 286] 「行人走失预测」,người đi lạc là người thân (mong_hop)
+DB,DB-XS,"Người đi lạc, mất tích",thanh_bai,-,时干,con cái đi lạc (theo can giờ),mong_dat,1,TKCM tr.pdf 306 [in 286] 「行人走失预测」,người đi lạc là người thân (mong_hop)
+DB,DB-XS,"Người đi lạc, mất tích",thanh_bai,-,年干,người già đi lạc (theo can năm),mong_dat,1,TKCM tr.pdf 306 [in 286] 「行人走失预测」,người đi lạc là người thân (mong_hop)
+DB,DB-XS,"Người đi lạc, mất tích",thanh_bai,-,月干,người cùng lứa đi lạc (theo can tháng),mong_dat,1,TKCM tr.pdf 306 [in 286] 「行人走失预测」,người đi lạc là người thân (mong_hop)
+DB,DB-XS,"Người đi lạc, mất tích",thanh_bai,-,六合,hướng bắt đầu đi lạc,trung,1,TKCM tr.pdf 306 [in 286] 「行人走失预测」,người đi lạc là người thân (mong_hop)
+DB,DB-XS,"Người đi lạc, mất tích",thanh_bai,-,值符,nơi có thể dừng chân,trung,1,TKCM tr.pdf 306 [in 286] 「行人走失预测」,người đi lạc là người thân (mong_hop)
+DB,DB-XS,"Người đi lạc, mất tích",thanh_bai,-,值使,nơi có thể dừng chân,trung,1,TKCM tr.pdf 306 [in 286] 「行人走失预测」,người đi lạc là người thân (mong_hop)
+DB,DB-XS,"Người đi lạc, mất tích",thanh_bai,-,杜门,nơi ẩn khuất,trung,1,TKCM tr.pdf 306 [in 286] 「行人走失预测」,người đi lạc là người thân (mong_hop)
+DB,DB-XS,"Người đi lạc, mất tích",thanh_bai,-,庚,dấu hiệu ngày về,trung,1,TKCM tr.pdf 306 [in 286] 「行人走失预测」,người đi lạc là người thân (mong_hop)
+DB,DB-SW,"Mất tiền, mất đồ",thanh_bai,-,失主,bạn (người mất đồ),ta,0,TKCM tr.pdf 326 [in 306] 「钱物丢失预测」,
+DB,DB-SW,"Mất tiền, mất đồ",thanh_bai,-,钱物,"tiền, đồ bị mất",mong_dat,0,TKCM tr.pdf 326 [in 306] 「钱物丢失预测」,
+DB,DB-SW,"Mất tiền, mất đồ",thanh_bai,-,玄武,kẻ trộm,doi,0,TKCM tr.pdf 326 [in 306] 「钱物丢失预测」,
+DB,DB-SW,"Mất tiền, mất đồ",thanh_bai,-,天蓬,kẻ gian,doi,0,TKCM tr.pdf 326 [in 306] 「钱物丢失预测」,
+DB,DB-XA,Vụ án hình sự,thanh_bai,-,罪犯,tội phạm,muc_tieu,1,TKCM tr.pdf 341 [in 321] 「刑事案件预测」,"góc nhìn bên bị hại / bên phá án (sách lập vai theo hướng phá án; XA-14 「伤门落宫旺相冲克罪犯」 cát → lực lượng phá án = ta, soát độc lập SD-1 #11); người hỏi là nghi phạm thì không dùng suy diễn"
+DB,DB-XA,Vụ án hình sự,thanh_bai,-,罪人,kẻ phạm tội,muc_tieu,1,TKCM tr.pdf 341 [in 321] 「刑事案件预测」,"góc nhìn bên bị hại / bên phá án (sách lập vai theo hướng phá án; XA-14 「伤门落宫旺相冲克罪犯」 cát → lực lượng phá án = ta, soát độc lập SD-1 #11); người hỏi là nghi phạm thì không dùng suy diễn"
+DB,DB-XA,Vụ án hình sự,thanh_bai,-,伤门,lực lượng phá án,phe_ta,1,TKCM tr.pdf 341 [in 321] 「刑事案件预测」,"góc nhìn bên bị hại / bên phá án (sách lập vai theo hướng phá án; XA-14 「伤门落宫旺相冲克罪犯」 cát → lực lượng phá án = ta, soát độc lập SD-1 #11); người hỏi là nghi phạm thì không dùng suy diễn"
+DB,DB-XA,Vụ án hình sự,thanh_bai,-,景门,"súng ống, chất nổ",trung,1,TKCM tr.pdf 341 [in 321] 「刑事案件预测」,"góc nhìn bên bị hại / bên phá án (sách lập vai theo hướng phá án; XA-14 「伤门落宫旺相冲克罪犯」 cát → lực lượng phá án = ta, soát độc lập SD-1 #11); người hỏi là nghi phạm thì không dùng suy diễn"
+DB,DB-XA,Vụ án hình sự,thanh_bai,-,庚辛,"dao, vật kim loại",trung,1,TKCM tr.pdf 341 [in 321] 「刑事案件预测」,"góc nhìn bên bị hại / bên phá án (sách lập vai theo hướng phá án; XA-14 「伤门落宫旺相冲克罪犯」 cát → lực lượng phá án = ta, soát độc lập SD-1 #11); người hỏi là nghi phạm thì không dùng suy diễn"
+DB,DB-XA,Vụ án hình sự,thanh_bai,-,逃犯,kẻ đang lẩn trốn,muc_tieu,1,TKCM tr.pdf 341 [in 321] 「刑事案件预测」,"góc nhìn bên bị hại / bên phá án (sách lập vai theo hướng phá án; XA-14 「伤门落宫旺相冲克罪犯」 cát → lực lượng phá án = ta, soát độc lập SD-1 #11); người hỏi là nghi phạm thì không dùng suy diễn"
+DB,DB-XA,Vụ án hình sự,thanh_bai,-,杜门,nơi tội phạm trốn,trung,1,TKCM tr.pdf 341 [in 321] 「刑事案件预测」,"góc nhìn bên bị hại / bên phá án (sách lập vai theo hướng phá án; XA-14 「伤门落宫旺相冲克罪犯」 cát → lực lượng phá án = ta, soát độc lập SD-1 #11); người hỏi là nghi phạm thì không dùng suy diễn"
+DB,DB-XA,Vụ án hình sự,thanh_bai,-,尸,thi thể nạn nhân,trung,1,TKCM tr.pdf 341 [in 321] 「刑事案件预测」,"góc nhìn bên bị hại / bên phá án (sách lập vai theo hướng phá án; XA-14 「伤门落宫旺相冲克罪犯」 cát → lực lượng phá án = ta, soát độc lập SD-1 #11); người hỏi là nghi phạm thì không dùng suy diễn"
+DB,DB-XA,Vụ án hình sự,thanh_bai,-,白虎,lực lượng công an,phe_ta,1,TKCM tr.pdf 341 [in 321] 「刑事案件预测」,"góc nhìn bên bị hại / bên phá án (sách lập vai theo hướng phá án; XA-14 「伤门落宫旺相冲克罪犯」 cát → lực lượng phá án = ta, soát độc lập SD-1 #11); người hỏi là nghi phạm thì không dùng suy diễn"
+DB,DB-XA,Vụ án hình sự,thanh_bai,-,庚,lực lượng truy bắt,phe_ta,1,TKCM tr.pdf 341 [in 321] 「刑事案件预测」,"góc nhìn bên bị hại / bên phá án (sách lập vai theo hướng phá án; XA-14 「伤门落宫旺相冲克罪犯」 cát → lực lượng phá án = ta, soát độc lập SD-1 #11); người hỏi là nghi phạm thì không dùng suy diễn"
+DB,DB-XA,Vụ án hình sự,thanh_bai,-,值使,công an truy bắt,phe_ta,1,TKCM tr.pdf 341 [in 321] 「刑事案件预测」,"góc nhìn bên bị hại / bên phá án (sách lập vai theo hướng phá án; XA-14 「伤门落宫旺相冲克罪犯」 cát → lực lượng phá án = ta, soát độc lập SD-1 #11); người hỏi là nghi phạm thì không dùng suy diễn"
+DB,DB-XA,Vụ án hình sự,thanh_bai,-,壬,"dấu hiệu tự thú, tự kiện",trung,1,TKCM tr.pdf 341 [in 321] 「刑事案件预测」,"góc nhìn bên bị hại / bên phá án (sách lập vai theo hướng phá án; XA-14 「伤门落宫旺相冲克罪犯」 cát → lực lượng phá án = ta, soát độc lập SD-1 #11); người hỏi là nghi phạm thì không dùng suy diễn"
+DB,DB-GS,Kiện tụng,doi_khang,原告,原告,bên nguyên đơn,ta,1,TKCM tr.pdf 357 [in 337] 「官司诉讼预测」,罪人 / 地盘辛 (người phạm tội) đứng cùng phía bị đơn; 壬癸 (lưới giam) là điềm xấu chung
+DB,DB-GS,Kiện tụng,doi_khang,原告,被告,bên bị đơn,doi,1,TKCM tr.pdf 357 [in 337] 「官司诉讼预测」,罪人 / 地盘辛 (người phạm tội) đứng cùng phía bị đơn; 壬癸 (lưới giam) là điềm xấu chung
+DB,DB-GS,Kiện tụng,doi_khang,原告,法官,quan tòa,trong_tai,1,TKCM tr.pdf 357 [in 337] 「官司诉讼预测」,罪人 / 地盘辛 (người phạm tội) đứng cùng phía bị đơn; 壬癸 (lưới giam) là điềm xấu chung
+DB,DB-GS,Kiện tụng,doi_khang,原告,证人,người làm chứng,trong_tai,1,TKCM tr.pdf 357 [in 337] 「官司诉讼预测」,罪人 / 地盘辛 (người phạm tội) đứng cùng phía bị đơn; 壬癸 (lưới giam) là điềm xấu chung
+DB,DB-GS,Kiện tụng,doi_khang,原告,诉状,đơn kiện,trung,1,TKCM tr.pdf 357 [in 337] 「官司诉讼预测」,罪人 / 地盘辛 (người phạm tội) đứng cùng phía bị đơn; 壬癸 (lưới giam) là điềm xấu chung
+DB,DB-GS,Kiện tụng,doi_khang,原告,传票,giấy triệu tập,trung,1,TKCM tr.pdf 357 [in 337] 「官司诉讼预测」,罪人 / 地盘辛 (người phạm tội) đứng cùng phía bị đơn; 壬癸 (lưới giam) là điềm xấu chung
+DB,DB-GS,Kiện tụng,doi_khang,原告,律师,luật sư,trong_tai,1,TKCM tr.pdf 357 [in 337] 「官司诉讼预测」,罪人 / 地盘辛 (người phạm tội) đứng cùng phía bị đơn; 壬癸 (lưới giam) là điềm xấu chung
+DB,DB-GS,Kiện tụng,doi_khang,原告,罪人,người phạm tội,doi,1,TKCM tr.pdf 357 [in 337] 「官司诉讼预测」,罪人 / 地盘辛 (người phạm tội) đứng cùng phía bị đơn; 壬癸 (lưới giam) là điềm xấu chung
+DB,DB-GS,Kiện tụng,doi_khang,原告,地盘辛,người phạm tội (gốc),doi,1,TKCM tr.pdf 357 [in 337] 「官司诉讼预测」,罪人 / 地盘辛 (người phạm tội) đứng cùng phía bị đơn; 壬癸 (lưới giam) là điềm xấu chung
+DB,DB-GS,Kiện tụng,doi_khang,原告,用神,bạn,ta,1,TKCM tr.pdf 357 [in 337] 「官司诉讼预测」,罪人 / 地盘辛 (người phạm tội) đứng cùng phía bị đơn; 壬癸 (lưới giam) là điềm xấu chung
+DB,DB-GS,Kiện tụng,doi_khang,原告,壬癸,lưới giam giữ,trung,1,TKCM tr.pdf 357 [in 337] 「官司诉讼预测」,罪人 / 地盘辛 (người phạm tội) đứng cùng phía bị đơn; 壬癸 (lưới giam) là điềm xấu chung
+DB,DB-GS,Kiện tụng,doi_khang,被告,原告,bên nguyên đơn,doi,1,TKCM tr.pdf 357 [in 337] 「官司诉讼预测」,罪人 / 地盘辛 (người phạm tội) đứng cùng phía bị đơn; 壬癸 (lưới giam) là điềm xấu chung
+DB,DB-GS,Kiện tụng,doi_khang,被告,被告,bên bị đơn,ta,1,TKCM tr.pdf 357 [in 337] 「官司诉讼预测」,罪人 / 地盘辛 (người phạm tội) đứng cùng phía bị đơn; 壬癸 (lưới giam) là điềm xấu chung
+DB,DB-GS,Kiện tụng,doi_khang,被告,法官,quan tòa,trong_tai,1,TKCM tr.pdf 357 [in 337] 「官司诉讼预测」,罪人 / 地盘辛 (người phạm tội) đứng cùng phía bị đơn; 壬癸 (lưới giam) là điềm xấu chung
+DB,DB-GS,Kiện tụng,doi_khang,被告,证人,người làm chứng,trong_tai,1,TKCM tr.pdf 357 [in 337] 「官司诉讼预测」,罪人 / 地盘辛 (người phạm tội) đứng cùng phía bị đơn; 壬癸 (lưới giam) là điềm xấu chung
+DB,DB-GS,Kiện tụng,doi_khang,被告,诉状,đơn kiện,trung,1,TKCM tr.pdf 357 [in 337] 「官司诉讼预测」,罪人 / 地盘辛 (người phạm tội) đứng cùng phía bị đơn; 壬癸 (lưới giam) là điềm xấu chung
+DB,DB-GS,Kiện tụng,doi_khang,被告,传票,giấy triệu tập,trung,1,TKCM tr.pdf 357 [in 337] 「官司诉讼预测」,罪人 / 地盘辛 (người phạm tội) đứng cùng phía bị đơn; 壬癸 (lưới giam) là điềm xấu chung
+DB,DB-GS,Kiện tụng,doi_khang,被告,律师,luật sư,trong_tai,1,TKCM tr.pdf 357 [in 337] 「官司诉讼预测」,罪人 / 地盘辛 (người phạm tội) đứng cùng phía bị đơn; 壬癸 (lưới giam) là điềm xấu chung
+DB,DB-GS,Kiện tụng,doi_khang,被告,罪人,người phạm tội,ta,1,TKCM tr.pdf 357 [in 337] 「官司诉讼预测」,罪人 / 地盘辛 (người phạm tội) đứng cùng phía bị đơn; 壬癸 (lưới giam) là điềm xấu chung
+DB,DB-GS,Kiện tụng,doi_khang,被告,地盘辛,người phạm tội (gốc),ta,1,TKCM tr.pdf 357 [in 337] 「官司诉讼预测」,罪人 / 地盘辛 (người phạm tội) đứng cùng phía bị đơn; 壬癸 (lưới giam) là điềm xấu chung
+DB,DB-GS,Kiện tụng,doi_khang,被告,用神,bạn,ta,1,TKCM tr.pdf 357 [in 337] 「官司诉讼预测」,罪人 / 地盘辛 (người phạm tội) đứng cùng phía bị đơn; 壬癸 (lưới giam) là điềm xấu chung
+DB,DB-GS,Kiện tụng,doi_khang,被告,壬癸,lưới giam giữ,trung,1,TKCM tr.pdf 357 [in 337] 「官司诉讼预测」,罪人 / 地盘辛 (người phạm tội) đứng cùng phía bị đơn; 壬癸 (lưới giam) là điềm xấu chung
+DB,DB-TJ,"Thi đấu thể thao, cạnh tranh",doi_khang,主队,主队,đội chủ nhà,ta,0,TKCM tr.pdf 370 [in 350] 「体育竞赛预测」,
+DB,DB-TJ,"Thi đấu thể thao, cạnh tranh",doi_khang,主队,客队,đội khách,doi,0,TKCM tr.pdf 370 [in 350] 「体育竞赛预测」,
+DB,DB-TJ,"Thi đấu thể thao, cạnh tranh",doi_khang,主队,裁判,trọng tài,trong_tai,0,TKCM tr.pdf 370 [in 350] 「体育竞赛预测」,
+DB,DB-TJ,"Thi đấu thể thao, cạnh tranh",doi_khang,主队,器械,thiết bị thi đấu,trung,0,TKCM tr.pdf 370 [in 350] 「体育竞赛预测」,
+DB,DB-TJ,"Thi đấu thể thao, cạnh tranh",doi_khang,主队,金牌天,giải vàng phía khách,doi,0,TKCM tr.pdf 370 [in 350] 「体育竞赛预测」,
+DB,DB-TJ,"Thi đấu thể thao, cạnh tranh",doi_khang,主队,金牌地,giải vàng phía chủ,mong_dat,0,TKCM tr.pdf 370 [in 350] 「体育竞赛预测」,
+DB,DB-TJ,"Thi đấu thể thao, cạnh tranh",doi_khang,主队,指导,chỉ đạo kỹ thuật,trung,0,TKCM tr.pdf 370 [in 350] 「体育竞赛预测」,
+DB,DB-TJ,"Thi đấu thể thao, cạnh tranh",doi_khang,客队,主队,đội chủ nhà,doi,0,TKCM tr.pdf 370 [in 350] 「体育竞赛预测」,
+DB,DB-TJ,"Thi đấu thể thao, cạnh tranh",doi_khang,客队,客队,đội khách,ta,0,TKCM tr.pdf 370 [in 350] 「体育竞赛预测」,
+DB,DB-TJ,"Thi đấu thể thao, cạnh tranh",doi_khang,客队,裁判,trọng tài,trong_tai,0,TKCM tr.pdf 370 [in 350] 「体育竞赛预测」,
+DB,DB-TJ,"Thi đấu thể thao, cạnh tranh",doi_khang,客队,器械,thiết bị thi đấu,trung,0,TKCM tr.pdf 370 [in 350] 「体育竞赛预测」,
+DB,DB-TJ,"Thi đấu thể thao, cạnh tranh",doi_khang,客队,金牌天,giải vàng phía khách,mong_dat,0,TKCM tr.pdf 370 [in 350] 「体育竞赛预测」,
+DB,DB-TJ,"Thi đấu thể thao, cạnh tranh",doi_khang,客队,金牌地,giải vàng phía chủ,doi,0,TKCM tr.pdf 370 [in 350] 「体育竞赛预测」,
+DB,DB-TJ,"Thi đấu thể thao, cạnh tranh",doi_khang,客队,指导,chỉ đạo kỹ thuật,trung,0,TKCM tr.pdf 370 [in 350] 「体育竞赛预测」,
+DB,DB-JS,Thắng bại chiến sự,doi_khang,主,主,bên chủ (phòng thủ),ta,1,TKCM tr.pdf 381 [in 361] 「军事胜负」,
+DB,DB-JS,Thắng bại chiến sự,doi_khang,主,客,bên khách (tấn công),doi,1,TKCM tr.pdf 381 [in 361] 「军事胜负」,
+DB,DB-JS,Thắng bại chiến sự,doi_khang,主,景门,thế phá trận,trung,1,TKCM tr.pdf 381 [in 361] 「军事胜负」,
+DB,DB-JS,Thắng bại chiến sự,doi_khang,主,惊门,thế dẹp loạn,trung,1,TKCM tr.pdf 381 [in 361] 「军事胜负」,
+DB,DB-JS,Thắng bại chiến sự,doi_khang,主,我方,phe bạn,ta,1,TKCM tr.pdf 381 [in 361] 「军事胜负」,
+DB,DB-JS,Thắng bại chiến sự,doi_khang,主,敌方,phe đối địch,doi,1,TKCM tr.pdf 381 [in 361] 「军事胜负」,
+DB,DB-JS,Thắng bại chiến sự,doi_khang,主,日干,bên chủ (can ngày),ta,1,TKCM tr.pdf 381 [in 361] 「军事胜负」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+DB,DB-JS,Thắng bại chiến sự,doi_khang,客,主,bên chủ (phòng thủ),doi,1,TKCM tr.pdf 381 [in 361] 「军事胜负」,
+DB,DB-JS,Thắng bại chiến sự,doi_khang,客,客,bên khách (tấn công),ta,1,TKCM tr.pdf 381 [in 361] 「军事胜负」,
+DB,DB-JS,Thắng bại chiến sự,doi_khang,客,景门,thế phá trận,trung,1,TKCM tr.pdf 381 [in 361] 「军事胜负」,
+DB,DB-JS,Thắng bại chiến sự,doi_khang,客,惊门,thế dẹp loạn,trung,1,TKCM tr.pdf 381 [in 361] 「军事胜负」,
+DB,DB-JS,Thắng bại chiến sự,doi_khang,客,我方,phe bạn,ta,1,TKCM tr.pdf 381 [in 361] 「军事胜负」,
+DB,DB-JS,Thắng bại chiến sự,doi_khang,客,敌方,phe đối địch,doi,1,TKCM tr.pdf 381 [in 361] 「军事胜负」,
+DB,DB-JS,Thắng bại chiến sự,doi_khang,客,日干,bên chủ (can ngày),doi,1,TKCM tr.pdf 381 [in 361] 「军事胜负」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+DB,DB-QB,Tin tức quân sự,mo_ta_2_chieu,-,情报,tin tức nhận được,trung,1,TKCM tr.pdf 382 [in 362] 「军事情报和信息」,
+DB,DB-ZB,Kế hoạch tác chiến,thanh_bai,-,上级,cấp trên,phe_ta,1,TKCM tr.pdf 382 [in 362] 「作战计划部署」,官长 = người chỉ huy phía mình (ZB-01 敌人克官长 hung); soát độc lập SD-1 #12
+DB,DB-ZB,Kế hoạch tác chiến,thanh_bai,-,官长,người chỉ huy,ta,1,TKCM tr.pdf 382 [in 362] 「作战计划部署」,官长 = người chỉ huy phía mình (ZB-01 敌人克官长 hung); soát độc lập SD-1 #12
+DB,DB-ZB,Kế hoạch tác chiến,thanh_bai,-,敌人,quân địch,doi,1,TKCM tr.pdf 382 [in 362] 「作战计划部署」,官长 = người chỉ huy phía mình (ZB-01 敌人克官长 hung); soát độc lập SD-1 #12
+DB,DB-PQ,Nên phái ai đi (chọn tướng),mo_ta,-,官长,người chỉ huy,trung,1,TKCM tr.pdf 382 [in 362] 「派遣何人」,"bước 4 (3h): câu chọn người 派遣何人 tách khỏi DB-ZB — trả lời «ai», không lợi hại"
+DB,DB-PQ,Nên phái ai đi (chọn tướng),mo_ta,-,年命,người được xét phái đi,phe_ta,1,TKCM tr.pdf 382 [in 362] 「派遣何人」,"bước 4 (3h): câu chọn người 派遣何人 tách khỏi DB-ZB — trả lời «ai», không lợi hại"
+DB,DB-DR,Giặc đến hay không,mo_ta_2_chieu,-,敌,quân giặc,doi,1,TKCM tr.pdf 382 [in 362] 「敌人来不来」,
+DB,DB-GC,Đánh thành,doi_khang,-,攻,bên đánh thành,ta,1,TKCM tr.pdf 382 [in 362] 「攻城」,việc đối kháng sách định sẵn phía người hỏi (theo tên mục): không chọn phía (đánh thành: ta là bên tấn công)
+DB,DB-GC,Đánh thành,doi_khang,-,庚星,sức quân bên đánh,mong_dat,1,TKCM tr.pdf 382 [in 362] 「攻城」,việc đối kháng sách định sẵn phía người hỏi (theo tên mục): không chọn phía (đánh thành: ta là bên tấn công)
+DB,DB-GC,Đánh thành,doi_khang,-,守营,tướng giữ thành,doi,1,TKCM tr.pdf 382 [in 362] 「攻城」,việc đối kháng sách định sẵn phía người hỏi (theo tên mục): không chọn phía (đánh thành: ta là bên tấn công)
+DB,DB-SC,Giữ thành,doi_khang,-,守,bên giữ thành,ta,1,TKCM tr.pdf 382 [in 362] 「守城」,việc đối kháng sách định sẵn phía người hỏi (theo tên mục): không chọn phía (giữ thành: ta là bên giữ)
+DB,DB-SC,Giữ thành,doi_khang,-,蓬,bên đánh thành,doi,1,TKCM tr.pdf 382 [in 362] 「守城」,việc đối kháng sách định sẵn phía người hỏi (theo tên mục): không chọn phía (giữ thành: ta là bên giữ)
+DB,DB-SC,Giữ thành,doi_khang,-,庚,quân địch tấn công,doi,1,TKCM tr.pdf 382 [in 362] 「守城」,việc đối kháng sách định sẵn phía người hỏi (theo tên mục): không chọn phía (giữ thành: ta là bên giữ)
+DB,DB-TS,Thời tiết,mo_ta_2_chieu,-,英,dấu hiệu nắng,trung,0,TKCM tr.pdf 391 [in 371] 「天时气象预测」,
+DB,DB-TS,Thời tiết,mo_ta_2_chieu,-,辅,dấu hiệu gió,trung,0,TKCM tr.pdf 391 [in 371] 「天时气象预测」,
+DB,DB-TS,Thời tiết,mo_ta_2_chieu,-,蓬,dấu hiệu mưa,trung,0,TKCM tr.pdf 391 [in 371] 「天时气象预测」,
+DB,DB-TS,Thời tiết,mo_ta_2_chieu,-,柱,dấu hiệu mưa tuyết,trung,0,TKCM tr.pdf 391 [in 371] 「天时气象预测」,
+DB,DB-TS,Thời tiết,mo_ta_2_chieu,-,心,dấu hiệu tuyết,trung,0,TKCM tr.pdf 391 [in 371] 「天时气象预测」,
+DB,DB-TS,Thời tiết,mo_ta_2_chieu,-,日干,ngày hỏi,trung,0,TKCM tr.pdf 391 [in 371] 「天时气象预测」,
+DB,DB-TS,Thời tiết,mo_ta_2_chieu,-,时干,giờ hỏi,trung,0,TKCM tr.pdf 391 [in 371] 「天时气象预测」,
+DB,DB-TS,Thời tiết,mo_ta_2_chieu,-,值符,"mặt trời, mặt trăng",trung,0,TKCM tr.pdf 391 [in 371] 「天时气象预测」,
+DB,DB-HS,Nước sông lên xuống,mo_ta_2_chieu,-,天蓬,dòng nước sông,trung,1,TKCM tr.pdf 392 [in 372] 「测河水消涨」,
+DB,DB-HS,Nước sông lên xuống,mo_ta_2_chieu,-,休门,mực nước sông,trung,1,TKCM tr.pdf 392 [in 372] 「测河水消涨」,
+DB,DB-DL,"Đất ở, nhà ở",thanh_bai,-,人,bạn (người ở),ta,0,TKCM tr.pdf 399 [in 379] 「地理环境预测」,
+DB,DB-DL,"Đất ở, nhà ở",thanh_bai,-,住宅,nhà ở,mong_dat,0,TKCM tr.pdf 399 [in 379] 「地理环境预测」,
+DB,DB-DL,"Đất ở, nhà ở",thanh_bai,-,房屋,căn nhà,mong_dat,0,TKCM tr.pdf 399 [in 379] 「地理环境预测」,
+DB,DB-DL,"Đất ở, nhà ở",thanh_bai,-,地皮,mảnh đất,mong_dat,0,TKCM tr.pdf 399 [in 379] 「地理环境预测」,
+DB,DB-DL,"Đất ở, nhà ở",thanh_bai,-,新宅,nhà mới,mong_dat,0,TKCM tr.pdf 399 [in 379] 「地理环境预测」,
+DB,DB-DL,"Đất ở, nhà ở",thanh_bai,-,旧宅,nhà cũ,mong_dat,0,TKCM tr.pdf 399 [in 379] 「地理环境预测」,
+DB,DB-YZ,Mộ phần (âm trạch),thanh_bai,-,墓,mộ phần,trung,0,TKCM tr.pdf 399 [in 379] 「测阴宅」,
+DB,DB-YZ,Mộ phần (âm trạch),thanh_bai,-,死者,người đã mất (địa bàn cung cửa Tử),phe_ta,0,TKCM tr.pdf 399 [in 379] 「测阴宅」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+DB,DB-YZ,Mộ phần (âm trạch),thanh_bai,-,生人,người còn sống — con cháu (thiên bàn cung cửa Tử),ta,0,TKCM tr.pdf 399 [in 379] 「测阴宅」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+MP,MP-QC,Cầu tài,thanh_bai,-,生门,nguồn tài lộc,mong_dat,0,MP-LD tr.pdf 11 (L5M-DT-01) 「求财」,"MP-tr8: việc mình cầu của người — nó khắc ta vẫn được, được nhanh (MP-LD tr.pdf 8 「求人财物…虽他克我，我得之速」); MP-LD tr.pdf 11 「若命宫克生门，生财反是」 → ta khắc 生门 không được (soát độc lập SD-1 #14); B1 A (anh Dũng chốt 18/12/2026): mong_dat, giữ ngoại lệ đảo chiều sinh khắc theo câu sách"
+MP,MP-QC,Cầu tài,thanh_bai,-,年命,bạn (năm sinh),ta,0,MP-LD tr.pdf 11 (L5M-DT-01) 「求财」,"MP-tr8: việc mình cầu của người — nó khắc ta vẫn được, được nhanh (MP-LD tr.pdf 8 「求人财物…虽他克我，我得之速」); MP-LD tr.pdf 11 「若命宫克生门，生财反是」 → ta khắc 生门 không được (soát độc lập SD-1 #14); B1 A (anh Dũng chốt 18/12/2026): mong_dat, giữ ngoại lệ đảo chiều sinh khắc theo câu sách"
+MP,MP-HS,"Giá cả, thị trường lên xuống",mo_ta_2_chieu,-,生门,giá cả thị trường,trung,0,MP-LD tr.pdf 11 (L5M-DT-03) 「行市」,
+MP,MP-GM,"Công danh, thi cử",thanh_bai,-,开门,"chức vị, công danh",mong_dat,0,MP-LD tr.pdf 11 (L5M-DT-04) 「功名」,
+MP,MP-GM,"Công danh, thi cử",thanh_bai,-,年命,bạn (năm sinh),ta,0,MP-LD tr.pdf 11 (L5M-DT-04) 「功名」,
+MP,MP-TT,Kiện tụng (thắng thua),doi_khang,原告 (主),开门,quan tòa xử án,trong_tai,1,MP-LD tr.pdf 11 (L5M-DT-05) 「词讼」,
+MP,MP-TT,Kiện tụng (thắng thua),doi_khang,原告 (主),原告 (主),bên nguyên đơn,ta,1,MP-LD tr.pdf 11 (L5M-DT-05) 「词讼」,
+MP,MP-TT,Kiện tụng (thắng thua),doi_khang,原告 (主),被告 (客),bên bị đơn,doi,1,MP-LD tr.pdf 11 (L5M-DT-05) 「词讼」,
+MP,MP-TT,Kiện tụng (thắng thua),doi_khang,被告 (客),开门,quan tòa xử án,trong_tai,1,MP-LD tr.pdf 11 (L5M-DT-05) 「词讼」,
+MP,MP-TT,Kiện tụng (thắng thua),doi_khang,被告 (客),原告 (主),bên nguyên đơn,doi,1,MP-LD tr.pdf 11 (L5M-DT-05) 「词讼」,
+MP,MP-TT,Kiện tụng (thắng thua),doi_khang,被告 (客),被告 (客),bên bị đơn,ta,1,MP-LD tr.pdf 11 (L5M-DT-05) 「词讼」,
+MP,MP-BN,Bắt người,thanh_bai,-,伤门,người truy bắt,ta,0,MP-LD tr.pdf 11 (L5M-DT-09) 「捕人」,
+MP,MP-BN,Bắt người,thanh_bai,-,六合,người bỏ trốn,muc_tieu,0,MP-LD tr.pdf 11 (L5M-DT-09) 「捕人」,
+MP,MP-TZ,Đòi nợ,thanh_bai,-,伤门,người đi đòi nợ,ta,0,MP-LD tr.pdf 11 (L5M-DT-09) 「讨债」,"MP-tr8: việc mình cầu của người — nó khắc ta vẫn được, được nhanh (MP-LD tr.pdf 8 「求人财物…虽他克我，我得之速」)"
+MP,MP-TZ,Đòi nợ,thanh_bai,-,天乙 (người nợ),người nợ,muc_tieu,0,MP-LD tr.pdf 11 (L5M-DT-09) 「讨债」,"MP-tr8: việc mình cầu của người — nó khắc ta vẫn được, được nhanh (MP-LD tr.pdf 8 「求人财物…虽他克我，我得之速」)"
+MP,MP-XW,Tìm đồ mất,thanh_bai,-,伤门,người giúp tìm đồ,mong_hop,0,MP-LD tr.pdf 11 (L5M-DT-09) 「寻物」,
+MP,MP-XW,Tìm đồ mất,thanh_bai,-,年命,bạn (năm sinh),ta,0,MP-LD tr.pdf 11 (L5M-DT-09) 「寻物」,
+MP,MP-JZ,Nhà cửa yên hay không,thanh_bai,-,值使 (太乙),căn nhà của bạn,mong_dat,0,MP-LD tr.pdf 11 (L5M-DT-10) 「家宅」,
+MP,MP-TW,"Người bỏ trốn, đi lạc",thanh_bai,-,六合,người bỏ đi (nam),mong_dat,1,MP-LD tr.pdf 11 (L5M-DT-11) 「逃亡」,người bỏ đi / đi lạc: cần tìm được (muc_tieu)
+MP,MP-TW,"Người bỏ trốn, đi lạc",thanh_bai,-,太阴 (nữ),người bỏ đi (nữ),mong_dat,1,MP-LD tr.pdf 11 (L5M-DT-11) 「逃亡」,người bỏ đi / đi lạc: cần tìm được (muc_tieu)
+MP,MP-SS,"Qua sông, đi thuyền",thanh_bai,-,休门,"sông nước, thuyền bè",mong_dat,0,MP-LD tr.pdf 11 (L5M-DT-15) 「涉水」,
+MP,MP-SS,"Qua sông, đi thuyền",thanh_bai,-,年命,bạn (năm sinh),ta,0,MP-LD tr.pdf 11 (L5M-DT-15) 「涉水」,
+MP,MP-HY,Hôn nhân,thanh_bai,-,休门,niềm vui hôn sự,mong_dat,0,MP-LD tr.pdf 11 (L5M-DT-13) 「婚姻」,
+MP,MP-HY,Hôn nhân,thanh_bai,-,男家 (值符),nhà trai,mong_hop,0,MP-LD tr.pdf 11 (L5M-DT-13) 「婚姻」,
+MP,MP-HY,Hôn nhân,thanh_bai,-,女家 (地乙),nhà gái,mong_hop,0,MP-LD tr.pdf 11 (L5M-DT-13) 「婚姻」,
+MP,MP-HY,Hôn nhân,thanh_bai,-,媒 (六合),người mai mối,trong_tai,0,MP-LD tr.pdf 11 (L5M-DT-13) 「婚姻」,
+MP,MP-BL,"Lánh nạn, ẩn mình",thanh_bai,-,杜门,nơi ẩn náu,mong_dat,1,MP-LD tr.pdf 11 (L5M-DT-16) 「避难」,"MP-LD tr.pdf 11 「以生我为吉，我生为凶，克我为忧，我克为虞」; soát độc lập SD-1 #13; B1 A (anh Dũng chốt 18/12/2026): mong_dat, giữ ngoại lệ đảo chiều sinh khắc theo câu sách"
+MP,MP-BL,"Lánh nạn, ẩn mình",thanh_bai,-,年命,bạn (năm sinh),ta,1,MP-LD tr.pdf 11 (L5M-DT-16) 「避难」,"MP-LD tr.pdf 11 「以生我为吉，我生为凶，克我为忧，我克为虞」; soát độc lập SD-1 #13; B1 A (anh Dũng chốt 18/12/2026): mong_dat, giữ ngoại lệ đảo chiều sinh khắc theo câu sách"
+MP,MP-WS,"Văn thư, tin tức",thanh_bai,-,景门,"văn thư, tin tức",mong_dat,0,MP-LD tr.pdf 11 (L5M-DT-17) 「文书音讯」,
+MP,MP-WS,"Văn thư, tin tức",thanh_bai,-,朱雀,"văn thư, tin tức (xem kèm)",mong_dat,0,MP-LD tr.pdf 11 (L5M-DT-17) 「文书音讯」,
+MP,MP-WS,"Văn thư, tin tức",thanh_bai,-,年命,bạn (năm sinh),ta,0,MP-LD tr.pdf 11 (L5M-DT-17) 「文书音讯」,
+MP,MP-BB,Bệnh tật,benh,-,天芮,bệnh,doi,1,MP-LD tr.pdf 11 (L5M-DT-18) 「病」,"生门 = sức sống, đường khỏi (như thuốc)"
+MP,MP-BB,Bệnh tật,benh,-,生门,"sức sống, đường khỏi",trung,1,MP-LD tr.pdf 11 (L5M-DT-18) 「病」,"生门 = sức sống, đường khỏi (như thuốc)"
+MP,MP-BB,Bệnh tật,benh,-,死门,mối nguy đến tính mạng,trung,1,MP-LD tr.pdf 11 (L5M-DT-18) 「病」,"生门 = sức sống, đường khỏi (như thuốc)"
+MP,MP-BB,Bệnh tật,benh,-,年命,người bệnh (năm sinh),ta,1,MP-LD tr.pdf 11 (L5M-DT-18) 「病」,"生门 = sức sống, đường khỏi (như thuốc)"
+MP,MP-KS,"Khẩu thiệt, đánh nhau, bắt bớ kiện tụng",thanh_bai,-,惊门,người phân xử tranh chấp,trong_tai,1,MP-LD tr.pdf 12 (L5M-DT-21) 「口舌斗殴擒讼」,MP-LD tr.pdf 12 「惊门生我定占先」; soát độc lập SD-1 #17
+MP,MP-KS,"Khẩu thiệt, đánh nhau, bắt bớ kiện tụng",thanh_bai,-,年命,bạn (năm sinh),ta,1,MP-LD tr.pdf 12 (L5M-DT-21) 「口舌斗殴擒讼」,MP-LD tr.pdf 12 「惊门生我定占先」; soát độc lập SD-1 #17
+MP,MP-AJ,"An cư, nhà ở",thanh_bai,-,中五宫,"ngôi nhà, nơi ở",mong_dat,0,MP-LD tr.pdf 12 (L5M-DT-23) 「安居」,
+MP,MP-AJ,"An cư, nhà ở",thanh_bai,-,年命,bạn (năm sinh),ta,0,MP-LD tr.pdf 12 (L5M-DT-23) 「安居」,
+MP,MP-QZ,Chim sẻ kêu ríu rít,mo_ta_2_chieu,-,朱雀,điềm chim kêu,trung,0,MP-LD tr.pdf 12 (L5M-DT-24) 「雀噪」,
+MP,MP-QZ,Chim sẻ kêu ríu rít,mo_ta_2_chieu,-,年命,bạn (năm sinh),ta,0,MP-LD tr.pdf 12 (L5M-DT-24) 「雀噪」,
+MP,MP-QM,Chim lớn kêu lạ,mo_ta_2_chieu,-,天禽,điềm chim kêu lạ,trung,0,MP-LD tr.pdf 12 (L5M-DT-25) 「禽鸣」,
+MP,MP-QM,Chim lớn kêu lạ,mo_ta_2_chieu,-,年命,bạn (năm sinh),ta,0,MP-LD tr.pdf 12 (L5M-DT-25) 「禽鸣」,
+MP,MP-LT,Đường đi tốt xấu,thanh_bai,-,白虎,đường đi,mong_dat,0,MP-LD tr.pdf 12 (L5M-DT-26) 「路途」,
+MP,MP-LT,Đường đi tốt xấu,thanh_bai,-,玄武,trộm cướp dọc đường,doi,0,MP-LD tr.pdf 12 (L5M-DT-26) 「路途」,
+MP,MP-LT,Đường đi tốt xấu,thanh_bai,-,朱雀,"cãi vã, thị phi",doi,0,MP-LD tr.pdf 12 (L5M-DT-26) 「路途」,
+MP,MP-LT,Đường đi tốt xấu,thanh_bai,-,年命,bạn (năm sinh),ta,0,MP-LD tr.pdf 12 (L5M-DT-26) 「路途」,
+MP,MP-PF,"Gió (hướng, lớn nhỏ)",mo_ta,-,白虎,gió và hướng gió,trung,0,MP-LD tr.pdf 12 (L5M-DT-29) 「风」,
+MP,MP-PF,"Gió (hướng, lớn nhỏ)",mo_ta,-,天辅,sức gió,trung,0,MP-LD tr.pdf 12 (L5M-DT-29) 「风」,
+MP,MP-JY,"Mua bán, giao dịch",doi_khang,"卖家 (主, 地乙)","卖家 (主, 地乙)",bên bán,ta,0,MP-LD tr.pdf 12 (L5M-DT-31) 「交易」,MP-tr8: người đến cầu của ta — ta khắc nó thì phải đưa cho người (MP-LD tr.pdf 8 「他人来求我之财物，我克之，须当与人」)
+MP,MP-JY,"Mua bán, giao dịch",doi_khang,"卖家 (主, 地乙)","买家 (客, 天乙)",bên mua,mong_hop,0,MP-LD tr.pdf 12 (L5M-DT-31) 「交易」,MP-tr8: người đến cầu của ta — ta khắc nó thì phải đưa cho người (MP-LD tr.pdf 8 「他人来求我之财物，我克之，须当与人」)
+MP,MP-JY,"Mua bán, giao dịch",doi_khang,"卖家 (主, 地乙)",中人 (太乙),người môi giới,trong_tai,0,MP-LD tr.pdf 12 (L5M-DT-31) 「交易」,MP-tr8: người đến cầu của ta — ta khắc nó thì phải đưa cho người (MP-LD tr.pdf 8 「他人来求我之财物，我克之，须当与人」)
+MP,MP-JY,"Mua bán, giao dịch",doi_khang,"买家 (客, 天乙)","卖家 (主, 地乙)",bên bán,mong_hop,0,MP-LD tr.pdf 12 (L5M-DT-31) 「交易」,"MP-tr8: việc mình cầu của người — nó khắc ta vẫn được, được nhanh (MP-LD tr.pdf 8 「求人财物…虽他克我，我得之速」)"
+MP,MP-JY,"Mua bán, giao dịch",doi_khang,"买家 (客, 天乙)","买家 (客, 天乙)",bên mua,ta,0,MP-LD tr.pdf 12 (L5M-DT-31) 「交易」,"MP-tr8: việc mình cầu của người — nó khắc ta vẫn được, được nhanh (MP-LD tr.pdf 8 「求人财物…虽他克我，我得之速」)"
+MP,MP-JY,"Mua bán, giao dịch",doi_khang,"买家 (客, 天乙)",中人 (太乙),người môi giới,trong_tai,0,MP-LD tr.pdf 12 (L5M-DT-31) 「交易」,"MP-tr8: việc mình cầu của người — nó khắc ta vẫn được, được nhanh (MP-LD tr.pdf 8 「求人财物…虽他克我，我得之速」)"
+MP,MP-MS,Mưu việc thành bại,thanh_bai,-,时干,việc đang mưu tính,mong_dat,0,MP-LD tr.pdf 12 (L5M-DT-32) 「谋事」,"MP-LD tr.pdf 9 「我制时干谓之人逆天…安可乎」; soát độc lập SD-1 #15; B1 A (anh Dũng chốt 18/12/2026): mong_dat, giữ ngoại lệ đảo chiều sinh khắc theo câu sách"
+MP,MP-MS,Mưu việc thành bại,thanh_bai,-,年命,bạn (năm sinh),ta,0,MP-LD tr.pdf 12 (L5M-DT-32) 「谋事」,"MP-LD tr.pdf 9 「我制时干谓之人逆天…安可乎」; soát độc lập SD-1 #15; B1 A (anh Dũng chốt 18/12/2026): mong_dat, giữ ngoại lệ đảo chiều sinh khắc theo câu sách"
+MP,MP-MS,Mưu việc thành bại,thanh_bai,-,天乙,lúc đầu của việc (Thiên ất),mong_dat,0,MP-LD tr.pdf 12 (L5M-DT-32) 「谋事」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+MP,MP-MS,Mưu việc thành bại,thanh_bai,-,太乙,giữa chừng việc (Thái ất),mong_dat,0,MP-LD tr.pdf 12 (L5M-DT-32) 「谋事」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+MP,MP-MS,Mưu việc thành bại,thanh_bai,-,地乙,lúc cuối của việc (Địa ất),mong_dat,0,MP-LD tr.pdf 12 (L5M-DT-32) 「谋事」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+MP,MP-BY,Có mưa không,mo_ta_2_chieu,-,天蓬,dấu hiệu mưa chính,trung,0,MP-LD tr.pdf 12 (L5M-DT-33) 「卜雨」,
+MP,MP-BY,Có mưa không,mo_ta_2_chieu,-,壬,dấu hiệu mưa,trung,0,MP-LD tr.pdf 12 (L5M-DT-33) 「卜雨」,
+MP,MP-BY,Có mưa không,mo_ta_2_chieu,-,癸,dấu hiệu mưa,trung,0,MP-LD tr.pdf 12 (L5M-DT-33) 「卜雨」,
+MP,MP-WQ,Có nắng không,mo_ta_2_chieu,-,天英,dấu hiệu trời nắng,trung,0,MP-LD tr.pdf 12 (L5M-DT-34) 「问晴」,
+MP,MP-WQ,Có nắng không,mo_ta_2_chieu,-,丙,dấu hiệu nắng,trung,0,MP-LD tr.pdf 12 (L5M-DT-34) 「问晴」,
+MP,MP-WQ,Có nắng không,mo_ta_2_chieu,-,丁,dấu hiệu nắng,trung,0,MP-LD tr.pdf 12 (L5M-DT-34) 「问晴」,
+MP,MP-TH,Mùa màng,thanh_bai,-,天任,mùa màng,mong_dat,0,MP-LD tr.pdf 12 (L5M-DT-37) 「田禾」,
+MP,MP-TH,Mùa màng,thanh_bai,-,太岁,vận khí năm nay,trung,0,MP-LD tr.pdf 12 (L5M-DT-37) 「田禾」,
+MP,MP-QT,Bị trộm,thanh_bai,-,玄武,kẻ trộm,doi,0,MP-LD tr.pdf 12 (L5M-DT-40) 「被窃」,
+MP,MP-QT,Bị trộm,thanh_bai,-,年命,bạn (năm sinh),ta,0,MP-LD tr.pdf 12 (L5M-DT-40) 「被窃」,
+MP,MP-DF,"Giặc cướp (thật hư, đến không)",mo_ta_2_chieu,-,天盘庚,giặc cướp,doi,1,MP-LD tr.pdf 12 (L5M-DT-41) 「盗贼」,MP-LD tr.pdf 13 「丙奇天禽皆为主将，以克制敌宫为宜」; soát độc lập SD-1 #16
+MP,MP-DF,"Giặc cướp (thật hư, đến không)",mo_ta_2_chieu,-,天盘丙,sức ngăn chặn giặc,phe_ta,1,MP-LD tr.pdf 12 (L5M-DT-41) 「盗贼」,MP-LD tr.pdf 13 「丙奇天禽皆为主将，以克制敌宫为宜」; soát độc lập SD-1 #16
+MP,MP-GC,Đánh thành,thanh_bai,-,开门,việc đánh thành của bạn,ta,1,MP-LD tr.pdf 12 (L5M-DT-42) 「攻城」,
+MP,MP-ZZ,Chiến trận,doi_khang,-,天禽 (主帅 ta),chủ soái phía bạn,ta,1,MP-LD tr.pdf 13 (L5M-DT-43) 「征战」,vai đã ghi rõ phía ta / địch
+MP,MP-ZZ,Chiến trận,doi_khang,-,丙 (大将 ta),đại tướng phía bạn,phe_ta,1,MP-LD tr.pdf 13 (L5M-DT-43) 「征战」,vai đã ghi rõ phía ta / địch
+MP,MP-ZZ,Chiến trận,doi_khang,-,天蓬 (主帅 địch),chủ soái đối phương,doi,1,MP-LD tr.pdf 13 (L5M-DT-43) 「征战」,vai đã ghi rõ phía ta / địch
+MP,MP-ZZ,Chiến trận,doi_khang,-,庚 (大将 địch),đại tướng đối phương,doi,1,MP-LD tr.pdf 13 (L5M-DT-43) 「征战」,vai đã ghi rõ phía ta / địch
+MP,MP-GY,Vận nước,thanh_bai,-,太岁,vận nước năm nay,mong_dat,0,MP-LD tr.pdf 13 (L5M-DT-45) 「国运」,
+MP,MP-GY,Vận nước,thanh_bai,-,时干,"thời cuộc, xem kèm (can giờ)",trung,0,MP-LD tr.pdf 13 (L5M-DT-45) 「国运」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+MP,MP-GY,Vận nước,thanh_bai,-,天乙,"thời cuộc, xem kèm (Thiên ất)",trung,0,MP-LD tr.pdf 13 (L5M-DT-45) 「国运」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+MP,MP-GY,Vận nước,thanh_bai,-,太乙,"thời cuộc, xem kèm (Thái ất)",trung,0,MP-LD tr.pdf 13 (L5M-DT-45) 「国运」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+MP,MP-GY,Vận nước,thanh_bai,-,地乙,"thời cuộc, xem kèm (Địa ất)",trung,0,MP-LD tr.pdf 13 (L5M-DT-45) 「国运」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+MP,MP-LR,Người kia có đến không,thanh_bai,-,phương người kia,nơi người kia ở,mong_hop,0,MP-LD tr.pdf 13 (L5M-DT-48) 「来人」,
+MP,MP-LR,Người kia có đến không,thanh_bai,-,年命,bạn (năm sinh),ta,0,MP-LD tr.pdf 13 (L5M-DT-48) 「来人」,
+MP,XY-LY,"Ý người đến hỏi, việc người ấy đang làm",mo_ta,-,时干,người đến hỏi,trung,0,XY-H tr.pdf 19–20 (L5M-ZS-09) 「來意」,
+MP,XY-GS,"Ma quỷ quấy nhiễu; thầy thuốc, thầy cúng",benh,-,螣蛇,ma quỷ quấy nhiễu,trung,1,XY-H tr.pdf 35–36 (L5M-ZS-42) 「鬼祟巫醫」,"anh Dũng chọn A tách Đằng Xà 16/12/2026 (phiếu bước 4): ma quỷ = câu mô tả (旺動螣蛇破祟魔), thầy cúng như thầy thuốc"
+MP,XY-GS,"Ma quỷ quấy nhiễu; thầy thuốc, thầy cúng",benh,-,螣蛇 (thầy cúng),thầy cúng,thuoc,1,XY-H tr.pdf 35–36 (L5M-ZS-42) 「鬼祟巫醫」,"anh Dũng chọn A tách Đằng Xà 16/12/2026 (phiếu bước 4): ma quỷ = câu mô tả (旺動螣蛇破祟魔), thầy cúng như thầy thuốc"
+MP,XY-GS,"Ma quỷ quấy nhiễu; thầy thuốc, thầy cúng",benh,-,天芮,thầy thuốc,thuoc,1,XY-H tr.pdf 35–36 (L5M-ZS-42) 「鬼祟巫醫」,"anh Dũng chọn A tách Đằng Xà 16/12/2026 (phiếu bước 4): ma quỷ = câu mô tả (旺動螣蛇破祟魔), thầy cúng như thầy thuốc"
+MP,XY-GS,"Ma quỷ quấy nhiễu; thầy thuốc, thầy cúng",benh,-,生门,thuốc,thuoc,1,XY-H tr.pdf 35–36 (L5M-ZS-42) 「鬼祟巫醫」,"anh Dũng chọn A tách Đằng Xà 16/12/2026 (phiếu bước 4): ma quỷ = câu mô tả (旺動螣蛇破祟魔), thầy cúng như thầy thuốc"
+MP,XY-HN,"Người đi xa bao giờ về, đang ở phương nào",mo_ta,-,天乙 (đi gần),người đi gần,mong_hop,0,XY-H tr.pdf 37 (L5M-ZS-44) 「行人」,
+MP,XY-HN,"Người đi xa bao giờ về, đang ở phương nào",mo_ta,-,六合 (đi xa),người đi xa,mong_hop,0,XY-H tr.pdf 37 (L5M-ZS-44) 「行人」,
+MP,XY-HN,"Người đi xa bao giờ về, đang ở phương nào",mo_ta,-,年命 (người đi),năm sinh người đi,mong_hop,0,XY-H tr.pdf 37 (L5M-ZS-44) 「行人」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"
+MP,XY-ZT,Gia súc đi lạc,thanh_bai,-,六合,con vật đi lạc,mong_dat,0,XY-H tr.pdf 38 (L5M-ZS-47) 「走失」,
+MP,XY-ZT,Gia súc đi lạc,thanh_bai,-,门 (loài vật),cửa ứng loài vật bị lạc,mong_dat,0,XY-H tr.pdf 38 (L5M-ZS-47) 「走失」,"chỉ ở bảng vai (bước 4), máy luận đã có câu / chưa lập luật"

@@ -1,0 +1,240 @@
+# -*- coding: utf-8 -*-
+"""Danh mục mục dụng thần cho giao diện: tên tiếng Việt, nhóm việc, cụm mục gần trùng việc và ghi chú phân biệt.
+
+Anh Dũng duyệt 09/11/2026 (ô tích): tên tiếng Việt cả bảng; DT-XQ theo thân bài bản dịch (后 = 後 "sau khi");
+16 nhóm việc; mục gần trùng giữ đủ thẻ, xếp cạnh nhau, có ghi chú phân biệt. Bảng đối chiếu bản dịch (tiêu đề, số dòng):
+bao-cao/TEN_VIET_MUC_DE_XUAT_2026-11-09.md (sinh bằng cong_cu/lap_ten_viet_muc.py từ chính tệp này).
+Chỉ dùng cho hiển thị (xuat_json.muc_json); không ảnh hưởng luận đoán.
+"""
+
+TEN_VIET = {
+    'DT-TJ': 'Đi tòng quân',
+    'DT-ZL': 'Giặc đến hay đi',
+    'DT-SB': 'Thắng hay bại',
+    'DT-WV': 'Quan văn, quan võ thăng chức',
+    'DT-ZR': 'Đang tại chức có được thăng không',
+    'DT-QG': 'Cầu quan, xin chức',
+    'DT-CR': 'Ra làm quan ở phương nào',
+    'DT-YG': 'Ra mắt người quyền quý',
+    'DT-BE': 'Bệnh tật',
+    'DT-BJ': 'Bệnh lành hay dữ',
+    'DT-KC': 'Khoa cử',
+    'DT-XH': 'Thi Hương, thi Hội',
+    'DT-YS': 'Có mang, ngày nào sinh',
+    'DT-TX': 'Thai là trai hay gái',
+    'DT-YX': 'Thư tin từ xa',
+    'DT-XS': 'Tin tức thật hay giả',
+    'DT-GK': 'Người đi xa bao giờ về',
+    'DT-SW': 'Mất đồ vật',
+    'DT-GO': 'Đánh thành',
+    'DT-SC': 'Giữ thành',
+    'DT-LJ': 'Giặc đến biên giới, thành giữ được không',
+    'DT-ZF': 'Giặc có đến không',
+    'DT-CJ': 'Vào chầu, được dẫn ra mắt vua',
+    'DT-JD': 'Bị giáng chức, điều chuyển',
+    'DT-DJ': 'Kỳ khảo hạch quan lại (đại kế)',
+    'DT-XR': 'Quan mới đến hiền hay kém, người xứ nào',
+    'DT-GY': 'Đến cầu cạnh người khác',
+    'DT-FR': 'Đi thăm người',
+    'DT-RL': 'Có người đến thăm',
+    'DT-QK': 'Mời khách',
+    'DT-RS': 'Vào núi tìm đạo',
+    'DT-FY': 'Đi thăm bạn',
+    'DT-TC': 'Nhờ người tiến cử có được không',
+    'DT-MG': 'Xin làm mạc khách (phụ tá phủ quan)',
+    'DT-SG': 'Nhận dạy học (thư quán)',
+    'DT-YY': 'Vào làm sai dịch ở nha môn',
+    'DT-CY': 'Được cử đi công cán',
+    'DT-TY': 'Xin thôi việc',
+    'DT-QY': 'Dời chỗ ở tốt hay xấu',
+    'DT-CH': 'Đi xa mưu việc',
+    'DT-SL': 'Đi đường thủy, đường bộ tốt hay xấu',
+    'DT-CZ': 'Chủ thuyền tốt hay xấu',
+    'DT-YD': 'Đi xa, định trước ngày về',
+    'DT-JA': 'Đi xa, ở nhà có yên không',
+    'DT-WA': 'Người đi xa có yên không',
+    'DT-XW': 'Người đi xa ở ngoài tốt hay xấu',
+    'DT-QM': 'Cầu tài, mưu việc mong muốn',
+    'DT-QC': 'Cầu tài',
+    'DT-MY': 'Buôn bán',
+    'DT-HH': 'Hùn vốn làm ăn',
+    'DT-KD': 'Mở cửa hàng',
+    'DT-JY': 'Giao dịch, mua bán',
+    'DT-MH': 'Mua hàng',
+    'DT-TH': 'Bán tống hàng có được không',
+    'DT-TQ': 'Bán tống hàng có lời không',
+    'DT-JE': 'Vay mượn',
+    'DT-FZ': 'Cho vay',
+    'DT-TZ': 'Đòi nợ',
+    'DT-DF': 'Đi nhờ vả xin tiền người giàu (đả trừu phong)',
+    'DT-TS': 'Thi đồng sinh',
+    'DT-SK': 'Thứ hạng kỳ khảo hằng năm',
+    'DT-DS': 'Thi Đình',
+    'DT-WK': 'Thi võ',
+    'DT-BY': 'Bao giờ khỏi bệnh',
+    'DT-QI': 'Mời thầy thuốc',
+    'DT-HB': 'Mắc bệnh gì',
+    'DT-BN': 'Lánh nạn',
+    'DT-QZ': 'Chim sẻ kêu ríu rít',
+    'DT-QN': 'Chim chóc kêu lạ',
+    'DT-HG': 'Là điềm quái gì',
+    'DT-MM': 'Giấc mộng tốt hay xấu',
+    'DT-CM': 'Con sinh ra có sống lâu không',
+    'DT-LX': 'Gia súc đi lạc',
+    'DT-ZS': 'Người bỏ đi, đi lạc',
+    'DT-HD': 'Ai lấy trộm',
+    'DT-BD': 'Bắt trộm cướp',
+    'DT-BW': 'Bắt kẻ trốn',
+    'DT-NB': 'Nô tỳ bỏ trốn',
+    'DT-HF': 'Người đi mất ở phương nào',
+    'DT-CS': 'Kiện tụng',
+    'DT-GS': 'Việc quan (vụ việc ở cửa quan)',
+    'DT-DL': 'Khi xét xử có được lý không',
+    'DT-ZT': 'Quan có nhận lời nhờ cậy không',
+    'DT-BZ': 'Ra hầu xét xử có bị phạt không',
+    'DT-ZC': 'Đơn kiện (đơn trạng)',
+    'DT-CX': 'Kiện tụng tốt hay xấu',
+    'DT-QJ': 'Bị giam cầm',
+    'DT-WZ': 'Tội nặng hay nhẹ',
+    'DT-CT': 'Việc quan bị đòi gấp hay hoãn',
+    'DT-PW': 'Nhận văn phê nhanh hay chậm',
+    'DT-HN': 'Hôn nhân',
+    'DT-NC': 'Lấy thiếp',
+    'DT-MN': 'Mua nô tỳ',
+    'DT-XP': 'Tuyển phi',
+    'DT-XQ': 'Được tuyển chọn rồi sẽ ra sao',
+    'DT-MF': 'Mua nhà đất tốt hay xấu',
+    'DT-FM': 'Mồ mả',
+    'DT-KW': 'Đào khơi đường nước',
+    'DT-HS': 'Nước sông rút hay dâng',
+    'DT-WG': 'Gieo trồng ngũ cốc',
+    'DT-YU': 'Mưa hay tạnh',
+    'DT-XE': 'Tuyết',
+    'DT-LY': 'Dựng lò nung',
+    'DT-FQ': 'Phương nào được mùa, mất mùa',
+    'DT-YW': 'Có mưa hay không',
+    'DT-JQ': 'Mưa lâu không tạnh',
+    'DT-GQ': 'Tạnh hay mưa (phép họ Cam)',
+    'DT-BT': 'Bắt kẻ trốn (phép quyển 13)',
+    'DT-ZB': 'Người đi lạc không biết phương nào',
+    'DT-ZN': 'Đầy tớ trai bỏ trốn',
+    'DT-ZQ': 'Tỳ thiếp bỏ trốn',
+    'DT-ZM': 'Mất la, ngựa, lừa, xe, thuyền',
+    'DT-NY': 'Mất trâu bò, dê cừu',
+    'DT-SF': 'Mất đồ có tìm được không',
+    'DT-HW': 'Người nào là kẻ trộm',
+    'DT-CF': 'Đồ bị trộm giấu ở phương nào',
+    'DT-BH': 'Bắt trộm có bắt được không',
+    'DT-YB': 'Có nên đi lính (ứng binh) không',
+    'DT-DM': 'Đi lính có được ngựa không',
+    'DT-DU': 'Đường đi tốt hay xấu',
+    'DT-SU': 'Nghỉ trọ tốt hay xấu',
+    'DT-LQ': 'Có người đến mời, nên đi không',
+    'DT-QD': 'Tìm đất (đất mộ) có được, có tốt không',
+    # L5c quyển 32 (武侯玄机赋上篇 「八将会门」, lượt 1a 09/11/2026): tên do sách không có tiêu đề riêng cho 5 chủ đề
+    'DT-TT': 'Thời tiết (phép tám tướng hội môn)',
+    'DT-XB': 'Hành binh (phép tám tướng hội môn)',
+    'DT-ZJ': 'Chủ tướng (phép tám tướng hội môn)',
+    'DT-KJ': 'Khách tướng (phép tám tướng hội môn)',
+    'DT-BU': 'Truy bắt (phép tám tướng hội môn)',
+    # L5c quyển 33 (lượt 2, 09/11/2026): tên do Claude đặt (sách không có tiêu đề riêng)
+    'DT-VB': 'Hướng xuất quân: môn, âm thần, dư khí (phú Vũ Hầu, trung thiên)',
+    'DT-VC': 'Cách cục khi hành binh (phú Vũ Hầu, trung thiên)',
+    'DT-VS': 'Tam thắng và chỗ đóng quân (phú Vũ Hầu, trung thiên)',
+    # L5c quyển 35 (lượt 4, 09/11/2026): tên do Claude đặt (chưa duyệt)
+    'DT-YQ': 'Môn, sao ở hướng làm việc có khí hay không (bát môn, cửu tinh chủ sự)',
+    'DT-ZK': 'Sao lợi cho chủ hay khách khi hành binh (cửu tinh chủ sự)',
+}
+
+NHOM_VIEC = {  # nhóm → mã mục (thứ tự hiển thị)
+    'Quân sự, giặc giã': ('DT-TJ', 'DT-ZL', 'DT-SB', 'DT-GO', 'DT-SC', 'DT-LJ', 'DT-ZF', 'DT-YB', 'DT-DM', 'DT-XB', 'DT-ZJ', 'DT-KJ', 'DT-VB', 'DT-VC', 'DT-VS', 'DT-ZK',),
+    'Quan chức, thăng giáng': ('DT-WV', 'DT-ZR', 'DT-QG', 'DT-CR', 'DT-CJ', 'DT-JD', 'DT-DJ', 'DT-XR',),
+    'Việc làm, sai phái': ('DT-TC', 'DT-MG', 'DT-SG', 'DT-YY', 'DT-CY', 'DT-TY',),
+    'Gặp gỡ, thăm hỏi': ('DT-YG', 'DT-GY', 'DT-FR', 'DT-RL', 'DT-QK', 'DT-RS', 'DT-FY', 'DT-LQ',),
+    'Thi cử': ('DT-KC', 'DT-XH', 'DT-TS', 'DT-SK', 'DT-DS', 'DT-WK',),
+    'Bệnh tật': ('DT-BE', 'DT-BJ', 'DT-BY', 'DT-QI', 'DT-HB',),
+    'Thai sản, con cái': ('DT-YS', 'DT-TX', 'DT-CM',),
+    'Tin tức': ('DT-YX', 'DT-XS',),
+    'Đi xa, đường sá': ('DT-GK', 'DT-CH', 'DT-SL', 'DT-CZ', 'DT-YD', 'DT-JA', 'DT-WA', 'DT-XW', 'DT-DU', 'DT-SU', 'DT-BN',),
+    'Tiền bạc, buôn bán': ('DT-QM', 'DT-QC', 'DT-MY', 'DT-HH', 'DT-KD', 'DT-JY', 'DT-MH', 'DT-TH', 'DT-TQ', 'DT-JE', 'DT-FZ', 'DT-TZ', 'DT-DF',),
+    'Mất đồ, trộm cắp, bỏ trốn': ('DT-SW', 'DT-LX', 'DT-ZS', 'DT-HD', 'DT-BD', 'DT-BW', 'DT-NB', 'DT-HF', 'DT-BT', 'DT-ZB', 'DT-ZN', 'DT-ZQ', 'DT-ZM', 'DT-NY', 'DT-SF', 'DT-HW', 'DT-CF', 'DT-BH', 'DT-BU',),
+    'Kiện tụng, việc quan': ('DT-CS', 'DT-GS', 'DT-DL', 'DT-ZT', 'DT-BZ', 'DT-ZC', 'DT-CX', 'DT-QJ', 'DT-WZ', 'DT-CT', 'DT-PW',),
+    'Hôn nhân, người trong nhà': ('DT-HN', 'DT-NC', 'DT-MN', 'DT-XP', 'DT-XQ',),
+    'Nhà đất, mồ mả, xây dựng': ('DT-QY', 'DT-MF', 'DT-FM', 'DT-KW', 'DT-LY', 'DT-QD',),
+    'Thời tiết, mùa màng': ('DT-HS', 'DT-WG', 'DT-YU', 'DT-XE', 'DT-FQ', 'DT-YW', 'DT-JQ', 'DT-GQ', 'DT-TT',),
+    'Điềm lạ, giấc mộng': ('DT-QZ', 'DT-QN', 'DT-HG', 'DT-MM',),
+    'Chọn hướng làm việc (chung)': ('DT-YQ',),
+}
+
+GAN_TRUNG = (  # cụm mục gần trùng việc: giữ đủ thẻ, xếp cạnh nhau, hiện PHAN_BIET
+    ('DT-ZL', 'DT-ZF'),
+    ('DT-YU', 'DT-YW', 'DT-TT'),
+    ('DT-SW', 'DT-SF'),
+    ('DT-HD', 'DT-HW'),
+    ('DT-BD', 'DT-BH', 'DT-BU'),
+    ('DT-ZJ', 'DT-KJ'),
+    ('DT-BW', 'DT-BT'),
+    ('DT-CS', 'DT-CX'),
+    ('DT-GK', 'DT-YD'),
+    ('DT-ZS', 'DT-ZB', 'DT-HF'),
+    ('DT-NB', 'DT-ZN', 'DT-ZQ'),
+    ('DT-BE', 'DT-BJ'),
+    ('DT-QM', 'DT-QC'),
+)
+
+PHAN_BIET = {  # mã → mục này hỏi gì, dùng gì (dựa vào câu và vai của mục trong l5_dung_than.MUC)
+    "DT-ZL": "Hỏi giặc tới hay rút, kéo đến rầm rộ hay lặng lẽ, ta có thắng không. Xét can Canh (庚) thiên bàn và hai "
+             "cách 太白入荧, 荧入白.",
+    "DT-ZF": "Hỏi giặc có tới không và nên phòng bị thế nào. Cả 5 câu hiện chưa xét được vì sách không nói xét cung nào: "
+             "chỉ hiện lời sách, không ra kết luận.",
+    "DT-YU": "Quyển 12. Hỏi mưa to hay nhỏ, sấm chớp, gió, mưa đá, tuyết, hạn. Xét sao Cầm (天禽), sao Trụ (天柱) và "
+             "can Nhâm (壬).",
+    "DT-YW": "Quyển 13. Hỏi có mưa không và mưa kiểu gì: xét can Nhâm (壬) rơi cung nào, đi cùng sao nào, đứng trên "
+             "can gì ở địa bàn.",
+    "DT-SW": "Hỏi tìm lại được không và đồ mất là loại gì (vật sống hay đồ cũ hỏng). Trụ giờ là đồ mất, can ngày là "
+             "người mất.",
+    "DT-SF": "Chỉ hỏi tìm lại được không (có câu \"nhờ cửa quan mà được\"). Trụ giờ là đồ mất, can ngày là người mất.",
+    "DT-HD": "Đoán kẻ trộm sang hay hèn, già trẻ, nam nữ theo cung, người nhà hay người ngoài. Xét sao Bồng (天蓬) và "
+             "thần Huyền Vũ (元武).",
+    "DT-HW": "Đoán hình dáng, áo quần của kẻ trộm theo cung. Chỉ xét thần Huyền Vũ (元武).",
+    "DT-BD": "Hỏi bắt trộm có được không, người bắt có thông đồng hay nhận hối lộ không, khi nào bắt được. Trộm là sao "
+             "Bồng và Huyền Vũ, người bắt là Câu Trần (勾陈), hướng bắt là Đỗ môn (杜门).",
+    "DT-BH": "Cùng việc với \"Bắt trộm cướp\" nhưng xét thêm sao Bồng, Huyền Vũ, Câu Trần ở địa bàn, và có câu \"trộm "
+             "bay\" khó bắt.",
+    "DT-BW": "Hỏi bắt kẻ trốn được không, người bắt có nhận hối lộ không, khi nào bắt được. Kẻ trốn là Lục Hợp (六合), "
+             "người bắt là Thương môn (伤门).",
+    "DT-BT": "Hỏi kẻ trốn chạy hướng nào, xa bao nhiêu dặm, đuổi gấp có kịp không. Xét can Quý (癸) thiên bàn và "
+             "trụ giờ.",
+    "DT-CS": "Hỏi bên nguyên hay bên bị thắng. Trực Phù là nguyên cáo, sao địa bàn dưới Trực Phù là bị cáo.",
+    "DT-CX": "Hỏi vụ kiện kéo dài hay không thành. Xét Cảnh môn (景门) và Kinh môn (惊门).",
+    "DT-GK": "Hỏi người đang đi xa bao giờ về, tính theo cách Canh (năm, tháng, ngày, giờ). Xét can ngày.",
+    "DT-YD": "Người sắp đi tự hỏi trước ngày về: lấy can địa bàn ở cung tứ duy làm ngày về. Chỉ có 1 câu.",
+    "DT-ZS": "Người bỏ đi, đi lạc: dễ hay khó tìm, bị dụ, bị giữ, đang ẩn nấp hay đi xa, khi nào tìm được (cách Canh). "
+             "Xét Lục Hợp (六合) và các thần địa bàn đi cùng.",
+    "DT-ZB": "Không biết người đi lạc hướng nào: gần hay xa, tự đi hay bị dụ, dễ tìm không. Xét Lục Hợp theo độn và "
+             "Câu Trần (勾陈).",
+    "DT-HF": "Chỉ hỏi người đi mất ở phương nào, gần hay xa. Xét Lục Hợp theo độn.",
+    "DT-NB": "Nô tỳ bỏ trốn: tìm ở cung sao Bồng, có bị dụ không, ngày âm thì khi nào bắt được. Xét sao Bồng (天蓬) "
+             "và Lục Hợp (六合).",
+    "DT-ZN": "Riêng đầy tớ trai: khó hay dễ tìm, có về nhà cha mẹ không, tự trốn hay bị dụ, gần hay xa. Xét sao Bồng "
+             "(天蓬) và Câu Trần (勾陈).",
+    "DT-ZQ": "Riêng tỳ thiếp: gần hay xa, tự trốn hay bị dụ, tìm ở nơi nào theo cung. Xét Thái Âm (太阴), Câu Trần "
+             "(勾陈), Huyền Vũ (元武).",
+    "DT-BE": "Hỏi chung về bệnh: sống hay chết, có kéo dài không. Can ngày là người bệnh, sao Nhuế (天芮) là thần "
+             "bệnh; xét môn ở cung người bệnh.",
+    "DT-BJ": "Hỏi bệnh lành hay dữ, chữa được không: xét cung và môn của sao Nhuế (天芮), có tách bệnh mới và bệnh lâu.",
+    "DT-QM": "Cầu tài và mưu việc nói chung: Sinh môn (生门) là dụng, cung của nó là thể, xét sinh khắc giữa thể "
+             "và dụng.",
+    "DT-QC": "Riêng cầu tiền: được nhiều hay ít, nhanh hay chậm, tiền gần hay xa. Can Mậu (戊) là thần tài, Sinh môn "
+             "(生门) là hướng tài.",
+    # L5c quyển 32 (lượt 1a 09/11/2026)
+    "DT-TT": "Quyển 32 (phú Vũ Hầu, phép tám tướng hội môn). Đoán trời mưa, nắng, gió, sấm theo tướng (tám tướng 阳将) "
+             "đứng ở cung Trực Sử và môn Trực Sử; mỗi bàn ứng một tổ hợp, lời có kèm ngày, giờ, hướng gió. Không xét can "
+             "Nhâm (壬) hay sao Cầm (天禽) như hai mục kia.",
+    "DT-BU": "Quyển 32 (phú Vũ Hầu, phép tám tướng hội môn). Truy bắt nói chung (giặc, kẻ trốn): nơi ẩn, phương, ngày bắt "
+             "được, theo tổ hợp tướng × môn ở cung Trực Sử. Không xét sao Bồng, Huyền Vũ, Câu Trần như hai mục kia.",
+    "DT-ZJ": "Lời cho chủ tướng (bên chủ, bên ta giữ) theo tổ hợp tướng × môn ở cung Trực Sử (quyển 32). Cùng tổ hợp, lời "
+             "cho bên đến đánh ở mục Khách tướng.",
+    "DT-KJ": "Lời cho khách tướng (bên khách, bên đến đánh) theo tổ hợp tướng × môn ở cung Trực Sử (quyển 32). Cùng tổ hợp, "
+             "lời cho bên ta ở mục Chủ tướng.",
+}

@@ -1,0 +1,68 @@
+ma,ban,sach,tr_pdf,tr_in,cau_sach,loai,doi_tuong,cung,truong,gia_tri,ket_luan,lop,danh_cho,ghi_chu
+MP-DA-001,MP-TXL-10,MP-TXL,10,8,此局中年命庚仪周游兑宫,vi_tri,年命(庚申),7,can_thien,庚,,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-002,MP-TXL-10,MP-TXL,10,8,时干戊仪周游中五宫,vi_tri,时干,5,can_thien,戊,,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-003,MP-TXL-10,MP-TXL,10,8,年命宫中伤门临兑宫为官制,mon_cung,年命宫,7,minh_su,伤,宫制,người giảng,chung,sách in 「官制」 = 宫制 (门受宫克); chép từ ảnh 06/12/2026
+MP-DA-004,MP-TXL-10,MP-TXL,10,8,时干宫休门临中五宫也是官制,mon_cung,时干宫,5,minh_su,休,宫制,người giảng,chung,sách in 「官制」; chép từ ảnh 06/12/2026
+MP-DA-005,MP-TXL-10,MP-TXL,10,8,年命宫冲星照临于兑七宫，也主凶,vi_tri,年命宫,7,sao,冲,,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-006,MP-TXL-10,MP-TXL,11,9,天乙、太乙落宫于坎一宫,vi_tri,天乙,1,than_thien,符,,người giảng,chung,天乙 = 天盘值符; chép từ ảnh 06/12/2026
+MP-DA-007,MP-TXL-10,MP-TXL,11,9,天乙、太乙落宫于坎一宫,vi_tri,太乙,1,minh_su,开,,người giảng,chung,"太乙 = 值使 (开门, tiêu đề 「阳使开门」); chép từ ảnh 06/12/2026"
+MP-DA-008,MP-TXL-10,MP-TXL,11,9,甲寅旬中子丑空，此宫空亡,khong_vong,坎一宫,1,,,空亡,người giảng,chung,tuần 甲寅 (戊午 thuộc 甲寅旬); chép từ ảnh 06/12/2026
+MP-DA-009,MP-TXL-10,MP-TXL,11,9,唯有地乙落宫于乾，门宫和义,mon_cung,地乙,6,than_dia,符,和义,người giảng,chung,门 ở cung 6 là 死 (土生金); chép từ ảnh 06/12/2026
+MP-DA-010,MP-TXL-10,MP-TXL,11,9,但不喜遍干“己加癸，地户悬网”也是凶兆,bien_can,地乙宫,6,can_thien+can_dia,己+癸,地户悬网,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-011,MP-TXL-10,MP-TXL,11,9,甲辰壬，离九宫,vi_tri,年太岁(甲辰→壬),9,can_thien,壬,,người giảng,chung,năm Giáp tìm nghi tuần thủ; chép từ ảnh 06/12/2026
+MP-DA-012,MP-TXL-10,MP-TXL,11,9,本月戊辰，月干周游中五宫,vi_tri,月干,5,can_thien,戊,,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-013,MP-TXL-10,MP-TXL,11,9,唯有壬月落宫于离九宫，克杀年命宫厉害,quan_he,离九宫→年命宫,9,,,火克金,người giảng,chung,9 克 7; chép từ ảnh 06/12/2026
+MP-DA-014,MP-TXL-10,MP-TXL,11,9,伤门乃缉捕，坐下丁奇。也即2024年8月11日（丁未）,ung_ky,伤门宫,7,can_dia,丁,日 丁未,người giảng,chung,ứng kỳ lấy can địa bàn dưới dụng thần; chép từ ảnh 06/12/2026
+MP-DA-015,MP-TXL-18,MP-TXL,18,16,六甲之年皆取戊，戊仪周游离宫,vi_tri,年命(甲寅→戊),9,can_thien,戊,,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-016,MP-TXL-18,MP-TXL,18,16,伤门巡行，门宫和义,mon_cung,年命宫,9,minh_su,伤,和义,người giảng,chung,木生火; chép từ ảnh 06/12/2026
+MP-DA-017,MP-TXL-18,MP-TXL,18,16,遍干“戊加庚，青龙失势”,bien_can,年命宫,9,can_thien+can_dia,戊+庚,青龙失势,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-018,MP-TXL-18,MP-TXL,18,16,前间格,cach,年命宫,9,,,前间格,người giảng,chung,chưa có quy tắc gọi tên; chép từ ảnh 06/12/2026
+MP-DA-019,MP-TXL-18,MP-TXL,18,16,幸喜天盘值符遇地盘太阴,vi_tri,年命宫,9,than_thien+than_dia,符+阴,,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-020,MP-TXL-18,MP-TXL,18,16,值符为贵星，太阴乃相就关照之意，应在4月16日（庚戌）,ung_ky,年命宫,9,can_dia,庚,日 庚戌,người giảng,chung,「近则看地盘奇仪」; chép từ ảnh 06/12/2026
+MP-DA-021,MP-TXL-18,MP-TXL,18,16,乙巳日周游艮宫，盗泄年命离宫,vi_tri,日干 乙,8,can_thien,乙,,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-022,MP-TXL-18,MP-TXL,18,16,丙奇周游兑宫，暗支有卯、未,vi_tri,日干 丙,7,can_thien,丙,,người giảng,chung,"ám chi cung 7: thiên 未, nhân 卯, địa 子; chép từ ảnh 06/12/2026"
+MP-DA-023,MP-TXL-18,MP-TXL,18,16,年命宫天盘戊仪见乾宫天盘丁奇，遍干是“戊加丁，青龙耀明”,bien_can,年命宫+乾宫,6,can_thien,丁,青龙耀明,người giảng,chung,遍干 giữa hai cung (thiên + thiên); chép từ ảnh 06/12/2026
+MP-DA-024,MP-TXL-18,MP-TXL,18,16,年命宫地盘庚仪见乾宫地盘乙奇，有化合之美,vi_tri,乾宫,6,can_dia,乙,乙庚合,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-025,MP-TXL-18,MP-TXL,18,16,乾宫门宫迫制,mon_cung,乾宫,6,minh_su,景,迫制,người giảng,chung,火克金; chép từ ảnh 06/12/2026
+MP-DA-026,MP-TXL-46,MP-TXL,46,44,乙巳年命周游中宫,vi_tri,年命(乙巳),5,can_thien,乙,,người giảng,luot5,chép từ ảnh 06/12/2026
+MP-DA-027,MP-TXL-46,MP-TXL,46,44,时干壬仪周游坎宫,vi_tri,时干,1,can_thien,壬,,người giảng,luot5,chép từ ảnh 06/12/2026
+MP-DA-028,MP-TXL-46,MP-TXL,46,44,中宫为土，时干宫为坎水，土克水，所以年命宫克制时干宫,quan_he,年命宫→时干宫,5,,,土克水,người giảng,luot5,chép từ ảnh 06/12/2026
+MP-DA-029,MP-TXL-46,MP-TXL,47,45,时干宫内部的遁干，相冲格,bien_can,时干宫,1,can_thien+can_dia,壬+丙,相冲格,người giảng,luot5,chép từ ảnh 06/12/2026
+MP-DA-030,MP-TXL-46,MP-TXL,47,45,门宫格，死门+坎宫，为门迫,mon_cung,时干宫,1,minh_su,死,迫制,người giảng,luot5,土克水; chép từ ảnh 06/12/2026
+MP-DA-031,MP-TXL-46,MP-TXL,47,45,时干宫的九星是柱星，生助坎宫，处于衰地,trang_thai,时干宫,1,sao,柱,衰,người giảng,luot5,chép từ ảnh 06/12/2026
+MP-DA-032,MP-TXL-46,MP-TXL,47,45,九神是六合，得到坎宫的生助，处于旺地,trang_thai,时干宫,1,than_thien,合,旺,người giảng,luot5,chép từ ảnh 06/12/2026
+MP-DA-033,MP-TXL-50,MP-TXL,50,48,此乃伏吟局，满盘伏吟,cach,全盘,0,,,伏吟,người giảng,chung,can thiên = can địa mọi cung; chép từ ảnh 06/12/2026
+MP-DA-034,MP-TXL-50,MP-TXL,50,48,天乙与时干宫同值,vi_tri,天乙,7,than_thien,符,,người giảng,chung,时干 癸 ở 7; chép từ ảnh 06/12/2026
+MP-DA-035,MP-TXL-50,MP-TXL,50,48,腾蛇乃来脉，值乾宫，丁奇入墓格,cach,腾蛇,6,than_thien+can_thien,蛇+丁,丁奇入墓,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-036,MP-TXL-50,MP-TXL,50,48,阴宅最重者六合，乃水口，值巽宫，旺动格,cach,六合,4,than_thien,合,旺动格,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-037,MP-TXL-50,MP-TXL,50,48,玄武乃龙方，值坎宫，旺动格,cach,玄武,1,than_thien,玄,旺动格,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-038,MP-TXL-50,MP-TXL,50,48,白虎值震宫，处于囚地，戊仪乃乘空格并击刑格,cach,白虎,3,than_thien+can_thien,虎+戊,囚; 乘空格; 击刑格,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-039,MP-TXL-50,MP-TXL,50,48,年命甲子，看震宫，青龙登殿,cach,年命(甲子→戊),3,can_thien,戊,青龙登殿,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-040,MP-TXL-50,MP-TXL,50,48,上有芮星照临，中有死门贴身，下有白虎窝穴,vi_tri,年命宫,3,sao+minh_su+than_dia,芮+死+虎,,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-041,MP-TXL-51,MP-TXL,52,50,己酉年命周游兑宫，值禽星乃名望,vi_tri,年命(己酉),7,can_thien+sao,己+禽,,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-042,MP-TXL-51,MP-TXL,52,50,且禽星生兑宫，得天时。有玄武,vi_tri,年命宫,7,than_thien,玄,,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-043,MP-TXL-51,MP-TXL,52,50,生门巡行……和义格,mon_cung,年命宫,7,minh_su,生,和义,người giảng,chung,土生金; chép từ ảnh 06/12/2026
+MP-DA-044,MP-TXL-51,MP-TXL,52,50,时干乙巳周游离宫，冲星照临,vi_tri,时干,9,can_thien+sao,乙+冲,,người giảng,chung,sách in 「乙己」; chép từ ảnh 06/12/2026
+MP-DA-045,MP-TXL-51,MP-TXL,52,50,甲辰年看戊仪，周游艮宫，生助年命宫,vi_tri,年太岁(甲辰→戊),8,can_thien,戊,土生金,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-046,MP-TXL-51,MP-TXL,52,50,惊门+艮宫，交和格,mon_cung,艮宫,8,minh_su,惊,交和,người giảng,chung,宫生门; chép từ ảnh 06/12/2026
+MP-DA-047,MP-TXL-51,MP-TXL,52,50,己+癸……今晚农历八月（癸酉）前后,ung_ky,年命宫,7,can_dia,癸,月 癸酉,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-048,MP-TXL-55,MP-TXL,55,53,年命戊仪周游兑宫，开门宫克制，且遁干相冲，暗干支相害,vi_tri,年命(戊),7,can_thien,戊,,người giảng,luot5,开门 (明使) ở cung 1; chép từ ảnh 06/12/2026
+MP-DA-049,MP-TXL-82,MP-TXL,82,80,芮星为病符，照临巽宫,vi_tri,芮星,4,sao,芮,,người giảng,luot5,chép từ ảnh 06/12/2026
+MP-DA-050,MP-TXL-82,MP-TXL,82,80,巽宫的天盘暗支是寅,vi_tri,巽宫,4,am_thien,丙寅,,người giảng,luot5,chép từ ảnh 06/12/2026
+MP-DA-051,MP-TXL-82,MP-TXL,82,80,太阴是不是隐隐的,vi_tri,巽宫,4,than_thien,阴,,người giảng,luot5,chép từ ảnh 06/12/2026
+MP-DA-052,MP-TXL-82,MP-TXL,82,80,惊门+巽宫，门迫，为疼痛,mon_cung,巽宫,4,minh_su,惊,迫制,người giảng,luot5,金克木; chép từ ảnh 06/12/2026
+MP-DA-053,MP-TXL-82,MP-TXL,82,80,庚+壬，庚仪为阻隔，壬仪为血脉,bien_can,巽宫,4,can_thien+can_dia,庚+壬,,người giảng,luot5,chép từ ảnh 06/12/2026
+MP-DA-054,MP-TXL-82,MP-TXL,83,81,巽宫的地盘是壬仪，对应壬寅年,ung_ky,巽宫,4,can_dia,壬,年 壬寅,người giảng,luot5,chép từ ảnh 06/12/2026
+MP-DA-055,MP-TXL-82,MP-TXL,83,81,再去找天盘壬仪，周游乾宫，乾宫的地盘是丁奇，那就是丁月,ung_ky,天盘壬仪,6,can_thien+can_dia,壬+丁,月 丁未,người giảng,luot5,chép từ ảnh 06/12/2026
+MP-DA-056,MP-TXL-100,MP-TXL,100,98,年命宫，休门巡行，休+艮，宫制格,mon_cung,年命(戊辰→戊),8,can_thien+minh_su,戊+休,宫制,người giảng,chung,土克水; chép từ ảnh 06/12/2026
+MP-DA-057,MP-TXL-100,MP-TXL,100,98,时干周游离宫，景门巡行，景+离，伏吟格,mon_cung,时干,9,can_thien+minh_su,乙+景,伏吟,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-058,MP-TXL-100,MP-TXL,100,98,直接找用神，生门宫。依然是迫制格，地盘癸仪，应在6月18日（癸丑）,ung_ky,生门宫,1,minh_su+can_dia,生+癸,迫制; 日 癸丑,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-059,MP-TXL-100,MP-TXL,100,98,年命宫地盘丙奇，直接定应期……就应在丙辰日,ung_ky,年命宫,8,can_dia,丙,日 丙辰,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-060,MP-TXL-100,MP-TXL,101,99,乙+丁，落离宫，枯枝败叶。景门为图画。离宫九地为下端,vi_tri,离宫,9,can_thien+can_dia+than_thien,乙+丁+地,,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-061,MP-TXL-100,MP-TXL,101,99,看坤宫。丁为单据……丁+壬+惊门……地盘壬仪，应在今天壬申时,ung_ky,坤宫,2,can_thien+can_dia+minh_su,丁+壬+惊,时 壬申,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-062,MP-TXL-100,MP-TXL,101,99,庚仪周游乾宫，庚+戊，资金受损,vi_tri,庚仪,6,can_thien+can_dia,庚+戊,,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-063,MP-TXL-100,MP-TXL,101,99,伤门+心星，直读就是“伤心”,vi_tri,乾宫,6,minh_su+sao,伤+心,,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-064,MP-TXL-100,MP-TXL,101,99,今年八月癸酉，癸仪周游震宫，开门巡行,vi_tri,月太岁(癸),3,can_thien+minh_su,癸+开,,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-065,MP-TXL-100,MP-TXL,101,99,开门+震宫，门迫,mon_cung,震宫,3,minh_su,开,迫制,người giảng,chung,金克木; chép từ ảnh 06/12/2026
+MP-DA-066,MP-TXL-100,MP-TXL,101,99,但是，英星旺动，则得天时,trang_thai,震宫,3,sao,英,旺动,người giảng,chung,chép từ ảnh 06/12/2026
+MP-DA-067,MP-TXL-100,MP-TXL,101,99,明年乙巳，年太岁周游离宫，地盘丁奇，应在丁亥月,ung_ky,年太岁(乙),9,can_thien+can_dia,乙+丁,月 丁亥,người giảng,chung,chép từ ảnh 06/12/2026
