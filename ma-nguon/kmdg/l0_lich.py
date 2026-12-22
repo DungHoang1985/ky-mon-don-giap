@@ -219,11 +219,11 @@ def sat_ranh_gioi_gio(g: datetime, nguong_giay: int = 60) -> dict | None:
     moc = moc - timedelta(hours=moc.hour % 2 + 1)                        # mốc giờ lẻ ở ngay trước (hoặc đúng) g
     if (g - moc) > timedelta(hours=1):
         moc += timedelta(hours=2)                                        # mốc ở ngay sau gần hơn
-    lech = (g - moc).total_seconds()
+    lech = (g.replace(microsecond=0) - moc).total_seconds()             # bỏ phần lẻ của giây, để khớp giờ hiện ra
     if abs(lech) > nguong_giay:
         return None
     sau = ((moc.hour + 1) // 2) % 12
-    return {"moc": moc.strftime("%H:%M"), "cach_giay": round(abs(lech)), "truoc_moc": lech < 0, "canh_truoc": CHI[sau - 1],
+    return {"moc": moc.strftime("%H:%M"), "cach_giay": int(abs(lech)), "truoc_moc": lech < 0, "canh_truoc": CHI[sau - 1],
             "canh_sau": CHI[sau], "doi_ngay": moc.hour == 23}
 
 

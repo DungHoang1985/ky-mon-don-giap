@@ -216,7 +216,7 @@ def _doi_gio(tt, tham_so) -> dict:
                 "trùng giờ đồng hồ." if lech == 0 else f"{'nhanh' if lech > 0 else 'chậm'} hơn đồng hồ {_phut_giay(lech)}.")}
     s = sat_ranh_gioi_gio(g)
     if s is not None:
-        ra["sat_ranh_gioi_gio"] = {**s, "loi": f"Sát ranh giới giờ: {ten[0].lower() + ten[1:]} {g:%H:%M:%S} chỉ cách mốc {s['moc']} "
+        ra["sat_ranh_gioi_gio"] = {**s, "loi": f"Sát ranh giới giờ: {ten[0].lower() + ten[1:]} {g:%H:%M:%S} chỉ cách mốc {s['moc']} có "
                                                f"{s['cach_giay']} giây, là lúc đổi canh giờ" + (" và đổi ngày" if s["doi_ngay"] else "")
                                                + ". Đồng hồ hay kinh độ lệch một chút là ra bàn khác; nên lập thêm bàn của canh bên cạnh để so."}
     return ra

@@ -164,6 +164,15 @@ def test_sat_ranh_gioi_json_ca_hai_cach():
     assert d["sat_ranh_gioi_gio"]["doi_ngay"] and "và đổi ngày" in d["sat_ranh_gioi_gio"]["loi"]
 
 
+def test_so_giay_khop_gio_hien_ra():
+    """Số giây trong lời báo phải bằng hiệu của giờ hiện ra với mốc (23/12/2026: 11:00:06,5 từng báo «7 giây»)."""
+    for le in (0, 499_999, 500_000, 999_999):
+        assert L0.sat_ranh_gioi_gio(datetime(2026, 12, 7, 11, 0, 6, le))["cach_giay"] == 6
+        assert L0.sat_ranh_gioi_gio(datetime(2026, 12, 7, 10, 59, 24, le))["cach_giay"] == 36
+    s = X.lap_ban_json("2026-12-07T10:48:00+07:00", tham_so={"V6": "c"}, kinh_do=HN)["tu_tru"]
+    assert f"{s['gio_lap_ban'][11:19]} chỉ cách mốc 11:00 có {int(s['gio_lap_ban'][17:19])} giây" in s["sat_ranh_gioi_gio"]["loi"]
+
+
 def test_mac_dinh_khong_them_khoa():
     """Mặc định vẫn là giờ đồng hồ và đầu ra không thêm khóa, kể cả khi sát mốc; V6 b không sát mốc cũng không thêm."""
     assert A.V6 == "a"
