@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Bảng giao tiết sinh sẵn (kmdg/bang_giao_tiet.py, kế hoạch ghép web G0.5, D1, 07/12/2026): bảng phải bằng Skyfield + de421
-từng giây; lúc chạy engine không cần Skyfield, numpy, de421 (trừ V6 c)."""
+từng giây; lúc chạy engine không cần Skyfield, numpy, de421 (từ 23/12/2026 kể cả V6 c)."""
 import os
 import subprocess
 import sys
@@ -77,31 +77,21 @@ import sys, json
 for ten in ("skyfield", "numpy", "jplephem"):
     sys.modules[ten] = None          # nhập là ImportError: giả lập máy không cài
 from kmdg import xuat_json as X
-from kmdg.loi import ChuaHoTro
 T = "2026-12-07T09:30:00+07:00"
 X.lap_ban_json(T); X.lap_ban_json(T, "chuyen_ban"); X.lap_ban_minh_phap_json(T)
 X.lap_ban_json(T, tham_so={"V6": "b"}, kinh_do=105.8)
-try:
-    X.lap_ban_json(T, tham_so={"V6": "c"}, kinh_do=105.8)
-    print("V6c=chay")
-except ChuaHoTro as e:
-    print("V6c=ChuaHoTro", "Skyfield" in str(e))
+for lap in (X.lap_ban_json, lambda t, **k: X.lap_ban_json(t, "chuyen_ban", **k), X.lap_ban_minh_phap_json):
+    print("V6c", lap(T, tham_so={"V6": "c"}, kinh_do=105.8)["tu_tru"]["gio_lap_ban"][:19])
 print("ok")
 """
 
 CHAY_THIEU_DE421 = r"""
 import sys
 from kmdg import xuat_json as X
-from kmdg.loi import ChuaHoTro
 T = "2026-12-07T09:30:00+07:00"
 X.lap_ban_json(T)
-nap_numpy = "numpy" in sys.modules
-try:
-    X.lap_ban_json(T, tham_so={"V6": "c"}, kinh_do=105.8)
-    print("V6c=chay")
-except ChuaHoTro as e:
-    print("V6c=ChuaHoTro", "de421" in str(e))
-print("numpy_khi_lap_ban", nap_numpy)
+print("V6c", X.lap_ban_json(T, tham_so={"V6": "c"}, kinh_do=105.8)["tu_tru"]["gio_lap_ban"][:19])
+print("nap", [m for m in ("numpy", "skyfield", "jplephem") if m in sys.modules])
 """
 
 
@@ -115,13 +105,13 @@ def _chay(ma: str, **env) -> str:
 
 @pytest.mark.slow
 def test_chay_khong_co_skyfield_numpy():
-    """Máy không cài Skyfield, numpy: lập bàn ba cơ chế, V6 b chạy; V6 c báo ChuaHoTro tiếng Việt (không ImportError)."""
+    """Máy không cài Skyfield, numpy: lập bàn ba cơ chế, V6 b, V6 c đều chạy (V6 c dùng công thức có sẵn)."""
     ra = _chay(CHAY_KHONG_SKYFIELD)
-    assert "V6c=ChuaHoTro True" in ra and "ok" in ra, ra
+    assert ra.count("V6c 2026-12-07T09:41:") == 3 and "ok" in ra, ra
 
 
 @pytest.mark.slow
 def test_thieu_de421(tmp_path):
-    """Có Skyfield nhưng thiếu de421: lập bàn thường chạy và không nạp numpy; V6 c báo ChuaHoTro nêu de421."""
+    """Có Skyfield nhưng thiếu de421: lập bàn thường và V6 c chạy, không nạp Skyfield, numpy."""
     ra = _chay(CHAY_THIEU_DE421, KMDG_THIEN_VAN=str(tmp_path))
-    assert "V6c=ChuaHoTro True" in ra and "numpy_khi_lap_ban False" in ra, ra
+    assert "V6c 2026-12-07T09:41:" in ra and "nap []" in ra, ra

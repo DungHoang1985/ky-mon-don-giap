@@ -150,8 +150,8 @@ def test_mau_json_on_dinh_qua_hat_bam():
                            env={**os.environ, "PYTHONHASHSEED": hat, "PYTHONIOENCODING": "utf-8"})
         assert r.returncode == 0, r.stderr.decode("utf-8", "replace")[-1500:]
         ra.append(json.loads(r.stdout))
-    assert ra[0] == ra[1] and len(ra[0]) == len(C.MAU_JSON) == 20
-    assert len({m["md5"] for m in ra[0]}) == 20  # ca cố ý sai: hai mẫu trùng md5 nghĩa là mẫu thừa / đối số không có tác dụng
+    assert ra[0] == ra[1] and len(ra[0]) == len(C.MAU_JSON) == 21
+    assert len({m["md5"] for m in ra[0]}) == 21  # ca cố ý sai: hai mẫu trùng md5 nghĩa là mẫu thừa / đối số không có tác dụng
 
 
 def test_tu_choi_khi_kmdg_dich_co_junction(hai_kho, tmp_path, capsys):

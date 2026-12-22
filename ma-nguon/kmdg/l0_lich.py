@@ -6,8 +6,9 @@
   tìm tiết khí cần cả năm trước và năm sau nên tứ trụ chỉ tính được 1901-01-01 → 2051-12-31 (giờ UTC). Ngoài khoảng
   đó báo NgoaiPhamVi tiếng Việt (sửa 08/11/2026, DX4 rà soát hệ thống; trước đó ra lỗi EphemerisRangeError tiếng Anh).
 - Lúc chạy, thời khắc giao tiết đọc bảng sinh sẵn bằng Skyfield (kmdg/bang_giao_tiet.py, 1900–2052, giây nguyên; sinh lại:
-  cong_cu/sinh_bang_giao_tiet.py) nên không cần Skyfield, numpy, de421 (kế hoạch ghép web G0.5, D1, 07/12/2026). Skyfield chỉ
-  còn cần cho V6 c và để sinh / kiểm bảng: thiếu thư viện hay tệp thì V6 c báo ChuaHoTro.
+  cong_cu/sinh_bang_giao_tiet.py) nên không cần Skyfield, numpy, de421 (kế hoạch ghép web G0.5, D1, 07/12/2026). Từ
+  23/12/2026 giờ chân thái dương (V6 c) tính bằng công thức gọn (phuong_trinh_thoi_gian), chạy được ở mọi nơi; Skyfield chỉ còn
+  dùng để sinh bảng và để phép thử đối chiếu.
 - File de421.bsp để ngoài dự án: thư mục trong biến môi trường KMDG_THIEN_VAN, mặc định
   %LOCALAPPDATA%\\ky-mon-don-giap\\thien-van. Không tải mạng khi chạy (timescale dùng dữ liệu có sẵn của Skyfield).
 - Năm đổi tại thời khắc Lập xuân (L0-LP-13); tháng đổi tại thời khắc 12 tiết đầu tháng (L0-LP-02), can tháng theo
@@ -19,6 +20,7 @@ import threading
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
+from math import atan2, cos, degrees, radians, sin
 from pathlib import Path
 
 from .bien_the import ThamSo, kiem_chua_noi
@@ -52,7 +54,7 @@ def thu_muc_thien_van() -> Path:
 
 
 def co_thien_van() -> bool:
-    """Máy có Skyfield và de421 để tính V6 c không (không nạp thư viện; dùng cho cờ kha_dung của danh mục biến thể)."""
+    """Máy có Skyfield và de421 để đối chiếu không (không nạp thư viện; phép thử thiếu thì bỏ qua có lý do)."""
     import importlib.util
     return (all(importlib.util.find_spec(m) is not None for m in ("skyfield", "jplephem", "numpy"))
             and (thu_muc_thien_van() / "de421.bsp").exists())
@@ -72,27 +74,25 @@ def sat_giao_tiet(t: datetime, nguong_giay: int = 120) -> dict | None:
 
 
 def _thien_van():
-    """(timescale, earth, sun), nạp một lần. Chỉ dùng để sinh bảng giao tiết (cong_cu/sinh_bang_giao_tiet.py) và cho V6 c;
-    lập bàn thường đọc bảng sinh sẵn nên không cần Skyfield, numpy, de421 (kế hoạch ghép web G0.5, D1, 07/12/2026)."""
+    """(timescale, earth, sun), nạp một lần. Chỉ dùng để sinh bảng giao tiết (cong_cu/sinh_bang_giao_tiet.py) và để phép thử đối
+    chiếu bảng, công thức giờ chân thái dương; lúc chạy engine không gọi (kế hoạch ghép web G0.5, D1; V6 c từ 23/12/2026)."""
     if not _THIEN_VAN:
         with _KHOA_THIEN_VAN:
             if not _THIEN_VAN:
                 try:
                     from skyfield.api import Loader
                 except ImportError:
-                    raise ChuaHoTro("Bản cài này không có thư viện thiên văn Skyfield nên chưa tính được giờ chân thái dương "
-                                    "(V6 c); dùng V6 a (giờ đồng hồ) hoặc V6 b (giờ trung bình nơi xem).") from None
+                    raise ChuaHoTro("Bản cài này không có thư viện thiên văn Skyfield (chỉ cần khi sinh hoặc đối chiếu bảng).") from None
                 p = thu_muc_thien_van()
                 if not (p / "de421.bsp").exists():
-                    raise ChuaHoTro(f"Không thấy tệp lịch thiên văn {p / 'de421.bsp'} nên chưa tính được giờ chân thái dương "
-                                    "(V6 c); tải de421.bsp của JPL vào thư mục này (hoặc đặt biến môi trường KMDG_THIEN_VAN).")
+                    raise ChuaHoTro(f"Không thấy tệp lịch thiên văn {p / 'de421.bsp'}; tải de421.bsp của JPL vào thư mục này (hoặc đặt "
+                                    "biến môi trường KMDG_THIEN_VAN).")
                 try:
                     nap = Loader(str(p), verbose=False)
                     eph = nap("de421.bsp")
                     _THIEN_VAN.update(ts=nap.timescale(builtin=True), earth=eph["earth"], sun=eph["sun"])
                 except (ImportError, OSError, ValueError) as e:  # thư viện phụ (jplephem, numpy) hỏng, tệp de421 hỏng
-                    raise ChuaHoTro(f"Không nạp được lịch thiên văn ({type(e).__name__}: {e}) nên chưa tính được giờ chân thái "
-                                    "dương (V6 c); dùng V6 a hoặc V6 b.") from None
+                    raise ChuaHoTro(f"Không nạp được lịch thiên văn ({type(e).__name__}: {e}).") from None
     return _THIEN_VAN["ts"], _THIEN_VAN["earth"], _THIEN_VAN["sun"]
 
 
@@ -158,6 +158,30 @@ def tiet_khi_tai(t: datetime) -> TietKhi:
     raise ValueError(f"không định được tiết khí cho {t}")
 
 
+_J2000 = datetime(2000, 1, 1, 12, tzinfo=timezone.utc)
+
+
+def phuong_trinh_thoi_gian(t: datetime) -> float:
+    """Phương trình thời gian tại thời điểm t, tính bằng giây: giờ chân thái dương − giờ trung bình (dương = bóng mặt trời đi trước
+    đồng hồ; trong năm khoảng −14 phút giữa tháng 2 đến +16 phút đầu tháng 11). Chỉ dùng thư viện chuẩn.
+
+    Nguồn công thức: Jean Meeus, Astronomical Algorithms, bản 2 (1998), chương 25 (vị trí Mặt Trời, độ chính xác thấp) và chương 28
+    (phương trình thời gian, công thức 28.1: E = L0 − 0,0057183° − α + Δψ·cos ε); dẫn theo chương, chưa đối chiếu số trang bản in.
+    Sai số đo với Skyfield + de421 (23/12/2026): 1972–2051 tối đa 3,1 giây (mẫu cách 13 giờ; mẫu khác ra tới 3,6). Trước 1972 lệch tới 44 giây (1901), chủ yếu do định nghĩa
+    giờ: Skyfield coi giờ UTC lùi về trước 1972 chạy theo đồng hồ nguyên tử, còn giờ dân dụng thời đó theo vòng quay Trái Đất, là
+    cách công thức này hiểu; đo cùng một định nghĩa giờ (UT1) thì cả 1901–2051 lệch tối đa 2,3 giây (test_gio_chan_thai_duong)."""
+    T = ((_utc(t) - _J2000).total_seconds() + 65.0) / 86400.0 / 36525.0  # +65 giây: xấp xỉ TT − UT, ảnh hưởng dưới 0,05 giây
+    L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T                 # hoàng kinh trung bình của Mặt Trời (độ)
+    M = radians(357.52911 + 35999.05029 * T - 0.0001537 * T * T)         # dị thường trung bình
+    C = ((1.914602 - 0.004817 * T - 0.000014 * T * T) * sin(M) + (0.019993 - 0.000101 * T) * sin(2 * M) + 0.000289 * sin(3 * M))
+    nut = radians(125.04 - 1934.136 * T)                                 # điểm nút lên của Mặt Trăng (chương động)
+    lam = radians(L0 + C - 0.00569 - 0.00478 * sin(nut))                 # hoàng kinh biểu kiến
+    eps = radians(23.4392911 - 0.0130042 * T + 0.00256 * cos(nut))       # độ nghiêng hoàng đạo
+    alpha = degrees(atan2(cos(eps) * sin(lam), cos(lam)))                # xích kinh biểu kiến
+    do = L0 - 0.0057183 - alpha - 0.00478 * sin(nut) * cos(eps)
+    return ((do + 180.0) % 360.0 - 180.0) * 240.0                        # 1 độ = 4 phút
+
+
 def gio_lap_ban(t: datetime, tham_so: ThamSo, kinh_do: float | None = None) -> datetime:
     """Giờ (không múi giờ) dùng để xét ngày và chi giờ, theo V6."""
     if tham_so.V6 == "a":
@@ -171,14 +195,8 @@ def gio_lap_ban(t: datetime, tham_so: ThamSo, kinh_do: float | None = None) -> d
     trung_binh = u.replace(tzinfo=None) + timedelta(hours=kinh_do / 15.0)
     if tham_so.V6 == "b":
         return trung_binh
-    # (c) giờ chân thái dương = góc giờ Mặt Trời biểu kiến tại kinh độ nơi xem + 12 giờ
-    ts, earth, sun = _thien_van()
-    tt = ts.from_datetime(u)
-    ra = earth.at(tt).observe(sun).apparent().radec(epoch="date")[0].hours
-    that = (tt.gast + kinh_do / 15.0 - ra + 12.0) % 24.0
-    gio_tb = trung_binh.hour + trung_binh.minute / 60 + trung_binh.second / 3600
-    lech = (that - gio_tb + 12.0) % 24.0 - 12.0  # phương trình thời gian, trong khoảng ±12 giờ
-    return trung_binh + timedelta(hours=lech)
+    # (c) giờ chân thái dương = giờ trung bình nơi xem + phương trình thời gian
+    return trung_binh + timedelta(seconds=phuong_trinh_thoi_gian(u))
 
 
 def ngay_cua_tru(g: datetime, tham_so: ThamSo) -> date:
@@ -191,6 +209,22 @@ def ngay_cua_tru(g: datetime, tham_so: ThamSo) -> date:
     if tham_so.V5 == "a" and g.hour >= 23:
         ngay += timedelta(days=1)
     return ngay
+
+
+def sat_ranh_gioi_gio(g: datetime, nguong_giay: int = 60) -> dict | None:
+    """Giờ lập bàn g (đã qua V6) cách mốc đổi canh giờ gần nhất (giờ lẻ: 1, 3, …, 23 giờ; 23 giờ cũng là mốc đổi ngày, V5 a) không
+    quá `nguong_giay` giây thì trả {moc, cach_giay, truoc_moc, canh_truoc, canh_sau, doi_ngay}, không thì None. Sai một chút kinh độ
+    (0,25° là 1 phút) hay đồng hồ là ra canh khác. Lập theo giờ đồng hồ (V6 a) thì không cần: giờ nhập là giờ dùng."""
+    moc = (g + timedelta(hours=1)).replace(minute=0, second=0, microsecond=0)
+    moc = moc - timedelta(hours=moc.hour % 2 + 1)                        # mốc giờ lẻ ở ngay trước (hoặc đúng) g
+    if (g - moc) > timedelta(hours=1):
+        moc += timedelta(hours=2)                                        # mốc ở ngay sau gần hơn
+    lech = (g - moc).total_seconds()
+    if abs(lech) > nguong_giay:
+        return None
+    sau = ((moc.hour + 1) // 2) % 12
+    return {"moc": moc.strftime("%H:%M"), "cach_giay": round(abs(lech)), "truoc_moc": lech < 0, "canh_truoc": CHI[sau - 1],
+            "canh_sau": CHI[sau], "doi_ngay": moc.hour == 23}
 
 
 def can_chi_ngay(ngay) -> str:
@@ -214,6 +248,7 @@ class TuTru:
     tiet_khi: TietKhi
     gio_lap_ban: datetime  # giờ theo V6 đã dùng
     thoi_diem_utc: datetime | None = field(default=None, compare=False)  # thời điểm đã lập (UTC), cho cảnh báo sát giao tiết
+    gio_dong_ho: datetime | None = field(default=None, compare=False)    # giờ người dùng nhập, không múi giờ (cho khối doi_gio)
 
 
 def tu_tru(t: datetime, tham_so: ThamSo = ThamSo(), kinh_do: float | None = None) -> TuTru:
@@ -229,4 +264,4 @@ def tu_tru(t: datetime, tham_so: ThamSo = ThamSo(), kinh_do: float | None = None
     # Ngày, giờ theo giờ lập bàn (V6) và ranh giới ngày (V5)
     g = gio_lap_ban(t, tham_so, kinh_do)
     ngay = can_chi_ngay(ngay_cua_tru(g, tham_so))
-    return TuTru(LUC_THAP[i_nam], thang, ngay, can_chi_gio(ngay[0], g.hour), tk, g, u)
+    return TuTru(LUC_THAP[i_nam], thang, ngay, can_chi_gio(ngay[0], g.hour), tk, g, u, t.replace(tzinfo=None))

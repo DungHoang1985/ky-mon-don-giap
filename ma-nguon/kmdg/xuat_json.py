@@ -50,11 +50,12 @@ mã tính đã ghi sẵn (vd "CQ tr.pdf 46 [in 31]"), rỗng nếu không có. M
 thái "Cần soát: …" (test bắt trường hợp này).
 """
 import dataclasses
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from enum import Enum
 
 from .bien_the import BIEN_THE, CHUA_NOI, CHUYEN_BAN, DA_KHOA, HE_MINH_PHAP, PHI_BAN, ThamSo, bien_the_cua
 from .chuyen_ban import KetQuaChuyenBan
+from .co_so import CHI
 from .duong_ban import LuanDoanDB
 from .duong_ban import luan_doan_tu_thoi_diem as _luan_doan_cb
 from .duong_ban import luan_doan_muc_tu_thoi_diem as _luan_doan_muc_cb
@@ -76,7 +77,7 @@ from .minh_phap import KetQuaMinhPhap
 from .minh_phap import lap_ban_tu_thoi_diem as _lap_minh_phap
 from .minh_phap import luan_doan_muc_tu_thoi_diem as _luan_doan_muc_mp
 from .l5_minh_phap_dung_than import CAU as CAU_MP, MUC as MUC_MP, LuanDoanMucMP
-from .l0_lich import co_thien_van, sat_giao_tiet
+from .l0_lich import ngay_cua_tru, phuong_trinh_thoi_gian, sat_giao_tiet, sat_ranh_gioi_gio
 from .loi import NgoaiPhamVi
 from .nguon_quy_tac import NGUON_QUY_TAC
 from .nhan_cau_bang import CHE_DO_HUONG, CHUA_CHAC, NHAN_CAU
@@ -189,8 +190,40 @@ def _sat_giao_tiet(tt) -> dict | None:
             "nguon": nguon("L0-LP-17")}
 
 
-def _tu_tru_json(tt, quy_tac) -> dict:
-    return {"nam": tt.nam, "thang": tt.thang, "ngay": tt.ngay, "gio": tt.gio,
+def _phut_giay(giay: int) -> str:
+    p, g = divmod(abs(giay), 60)
+    return " ".join(x for x in (f"{p} phút" if p else "", f"{g} giây" if g or not p else "") if x)
+
+
+def _doi_gio(tt, tham_so) -> dict:
+    """Khóa thêm của khối tu_tru khi không lập theo giờ đồng hồ (V6 khác a; V6 a trả {} nên đầu ra mặc định không đổi):
+    - doi_gio (V6 c): giờ nhập, giờ chân thái dương, lệch bao nhiêu, canh giờ và trụ ngày có đổi không;
+    - sat_ranh_gioi_gio (V6 b, c): chỉ có khi giờ lập bàn cách mốc đổi canh / đổi ngày không quá 1 phút."""
+    v6, g, dh = tham_so.V6, tt.gio_lap_ban, tt.gio_dong_ho
+    if v6 == "a" or dh is None:
+        return {}
+    ra, ten = {}, "Giờ chân thái dương" if v6 == "c" else "Giờ trung bình nơi xem"
+    if v6 == "c":
+        chan = g.replace(microsecond=0)
+        lech = round((chan - dh.replace(microsecond=0)).total_seconds())
+        canh = [CHI[((x.hour + 1) // 2) % 12] for x in (dh, g)]
+        doi_ngay = ngay_cua_tru(dh, tham_so) != ngay_cua_tru(g, tham_so)
+        ra["doi_gio"] = {
+            "gio_dong_ho": thuan(dh), "gio_chan_thai_duong": thuan(chan), "lech_giay": lech,
+            "phuong_trinh_thoi_gian_giay": round(phuong_trinh_thoi_gian(tt.thoi_diem_utc)),
+            "canh_dong_ho": canh[0], "canh_chan_thai_duong": canh[1], "doi_canh": canh[0] != canh[1], "doi_ngay": doi_ngay,
+            "loi": f"Giờ đồng hồ {dh:%H:%M}; giờ chân thái dương {chan:%H:%M:%S}, " + (
+                "trùng giờ đồng hồ." if lech == 0 else f"{'nhanh' if lech > 0 else 'chậm'} hơn đồng hồ {_phut_giay(lech)}.")}
+    s = sat_ranh_gioi_gio(g)
+    if s is not None:
+        ra["sat_ranh_gioi_gio"] = {**s, "loi": f"Sát ranh giới giờ: {ten[0].lower() + ten[1:]} {g:%H:%M:%S} chỉ cách mốc {s['moc']} "
+                                               f"{s['cach_giay']} giây, là lúc đổi canh giờ" + (" và đổi ngày" if s["doi_ngay"] else "")
+                                               + ". Đồng hồ hay kinh độ lệch một chút là ra bàn khác; nên lập thêm bàn của canh bên cạnh để so."}
+    return ra
+
+
+def _tu_tru_json(tt, quy_tac, tham_so) -> dict:
+    return {**_doi_gio(tt, tham_so), "nam": tt.nam, "thang": tt.thang, "ngay": tt.ngay, "gio": tt.gio,
             "tiet_khi": thuan(tt.tiet_khi), "gio_lap_ban": thuan(tt.gio_lap_ban), "sat_giao_tiet": _sat_giao_tiet(tt),
             "nguon": [nguon(m) for m in quy_tac]}
 
@@ -212,7 +245,7 @@ def ket_qua_json(kq: KetQua) -> dict:
         "cau_hinh": thuan(kq.cau_hinh),
         "tham_so": tham_so_json(ban.tham_so),
         "khac_mac_dinh": thuan(ban.tham_so.khac_mac_dinh()),
-        "tu_tru": _tu_tru_json(tt, QUY_TAC_TANG["tu_tru"]),
+        "tu_tru": _tu_tru_json(tt, QUY_TAC_TANG["tu_tru"], ban.tham_so),
         "cuc": {**thuan(ban.cuc), "sat_giao_tiet": _sat_giao_tiet(tt), "nguon": [nguon(m) for m in QUY_TAC_TANG["cuc"]]},
         "ban": {"cung_can_gio": ban.cung_can_gio, "o": {str(c): thuan(ban.o[c]) for c in sorted(ban.o)},
                 "nguon": [nguon(m) for m in QUY_TAC_TANG["ban"]]},
@@ -244,7 +277,7 @@ def ket_qua_chuyen_ban_json(kq: KetQuaChuyenBan) -> dict:
         "cau_hinh": thuan(kq.cau_hinh),
         "tham_so": tham_so_json(ban.tham_so, CHUYEN_BAN),
         "khac_mac_dinh": thuan(ban.tham_so.khac_mac_dinh()),
-        "tu_tru": _tu_tru_json(tt, QUY_TAC_TANG_CB["tu_tru"]),
+        "tu_tru": _tu_tru_json(tt, QUY_TAC_TANG_CB["tu_tru"], ban.tham_so),
         "cuc": {**thuan(ban.cuc), "cung_truc_su_ky": ban.cung_truc_su, "tiet_dinh_cuc": thuan(kq.tiet_dinh_cuc),
                 "sat_giao_tiet": _sat_giao_tiet(tt),
                 "nguon": [nguon(m) for m in QUY_TAC_TANG_CB["cuc"]]},
@@ -286,7 +319,7 @@ def ket_qua_minh_phap_json(kq: KetQuaMinhPhap) -> dict:
         "cau_hinh": thuan(kq.cau_hinh),
         "tham_so": tham_so_json(ban.tham_so, PHI_BAN, HE_MINH_PHAP),
         "khac_mac_dinh": thuan(ban.tham_so.khac_mac_dinh()),
-        "tu_tru": _tu_tru_json(tt, QUY_TAC_TANG["tu_tru"]),
+        "tu_tru": _tu_tru_json(tt, QUY_TAC_TANG["tu_tru"], ban.tham_so),
         "cuc": {**thuan(ban.cuc), "sat_giao_tiet": _sat_giao_tiet(tt), "nguon": [nguon(m) for m in QUY_TAC_TANG["cuc"]]},
         "ban": {"phep": bmp.phep, "cung_can_gio": ban.cung_can_gio, "o": {str(c): thuan(ban.o[c]) for c in sorted(ban.o)},
                 "lop_quat_nang": lop_qn, "canh_bao": list(bmp.canh_bao),
@@ -605,38 +638,32 @@ def lap_luan_doan_json(thoi_diem: str, muc: str, tham_so: dict | None = None, ki
 # ---------------------------------------------------------------- danh mục
 
 @_co_viet
-def bien_the_json(thien_van: bool | None = None) -> list:
+def bien_the_json() -> list:
     """Hợp đồng mục 3 điều 8: [{ma, ten, mac_dinh, trang_thai, co_che, gia_tri: {k: {noi_dung, nguon, kha_dung, ly_do}}}].
-    co_che: danh sách cơ chế lập bàn ("phi_ban", "chuyen_ban") mà biến thể áp dụng (thêm 10/11/2026). thien_van: máy có Skyfield
-    + de421 không (cờ kha_dung của V6 c); None = dò máy (co_thien_van). Truyền cố định khi cần đầu ra không phụ thuộc máy (mẫu md5)."""
-    if thien_van is None:
-        thien_van = co_thien_van()
-    elif type(thien_van) is not bool:
-        raise ValueError(f"thien_van phải là true / false; nhận {_ngan(thien_van)}")
+    co_che: danh sách cơ chế lập bàn ("phi_ban", "chuyen_ban") mà biến thể áp dụng (thêm 10/11/2026). Không phụ thuộc máy: từ 23/12/2026
+    V6 c tính bằng công thức có sẵn nên bỏ tham số thien_van."""
     return [{"ma": b.ma, "ten": b.ten, "mac_dinh": b.mac_dinh, "trang_thai": b.trang_thai, "co_che": list(b.co_che),
-             "gia_tri": {k: {"noi_dung": g.mo_ta, "nguon": g.nguon, **_kha_dung(b, k, thien_van)} for k, g in b.gia_tri.items()}}
+             "gia_tri": {k: {"noi_dung": g.mo_ta, "nguon": g.nguon, **_kha_dung(b, k)} for k, g in b.gia_tri.items()}}
             for b in BIEN_THE.values()]
 
 
-def _kha_dung(b, k: str, thien_van: bool) -> dict:
+def _kha_dung(b, k: str) -> dict:
     """{kha_dung, ly_do}: chọn giá trị này có chạy được không (kế hoạch ghép web G0.7) — giá trị ĐÃ KHÓA (DA_KHOA), giá trị khác
-    mặc định của biến thể chưa nối (CHUA_NOI), V6 c khi máy không có Skyfield + de421 → không; giao diện vô hiệu ô chọn."""
+    mặc định của biến thể chưa nối (CHUA_NOI) → không; giao diện vô hiệu ô chọn."""
     if (b.ma, k) in DA_KHOA:
         return {"kha_dung": False, "ly_do": DA_KHOA[(b.ma, k)]}
     if b.ma in CHUA_NOI and k != b.mac_dinh:
         return {"kha_dung": False, "ly_do": CHUA_NOI[b.ma]}
-    if (b.ma, k) == ("V6", "c") and not thien_van:
-        return {"kha_dung": False, "ly_do": "bản cài này không có thư viện thiên văn Skyfield / tệp de421 để tính giờ chân thái dương"}
     return {"kha_dung": True, "ly_do": None}
 
 
 @_co_viet
-def danh_muc_json(thien_van: bool | None = None) -> dict:
+def danh_muc_json() -> dict:
     """Mọi danh mục giao diện cần trong một lần gọi (kế hoạch ghép web, đường /api/ky-mon/danh-muc): {phien_ban, bien_the, muc,
-    muc_chuyen_ban, muc_minh_phap, tu_dien_viet, huong_dan}. thien_van như bien_the_json. huong_dan (07/12/2026, đợt 2
+    muc_chuyen_ban, muc_minh_phap, tu_dien_viet, huong_dan}. huong_dan (07/12/2026, đợt 2
     tái cấu trúc): nội dung hướng dẫn người dùng tiếng Việt có nguồn (kmdg/huong_dan.py) — phương pháp, chọn thời điểm, khái niệm.
     goi_y_phuong_phap (08/12/2026, LL-1): việc hỏi lời thường → phương pháp gợi ý theo độ phủ sách (kmdg/goi_y_phuong_phap.py)."""
-    return {"phien_ban": PHIEN_BAN, "bien_the": bien_the_json(thien_van), "muc": muc_json(), "muc_chuyen_ban": muc_chuyen_ban_json(),
+    return {"phien_ban": PHIEN_BAN, "bien_the": bien_the_json(), "muc": muc_json(), "muc_chuyen_ban": muc_chuyen_ban_json(),
             "muc_minh_phap": muc_minh_phap_json(), "tu_dien_viet": tu_dien_viet(), "huong_dan": huong_dan_json(),
             "goi_y_phuong_phap": goi_y_phuong_phap_json()}
 

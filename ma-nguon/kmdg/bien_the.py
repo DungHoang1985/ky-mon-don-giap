@@ -57,7 +57,8 @@ BIEN_THE = {b.ma: b for b in [
     BienThe("V6", "Giờ dùng để lập bàn", "a", "Mặc định tạm 05/11/2026 (anh Dũng); sách chủ đạo không nêu", {
         "a": GiaTri("giờ đồng hồ (giờ hành chính nơi xem)", "KHUNG mục 3"),
         "b": GiaTri("giờ địa phương trung bình (UTC + kinh độ / 15)", "KHUNG mục 3; KNCM tr.in 380"),
-        "c": GiaTri("giờ chân thái dương (giờ địa phương + phương trình thời gian)", "KHUNG mục 3"),
+        "c": GiaTri("giờ chân thái dương (giờ địa phương + phương trình thời gian)",
+                    "KHUNG mục 3; công thức: Meeus, Astronomical Algorithms, bản 2 (1998), chương 25 và 28"),
     }, CA_HAI),
     BienThe("V13", "Định vị can Giáp", "a", "Đã duyệt 04/11/2026", {
         "a": GiaTri("nghi tuần thủ riêng của từng Giáp: Giáp Tý Mậu, Giáp Tuất Kỷ, …", "TKCM tr.pdf 339; MP-LD tr.3, 22"),
