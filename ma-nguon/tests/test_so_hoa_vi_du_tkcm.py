@@ -16,7 +16,9 @@ from kmdg.l0_lich import tu_tru
 from kmdg.l1_cuc import dinh_cuc_thao_bo, tham_so_cuc
 
 VAO, RA_BAN, RA_O = duong_dan("TKCM")
-BAN, O, LOI = so_hoa("TKCM", VAO.read_text(encoding="utf-8"))
+# Bản xuất công khai không có tệp chép (chữ sách): các ca so với tệp chép bị bỏ qua ở CI, ca so CSV với máy vẫn chạy.
+# Ở kho đủ mà mất tệp chép thì LOI là None và các ca đó trượt.
+BAN, O, LOI = so_hoa("TKCM", VAO.read_text(encoding="utf-8")) if VAO.exists() else (None, None, None)
 BAN_CSV = doc_csv(RA_BAN.name)
 
 

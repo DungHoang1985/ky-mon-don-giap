@@ -306,6 +306,10 @@ def test_cx27_chu_lam_quan_theo_anh():
     with open(QUY_TAC / "quy_tac_L5.csv", encoding="utf-8") as f:
         dong = next(r for r in csv.DictReader(f) if r["ma"] == "L5D-CX-27")
     assert "临官" in dong["noi_dung"] and "临宫" not in dong["noi_dung"]
+
+
+def test_cx27_chu_lam_quan_trong_ban_chu_sach():
+    """Bản chữ sách cũng mang 「临官」 (tách khỏi ca trên: chỉ ca này cần văn bản sách, bỏ qua ở CI bản công khai)."""
     van = (GOC / "van-ban-sach" / "TKCM" / "TKCM.md").read_text(encoding="utf-8")
     assert "看其临官状态" in van
     # ca cố ý sai: chữ cũ không có trong bản chữ sách

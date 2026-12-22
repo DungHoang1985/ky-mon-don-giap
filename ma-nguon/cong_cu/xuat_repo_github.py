@@ -26,7 +26,9 @@ Bước:
 Mã thoát: 0 đạt; 1 có bí mật / đường dẫn máy thật / thư mục đích không nhận / kiểm lại trượt / ca cố ý sai không bị bắt.
 """
 import argparse
+import contextlib
 import hashlib
+import io
 import os
 import re
 import shutil
@@ -116,12 +118,42 @@ MAU_BI_MAT = re.compile(
 MAU_BI_MAT_KHONG_NHAY = re.compile(r"(?im)^[ \t]*(?:export[ \t]+)?[\w.-]*" + _TEN_KHOA + r"[\w.-]*[ \t]*[:=][ \t]*(?![\"'$%<{])"
                                    r"[^\s\"'#;]{12,}")
 DUOI_CAU_HINH = {".ini", ".cfg", ".conf", ".env", ".properties", ".toml", ".yml", ".yaml", ".txt", ".sh", ""}
-# Đường dẫn máy thật (ổ đĩa Windows, kiểu Git Bash /c/..., thư mục người dùng). Trước chữ ổ đĩa không được là chữ / số / dấu \\
-# (để `http://`, biểu thức chính quy \\d:\\d không bị bắt nhầm); `a:` + dấu xuống dòng \\n \\r \\t cũng bỏ qua.
-MAU_DUONG_MAY = re.compile(r"(?<![\w\\])(?:[A-Za-z]:(?!\\[nrt](?![A-Za-z]))(?:\\{1,2}|/)(?=[^\W_])|/[a-z]/(?=[A-Za-z][\w.-]*/))[^\s\"'`)<>|]*"
-                           r"|(?i:[\\/]Users[\\/]{1,2}(?=\w))[^\s\"'`)<>|]*")
-# Danh sách cho phép (so từ ĐẦU đường dẫn): vị trí cài chuẩn của Chrome / Edge và ổ E: dùng làm ví dụ.
-DUONG_CHO_PHEP = re.compile(r"(?i)(?:C:[\\/]{1,2}Program|E:[\\/]{1,2}(?:sao-luu|kho-web)(?![\w-]))")
+# Đường dẫn máy thật: mỗi dạng một mẫu ĐỘC LẬP (ca cố ý sai riêng ở CA_DUONG_MAY). Chủ trương: thà chặn nhầm còn hơn bỏ lọt; chỗ vô hại
+# khai ĐÍCH DANH (tệp, chuỗi đầy đủ) ở DUONG_CHO_PHEP. Chuỗi bị báo kéo tới dấu nháy / hết dòng nên đường có dấu cách không bị cắt cụt.
+_DUOI_DUONG = r"[^\"'`<>|\r\n]*"
+MAU_DUONG_MAY = {ten: re.compile(mau + _DUOI_DUONG) for ten, mau in {
+    # trừ đúng biểu thức chính quy «\d» + «:\d» (giờ:phút)
+    "ổ đĩa": r"(?<!\w)(?!(?<=\\)d[:]\\d)[A-Za-z]:[\\/]+(?=[^\s\\/])",
+    "ổ đĩa sau ký hiệu xuống dòng": r"(?<=\\[nrt])[A-Za-z]:[\\/]+(?=[^\s\\/])",
+    "ổ mạng, gạch ngược": r"(?<![\w\\:])\\{2,}[\w.$-]{2,}\\+(?=\w)",
+    "ổ mạng, gạch xuôi": r"(?<![:\w/\\])//[\w.$-]+/(?=\w)",
+    "tiền tố thiết bị": r"\\{2,}[?.]\\+(?=\w)",
+    "địa chỉ file": r"(?i:file:/{2,})(?=\S)",
+    "ổ gắn WSL": r"(?<!\w)/mnt/[A-Za-z](?!\w)",
+    "thư mục người dùng": r"(?i:[\\/](?:Users|home)[\\/]+)(?=\w)",
+    "Git Bash": r"(?<![\w.)\]}/\\])/[A-Za-z]/(?=[\w.])",
+    "ổ đĩa mã hóa": r"(?i:(?<!\w)[A-Za-z]%3A)",
+}.items()}
+# Danh sách cho phép: {chuỗi ĐẦY ĐỦ như bộ lọc báo (bỏ khoảng trắng cuối): tệp được dùng}. So bằng nhau, không theo mẫu, không theo phần đầu.
+DUONG_CHO_PHEP = {
+    r"C:\Program Files\Google\Chrome\Application\chrome.exe": "ma-nguon/cong_cu/lap_pdf_ban_dich.py",
+    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe": "ma-nguon/cong_cu/lap_pdf_ban_dich.py",
+    r"E:\\sao-luu": "ma-nguon/cong_cu/sao_luu.py",
+    r"E:\\kho-web": "ma-nguon/cong_cu/chep_sang_trach_nhat.py",
+    r"E:\\kho-web          # chép": "ma-nguon/cong_cu/chep_sang_trach_nhat.py",
+    r"E:\\kho-web --thu    # chỉ in việc sẽ làm, không ghi gì": "ma-nguon/cong_cu/chep_sang_trach_nhat.py",
+    r"E:\\kho-web --kiem   # báo lệch giữa bản chép và nguồn": "ma-nguon/cong_cu/chep_sang_trach_nhat.py",
+    # không phải đường dẫn: mã Python có dấu hai chấm + xuống dòng, thư mục con của dự án, khoảng ký tự Hán
+    r"m:\n        return": "ma-nguon/cong_cu/thu_lam_hong.py",
+    r"h:\n        return": "ma-nguon/cong_cu/thu_lam_hong.py",
+    r"b:\n": "ma-nguon/cong_cu/thu_lam_hong.py",
+    r"\\.venv312\\Scripts\\python.exe cong_cu\\quet_bat_bien_duong_ban.py [--bao-cao tệp.md]": "ma-nguon/cong_cu/quet_bat_bien_duong_ban.py",
+    r"\\.venv312\\Scripts\\python.exe cong_cu\\quet_bat_bien_minh_phap.py [--nhanh] [--bao-cao tệp.md]":
+        "ma-nguon/cong_cu/quet_bat_bien_minh_phap.py",
+    r"\\u3400-\\u9fff]": "ma-nguon/cong_cu/viet_hoa.py",
+    r"\\ky-mon-don-giap\\thien-van. Không tải mạng khi chạy (timescale dùng dữ liệu có sẵn của Skyfield).": "ma-nguon/kmdg/l0_lich.py",
+}
+TEP_SCRIPT = "ma-nguon/cong_cu/xuat_repo_github.py"   # chính tệp này chép lại các chuỗi trên nên được dùng chúng
 HAN = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
 TU_VIET = re.compile(r"[0-9A-Za-zÀ-ỹ]+")
 CUA_HAN, CUA_VIET, LAY_MAU = 10, 8, 4
@@ -193,8 +225,19 @@ def tim_bi_mat(p: str, chu: str) -> list:
     return kq
 
 
-def tim_duong_may(chu: str) -> list:
-    return [m.group(0) for m in MAU_DUONG_MAY.finditer(chu) if not DUONG_CHO_PHEP.match(m.group(0))]
+def tim_duong_may(p: str, chu: str, mau: dict | None = None) -> list:
+    """[(dạng, chuỗi)] các đường dẫn máy thật trong tệp `p`, trừ chuỗi được phép đích danh cho đúng tệp đó."""
+    kq = []
+    for ten, m in (MAU_DUONG_MAY if mau is None else mau).items():
+        for k in m.finditer(chu):
+            s = k.group(0).rstrip()
+            if not (s in DUONG_CHO_PHEP and p in (*DUONG_CHO_PHEP[s].split(), TEP_SCRIPT)):
+                kq.append((ten, s))
+    return kq
+
+
+def quet_duong_may(tep: dict) -> list:
+    return [[p, f"{ten}: {s[:120]}"] for p, b in tep.items() for ten, s in tim_duong_may(p, b.decode("utf-8", "replace"))]
 
 
 def doc_mau_ci(ref: str, o: Path = GOC_KHO) -> dict:
@@ -203,12 +246,12 @@ def doc_mau_ci(ref: str, o: Path = GOC_KHO) -> dict:
     return {dich: b[DUONG_CI + mau].replace(b"\r\n", b"\n") for dich, mau in TEP_CI.items()}
 
 
-def quet(ref: str, them_tep: dict | None = None) -> dict:
+def quet(ref: str, them_tep: dict | None = None, them_ci: dict | None = None) -> dict:
     them_tep = them_tep or {}
     tep = ds_tep(ref)
     kho = dung_kho_sach(ref, tep)
     bao = {"ref": _git("rev-parse", ref).decode().strip(), "tong_tep_kho": len(tep), "bi_mat": [], "duong_may": [], "loai": [], "trich_duoc_phep": [],
-           "giu": {}, "ci": doc_mau_ci(ref)}
+           "giu": {}, "ci": {**doc_mau_ci(ref), **(them_ci or {})}}
     xet = []
     for p in sorted(set(tep) | set(them_tep)):
         cung = next((ly for mau, ly in LOAI_CUNG if mau.search(p)), None)
@@ -240,10 +283,8 @@ def quet(ref: str, them_tep: dict | None = None) -> dict:
                     continue
         for m in tim_bi_mat(p, chu):
             bao["bi_mat"].append([p, m[:12] + "…"])   # không in cả khóa
-        bao["duong_may"] += [[p, m] for m in tim_duong_may(chu)]
         bao["giu"][p] = b
-    for p, b in bao["ci"].items():
-        bao["duong_may"] += [[p, m] for m in tim_duong_may(b.decode("utf-8", "replace"))]
+    bao["duong_may"] = quet_duong_may(bao["giu"]) + quet_duong_may(bao["ci"])
     bao["trich_duoc_phep"].sort(key=lambda x: -(x[1] + x[2]))
     return bao
 
@@ -328,7 +369,7 @@ def kiem_lai(ra: Path, bao: dict) -> list:
             loi.append(f"tệp > {TRAN_MB} MB: {p}")
         if TEN_BI_MAT.search(p) or tim_bi_mat(p, b.decode("utf-8", "replace")):
             loi.append(f"nghi bí mật: {p}")
-        if tim_duong_may(b.decode("utf-8", "replace")):
+        if tim_duong_may(p, b.decode("utf-8", "replace")):
             loi.append(f"có đường dẫn máy thật: {p}")
         if p in mong and b != mong[p]:
             loi.append(f"nội dung khác kho nguồn: {p}")
@@ -393,14 +434,14 @@ def xuat_ra(ra: Path, bao: dict, lam_moi: bool = False) -> int:
     if loi:
         print("KHÔNG ĐẠT khi kiểm lại bản xuất:", *loi, sep="\n  ")
         return 1
-    print(f"đã xuất ra {ra}; kiểm lại commit gốc: 1 commit, 0 bí mật, 0 tệp > {TRAN_MB} MB, khớp từng byte với {bao['ref'][:7]}")
+    print(f"đã xuất ra {ra}; kiểm lại commit gốc: 1 commit, 0 bí mật, 0 đường dẫn máy thật, 0 tệp > {TRAN_MB} MB, khớp từng byte với {bao['ref'][:7]}")
     return 0
 
 
 # --day (Thủy Còi quyết theo quyền anh Dũng giao, 18/12/2026, sau lần thứ hai bản công khai trượt CI): chỉ đẩy khi lớp nhanh
 # chạy trên CHÍNH bản xuất (đúng thứ CI sẽ chạy, cùng danh sách bỏ qua) xanh.
 URL_REPO = "https://github.com/DungHoang1985/ky-mon-don-giap.git"
-CHO_MAY = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local") / "thuy-coi" / "cho_may.py"
+CHO_MAY = Path(os.environ.get("LOCALAPPDATA", "").strip() or Path.home() / "AppData" / "Local") / "thuy-coi" / "cho_may.py"
 
 
 def tham_so_bo_qua(ra: Path) -> list:
@@ -413,7 +454,9 @@ def chay_lop_nhanh(ra: Path, python: str, qua_cho_may: bool = True) -> tuple:
     """Chạy lớp nhanh (pytest -m "not slow") trong <ra>/ma-nguon với danh sách bỏ qua của bản xuất. Trả (đạt, dòng tổng kết).
     Không ghi gì vào bản xuất (không .pyc, không cache) để bản xuất vẫn sạch cho --lam-moi lần sau."""
     lenh = [python, "-m", "pytest", "-m", "not slow", "-p", "no:cacheprovider", "-q", *tham_so_bo_qua(ra)]
-    if qua_cho_may and CHO_MAY.exists():
+    if qua_cho_may and not CHO_MAY.is_file():
+        print(f"CẢNH BÁO: không thấy {CHO_MAY} — lớp nhanh CHẠY NGOÀI HÀNG ĐỢI của máy, có thể tranh RAM với việc khác", flush=True)
+    elif qua_cho_may:
         lenh = [sys.executable, "-I", str(CHO_MAY), "--cho-phut", "300", "--chay", "--", *lenh]
     env = {**os.environ, "PYTHONIOENCODING": "utf-8", "OPENBLAS_NUM_THREADS": "1", "PYTHONDONTWRITEBYTECODE": "1"}
     kq = subprocess.run(lenh, cwd=ra / "ma-nguon", env=env, capture_output=True)
@@ -624,6 +667,87 @@ def thu_day() -> list:
     return ca
 
 
+def _ghep(*manh) -> str:
+    """Ghép mảnh lúc chạy (dấu ¦ thay cho gạch ngược) để mã nguồn script này không tự khớp bộ lọc đường dẫn."""
+    return "".join(manh).replace("¦", chr(92))
+
+
+# (tệp giả, dạng DUY NHẤT phải bắt được, nội dung): mỗi dạng ít nhất một ca chỉ dạng đó bắt, nên gỡ dạng nào thì đúng ca đó trượt.
+CA_DUONG_MAY = [
+    ("ma-nguon/_thu_dm_o_dia.py", "ổ đĩa", _ghep("# xem D", ":¦¦kho-rieng¦¦a.py\n")),
+    ("ma-nguon/_thu_dm_o_dia_dau_cach.py", "ổ đĩa", _ghep("P = r'G", ":¦Kho Rieng¦du an¦a.py'\n")),
+    ("ma-nguon/_thu_dm_o_dia_gach_duoi.py", "ổ đĩa", _ghep("P = r'D", ":¦_luu¦a'\n")),
+    ("ma-nguon/_thu_dm_o_dia_mot_chu.py", "ổ đĩa", _ghep("P = r'D", ":¦n¦a.py'\n")),
+    ("ma-nguon/_thu_dm_program_khac.py", "ổ đĩa", _ghep("P = r'C", ":¦Program Files¦Ung Dung Rieng¦a.exe'\n")),
+    ("ma-nguon/_thu_dm_kho_web_con.py", "ổ đĩa", _ghep("# E", ":¦¦kho-web¦¦rieng\n")),
+    ("ma-nguon/_thu_dm_chrome_sai_tep.py", "ổ đĩa", _ghep("P = r'C", ":¦Program Files¦Google¦Chrome¦Application¦chrome.exe'\n")),
+    ("ma-nguon/_thu_dm_xuong_dong.py", "ổ đĩa sau ký hiệu xuống dòng", _ghep("s = 'xem¦", "nD", ":¦¦kho-rieng'\n")),
+    ("ma-nguon/_thu_dm_o_mang.py", "ổ mạng, gạch ngược", _ghep("P = r'¦", "¦may-chu¦kho¦a.py'\n")),
+    ("ma-nguon/_thu_dm_o_mang_xuoi.py", "ổ mạng, gạch xuôi", _ghep("P = '/", "/may-chu/kho/a.py'\n")),
+    ("ma-nguon/_thu_dm_thiet_bi.py", "tiền tố thiết bị", _ghep("P = r'¦", "¦?¦UNC¦may-chu'\n")),
+    ("ma-nguon/_thu_dm_file.py", "địa chỉ file", _ghep("P = 'file", "://may-chu/kho/a.py'\n")),
+    ("cong-cu-ai/_thu_dm_wsl.sh", "ổ gắn WSL", _ghep("cd /mn", "t/c/kho-rieng\n")),
+    ("ma-nguon/_thu_dm_nguoi_dung.py", "thư mục người dùng", _ghep("P = '/Us", "ers/ten-that/a.py'\n")),
+    ("ma-nguon/_thu_dm_home.py", "thư mục người dùng", _ghep("P = '/ho", "me/ten-that/a.py'\n")),
+    ("cong-cu-ai/_thu_dm_git_bash.sh", "Git Bash", _ghep("cd /", "d/kho-rieng\n")),
+    ("ma-nguon/_thu_dm_ma_hoa.py", "ổ đĩa mã hóa", _ghep("P = 'd%", "3A/kho-rieng'\n")),
+]
+CA_KHONG_PHAI_DUONG = [("ma-nguon/_thu_dm_ok.py", _ghep("# https://vi-du.invalid/a/b  1/2/3  s = 'Gợi ý:¦n'  re = r'¦d:¦d¦d'  a/b/c.py\n"))]
+
+
+def ca_duong_sai(mau: dict | None = None) -> list:
+    """Tên các ca đường dẫn KHÔNG đạt với bộ mẫu `mau`: ca phải bắt mà dạng dự kiến không bắt / có dạng khác bắt; ca vô hại mà bị bắt."""
+    sai = [p for p, ten, chu in CA_DUONG_MAY if {t for t, _ in tim_duong_may(p, chu, mau)} != {ten}]
+    return sai + [p for p, chu in CA_KHONG_PHAI_DUONG if tim_duong_may(p, chu, mau)]
+
+
+def thu_duong_may() -> list:
+    """Ca cố ý sai cho bộ lọc đường dẫn máy và cảnh báo hàng đợi; không cần văn bản sách nên CI cũng chạy
+    (tests/test_xuat_repo_duong_may.py)."""
+    ca = [("đường dẫn máy: đủ bộ mẫu thì mọi ca đạt", ca_duong_sai() == [])]
+    for ten in MAU_DUONG_MAY:   # gỡ từng dạng: đúng các ca của dạng đó trượt, không ca nào khác
+        cua_dang = [p for p, t, _ in CA_DUONG_MAY if t == ten]
+        ca.append((f"đường dẫn máy: gỡ dạng «{ten}» thì đúng ca của nó trượt",
+                   bool(cua_dang) and ca_duong_sai({t: m for t, m in MAU_DUONG_MAY.items() if t != ten}) == cua_dang))
+    ca.append(("đường dẫn máy: chuỗi cho phép chỉ đúng tệp đã khai, thêm đuôi là bị bắt",
+               all(not tim_duong_may(t, s) and tim_duong_may("ma-nguon/khac.py", s) and tim_duong_may(t, s + "rieng")
+                   for s, ds in DUONG_CHO_PHEP.items() for t in ds.split())))
+    ban = CA_DUONG_MAY[0][2].encode()
+    tam = Path(tempfile.mkdtemp(prefix="kmdg-thu-duong-"))
+    goc_quet, goc_xuat, goc_cho, goc_argv = globals()["quet"], globals()["xuat_ra"], globals()["CHO_MAY"], sys.argv
+    try:
+        # chốt kiểm lại commit: xuất thẳng (bỏ qua chốt quét) một tệp có đường dẫn → phải báo đúng lỗi đó
+        bao = {"ref": "0" * 40, "giu": {"ma-nguon/a.py": ban}, "ci": {}, "bi_mat": [], "duong_may": [], "loai": [], "trich_duoc_phep": [],
+               "tong_tep_kho": 1}
+        ra = tam / "ra"
+        xuat(ra, bao)
+        ca.append(("kiểm lại commit bắt đường dẫn máy", kiem_lai(ra, bao) == ["có đường dẫn máy thật: ma-nguon/a.py"]))
+        # chốt từ chối ở main(): quét báo có đường dẫn → mã 1, không gọi xuất; đối chứng quét sạch → có gọi
+        da_xuat = []
+        globals()["xuat_ra"] = lambda *a, **k: da_xuat.append(a) or 0
+        sys.argv = ["xuat_repo_github.py", "--ra", str(tam / "khac")]
+        globals()["quet"] = lambda ref: {**bao, "duong_may": [["ma-nguon/a.py", "x"]]}
+        tu_choi = main() == 1 and not da_xuat
+        globals()["quet"] = lambda ref: bao
+        ca.append(("main() từ chối xuất khi có đường dẫn máy (đối chứng: sạch thì xuất)", tu_choi and main() == 0 and len(da_xuat) == 1))
+        # thiếu cho_may.py: phải cảnh báo ra màn hình; không đòi hàng đợi thì không cảnh báo
+        (ra / ".github").mkdir()
+        (ra / ".github/kiem-thu-bo-qua.txt").write_bytes(b"")
+        (ra / "ma-nguon/test_x.py").write_bytes(b"def test_ok():\n    pass\n")
+        globals()["CHO_MAY"] = tam / "khong-co.py"
+        in_ra = []
+        for qua in (True, False):
+            with contextlib.redirect_stdout(io.StringIO()) as man_hinh:
+                dat, _ = chay_lop_nhanh(ra, sys.executable, qua)
+            in_ra.append((dat, "CẢNH BÁO" in man_hinh.getvalue() and "NGOÀI HÀNG ĐỢI" in man_hinh.getvalue()))
+        ca.append(("thiếu cho_may.py thì cảnh báo ra màn hình", in_ra == [(True, True), (True, False)]))
+    finally:
+        globals().update(quet=goc_quet, xuat_ra=goc_xuat, CHO_MAY=goc_cho)
+        sys.argv = goc_argv
+        shutil.rmtree(tam, onexc=_go_chi_doc)
+    return ca
+
+
 def thu_sai(ref: str) -> int:
     """Ca cố ý sai: nhét tệp giả vào lượt quét, từng tệp phải rơi đúng chỗ."""
     tep = ds_tep(ref)
@@ -642,12 +766,8 @@ def thu_sai(ref: str) -> int:
         "ma-nguon/_thu_khong_khoa.py": b"x = 1  # api" + b"_key = \"" + gia_tri + b"'\ntok" + b"en = lay_token_tu_bien_moi_truong()\n"
                                        + b"pass" + b"word=mat_khau_nguoi_dung_nhap\n",
         "ma-nguon/_thu_cau_hinh_ok.ini": b"tok" + b"en=${GITHUB_TOKEN}\npass" + b"word=\nsec" + b"ret = ngan\n",
-        # đường dẫn máy thật (ghép mảnh như khóa giả) và các dạng gần giống không được bắt nhầm
-        "ma-nguon/_thu_duong_o.py": b"# xem D" + b":\\\\kho-rieng\\\\a.py\n",
-        "ma-nguon/_thu_duong_nguoi_dung.py": b"P = 'C" + b":/Us" + b"ers/ten-that/a.py'\n",
-        "cong-cu-ai/_thu_duong_bash.sh": b"cd /d" + b"/kho-rieng/ma-nguon\n",
-        "ma-nguon/_thu_duong_ke_ca_o_e.py": b"# E" + b":\\\\kho-web-rieng\\\\a\n",
-        "ma-nguon/_thu_duong_ok.py": (r"""# https://vi-du.invalid/a  E:\\kho-web  E:\\sao-luu  C:\Program Files\Google  s = "Gợi ý:\n"  "b:\n{x}"  r"\d:\d\d" """ + "\n").encode(),
+        **{p: chu.encode() for p, _, chu in CA_DUONG_MAY},   # đường dẫn máy thật, mỗi dạng một tệp
+        **{p: chu.encode() for p, chu in CA_KHONG_PHAI_DUONG},
         "du-lieu-kiem-thu/_thu_trich.md": doan,
         "ma-nguon/_thu_trich.py": b'DOAN = """' + doan + b'"""\n',
         "ma-nguon/toan_van.md": doan,
@@ -667,15 +787,15 @@ def thu_sai(ref: str) -> int:
         "du-lieu-kiem-thu/HKO_tiet_khi_2013_2016_x.csv": doan,
         "quy-tac/luat-luan/DB/DB-HN.json": doan + b"\napi" + b"_key = \"" + tien_to + b"B" * 40 + b"\"\n",
     }
-    bao = quet(ref, them_tep=gia)
+    ci_gia = {".github/_thu_duong.yml": CA_DUONG_MAY[0][2].encode()}
+    bao = quet(ref, them_tep=gia, them_ci=ci_gia)
     loai = dict(bao["loai"])
     canh_bao = {p for p, _ in bao["bi_mat"]}
     du_kien = {"ma-nguon/_thu_khoa.py", "ma-nguon/settings.ini", "quy-tac/luat-luan/DB/DB-HN.json", "ma-nguon/_thu_khoa_hau_to.py",
                "cong-cu-ai/_thu_khoa.sh"}
 
     duong = {p for p, _ in bao["duong_may"]}
-    duong_du_kien = {"ma-nguon/_thu_duong_o.py", "ma-nguon/_thu_duong_nguoi_dung.py", "cong-cu-ai/_thu_duong_bash.sh",
-                     "ma-nguon/_thu_duong_ke_ca_o_e.py"}
+    duong_du_kien = {p for p, _, _ in CA_DUONG_MAY} | set(ci_gia)
 
     def bi_loai(p, chu):
         return p not in bao["giu"] and chu in loai.get(p, "")
@@ -713,7 +833,8 @@ def thu_sai(ref: str) -> int:
         ("ngoại lệ không lan sang tên gần giống", bi_loai("du-lieu-kiem-thu/HKO_tiet_khi_2013_2016_x.csv", "trùng văn bản sách")),
         ("tệp ngoại lệ được giữ, được kê ra, vẫn bị quét bí mật",
          giu_va_ke("quy-tac/luat-luan/DB/DB-HN.json") and "quy-tac/luat-luan/DB/DB-HN.json" in canh_bao),
-        *thu_lam_moi_va_ci(ref, bao["ci"]),
+        *thu_duong_may(),
+        *thu_lam_moi_va_ci(ref, doc_mau_ci(ref)),
         *thu_day(),
     ]
     for ten, dat in ca:
@@ -724,7 +845,8 @@ def thu_sai(ref: str) -> int:
 
 
 def main() -> int:
-    sys.stdout.reconfigure(encoding="utf-8")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--ref", default="HEAD")
     ap.add_argument("--ra", type=Path)
@@ -754,7 +876,7 @@ def main() -> int:
     if a.day:
         return day_ban_xuat(a.ra, bao, a.sha_cu, a.python)
     if a.chi_quet or not a.ra:
-        print("chỉ quét: không có bí mật")
+        print("chỉ quét: không có bí mật, không có đường dẫn máy thật")
         return 0
     return xuat_ra(a.ra, bao, a.lam_moi)
 

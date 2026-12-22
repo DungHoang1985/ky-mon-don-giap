@@ -25,6 +25,7 @@ Mỗi trục: giá trị · can_cu (loại căn cứ) · nguon (sách + tr.pdf +
 import csv
 import io
 import itertools
+import functools
 import json
 import re
 import sys
@@ -169,7 +170,17 @@ def doc_soat(tep: Path = TEP_SOAT):
     return soat, loai
 
 
-SOAT, LOAI_PHAN_DUYET = doc_soat()
+@functools.cache
+def _soat() -> tuple:
+    """Đọc dữ liệu soát tay ở lần dùng đầu, không phải lúc import: bản xuất công khai không có tệp này mà vẫn nạp được mô-đun."""
+    return doc_soat()
+
+
+def __getattr__(ten):   # NL.SOAT, NL.LOAI_PHAN_DUYET (PEP 562)
+    if ten in ("SOAT", "LOAI_PHAN_DUYET"):
+        return _soat()[ten == "LOAI_PHAN_DUYET"]
+    raise AttributeError(f"module {__name__!r} has no attribute {ten!r}")
+
 
 # Chỗ ảnh trang khác bản chữ OCR: chữ trích theo ảnh → chữ trong bản chữ (để máy đối câu trích với van-ban-sach)
 SUA_OCR = {"若时干在外": "若时在外", "休囚": "休因", "入地盘墓": "人地盘墓", "吝涩": "各涩",
@@ -461,13 +472,13 @@ def kiem_soat(rows) -> list:
         if (r["he"], r["ma_muc"]) in muc and r["trang_thai"] != "soat_tay":
             loi.append(f"{r['ma_muc']} {r['vai']}: mục soát tay nhưng vai này chưa soát")
     co = {(r["he"], r["ma_muc"], r["vai"]) for r in rows}
-    for (he, mm), vs in SOAT.items():
+    for (he, mm), vs in _soat()[0].items():
         for v in vs:
             if (he, mm, v) not in co:
                 loi.append(f"SOAT {mm} {v}: không có vai này trong cuc_tinh_vai.csv")
     # Máy tự hạ cau_phan → chi_cau_dinh_vai khi nguồn trục 3 bắt đầu bằng nguồn trục 1: câu phán dài hơn câu định vai mà bị hạ thầm
     # (Gemini bắt 5 dòng lô DB-3, 2 dòng lô DB-4) — bắt buộc tách vế định vai ra nguồn trục 1 hoặc ghi t3cc rõ
-    for (he, mm), vs in SOAT.items():
+    for (he, mm), vs in _soat()[0].items():
         for v, s in vs.items():
             if s["t3cc"] == "cau_phan" and s["t3n"] != s["t1n"] and s["t3n"].startswith(s["t1n"]):
                 loi.append(f"SOAT {mm} {v}: nguồn trục 3 bắt đầu bằng câu định vai mà dài hơn — máy sẽ hạ thầm cau_phan; tách vế hoặc ghi t3cc rõ")
@@ -517,7 +528,7 @@ def kiem_loai_phan(rows) -> list:
     loi = []
     for r in rows:
         tag = f"{r['ma_muc']} {r['vai']}"
-        mong = LOAI_PHAN_DUYET.get((r["he"], r["ma_muc"]))
+        mong = _soat()[1].get((r["he"], r["ma_muc"]))
         if mong and r["t3_loai_phan"] != mong:
             loi.append(f"{tag}: t3_loai_phan = {r['t3_loai_phan']}, mục đã duyệt là {mong}")
         for ma in ("NL-2", "NL-8"):     # NL-8 A (anh Dũng duyệt 11/12/2026): mục lẫn hai loại xếp theo điều hỏi = thành sự
@@ -566,10 +577,10 @@ def dong():
         d.update(th_tien_hau="khong_ro", th_nguon=DN[phai]["th"])
         d.update(dc_theo_ky_hieu=_dc(phai, ky or vai), dc_nguon=DN[phai]["dc"])
         d.update(t3_ben_xet=CUC_T3[c["cuc_tinh"]], t3_can_cu="gan_sd1", t3_nguon=c["nguon"])
-        d.update(t3_loai_phan=LOAI_PHAN_DUYET.get((he, mm), "chua_xet"))
+        d.update(t3_loai_phan=_soat()[1].get((he, mm), "chua_xet"))
         d.update(ngoai_le="", trang_thai="may_dien", ghi_chu="")
         # --- soát tay
-        s = SOAT.get((he, mm), {}).get(vai)
+        s = _soat()[0].get((he, mm), {}).get(vai)
         if s:
             if s["t3"] == "phia":
                 t3 = CUC_T3[c["cuc_tinh"]]
