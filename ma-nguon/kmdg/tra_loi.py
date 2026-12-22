@@ -20,7 +20,7 @@ HUONG_NGAN = {1: "Bắc", 2: "Tây Nam", 3: "Đông", 4: "Đông Nam", 6: "Tây 
 MAU_HUONG = re.compile(r"(?<![\w])(Tây Nam|Tây Bắc|Đông Nam|Đông Bắc|Bắc|Nam|Đông|Tây)(?![\w])")
 SO_CHU = {1: "Một", 2: "Hai", 3: "Ba", 4: "Bốn", 5: "Năm", 6: "Sáu", 7: "Bảy", 8: "Tám"}
 TOI_DA_VI_SAO = 2
-CAU_GOC_HUONG = "Hướng tính từ chỗ bạn đứng tới nơi gặp"
+CAU_GOC_HUONG = "tính từ chỗ bạn xuất phát"
 
 # LL-KN-01 «chưa nên … lúc này»: việc người hỏi tự quyết làm hay hoãn. Mục không có ở đây (bệnh, thời tiết, tìm người…) thì không có câu này.
 HANH_DONG = {
@@ -40,7 +40,9 @@ TOAN_BAN = {
                   "làm lại", "nhanh nhưng dễ trắc trở, lợi bên chủ động"),
     "L4D-HC-23": ("đừng vội, vì lúc này lợi cho bên ở yên; việc tiến triển chậm", "chậm, lợi bên ở yên"),
 }
-MUC_CHAC = {"cao": "cao", "vua": "vừa", "thap": "thấp"}
+MUC_CHAC = {"cao": "cao, vì lời sách chỉ một chiều", "vua": "vừa, vì lời sách nghiêng một chiều nhưng còn điểm trái hoặc cảnh báo",
+            "vua_hai_ve": "vừa, vì chính câu sách nói cả hai mặt", "thap": "thấp, vì lời sách trái nhau",
+            "thap_phu": "thấp, vì chỉ có câu sách phụ"}
 
 
 def _thuong(s):
@@ -195,14 +197,14 @@ def loi_huong(h: Huong, nghieng: str, hd: str | None) -> dict | None:
     dau = f"nếu vẫn phải {hd or 'đi'}" if nghieng == "xau" else "nếu phải đi"
     bt = h.gy.get("ban_than")
     if h.nen:
-        phan.append(f"{dau}: hướng {_ten_huong(h.nen)} nên đi")
+        phan.append(f"{dau}: nơi đến ở hướng {_ten_huong(h.nen)} ({CAU_GOC_HUONG}) thì nên đi")
         can_cu += h.ma(h.nen)
         if tranh:
-            phan.append(f"tránh {_ten_huong(tranh)}")
+            phan.append(f"ở {_ten_huong(tranh)} thì nên tránh")
             can_cu += h.ma(tranh)
     elif h.do and len(h.do) <= 2:
         mot = len(h.do) == 1 and len(tranh) == 7
-        loi = f"{dau}, chọn hướng {_ten_huong(h.do)}" + (", hướng duy nhất không phải tránh" if mot else ", đỡ hơn các hướng khác")
+        loi = f"{dau}, nơi đến nên ở hướng {_ten_huong(h.do)} ({CAU_GOC_HUONG})" + ("" if mot else ", đỡ hơn các hướng khác")
         ma = [m for m in h.ma(h.do, False) if _nghia_ma(m)]
         if len(h.do) == 1 and ma:   # câu tốt mà hướng bị hạ bậc (LL-HG-03): nói cả hai mặt, không chỉ trích lời tốt
             loi += ("; sách có lời thuận cho hướng này nhưng ô ấy cũng có dấu hiệu xấu" if _nghia_ma(ma[0])[0] == "cat" else
@@ -217,13 +219,12 @@ def loi_huong(h: Huong, nghieng: str, hd: str | None) -> dict | None:
     elif bt:
         return None   # đã nói ở câu «chính bạn» (nen_lam_ban_than)
     elif tranh:
-        phan.append(f"chưa có hướng nào sách nói rõ là thuận; {'nếu phải đi thì ' if nghieng != 'xau' else ''}tránh "
-                    f"{_ten_huong(tranh)}")
+        phan.append(f"chưa có hướng nào sách nói rõ là thuận; {dau} thì tránh nơi đến ở hướng {_ten_huong(tranh)} ({CAU_GOC_HUONG})")
         can_cu += h.ma(tranh)
     else:
         return None
     ds_ma = list(dict.fromkeys(can_cu)) or ["LL-HG-04"]
-    return ve("nen_lam", _hoa("; ".join(phan)) + _dan(ds_ma) + f". {CAU_GOC_HUONG}", ds_ma,
+    return ve("nen_lam", _hoa("; ".join(phan)) + _dan(ds_ma), ds_ma,
               huong={"nen": h.nen, "do": h.do if not h.nen and len(h.do) <= 2 else [], "tranh": tranh})
 
 
@@ -257,9 +258,9 @@ def _cap_nguoc(d) -> list:
             continue
         *_, chung, x, y = min(ds, key=lambda e: len(e[2] or ""))
         ma = [m for e in ds for m in e[:2]]
-        ve_dau = f"về {_thuong(chung)} có hai dấu hiệu ngược nhau: " if chung else "có hai dấu hiệu ngược nhau: "
-        nguoi = "; đây là lời sách theo bàn, không phải nhận xét về người thật" if (chung or "").startswith("Người") else ""
-        ra.append(ve("trai_chieu", f"{_hoa(ve_dau)}{_thuong(x)}; và {_thuong(y)}{_dan(ma)}. Sách không nói bên nào đúng hơn{nguoi}", ma))
+        nguoi = " (lời sách theo bàn, không phải nhận xét về người thật)" if (chung or "").startswith("Người") else ""
+        ve_dau = f"về {_thuong(chung)} có hai dấu hiệu ngược nhau{nguoi}: " if chung else "có hai dấu hiệu ngược nhau: "
+        ra.append(ve("trai_chieu", f"{_hoa(ve_dau)}{_thuong(x)}; và {_thuong(y)}{_dan(ma)}. Sách không nói bên nào đúng hơn", ma))
     return ra
 
 
@@ -384,7 +385,8 @@ def ghep(d: DauVao) -> list:
     trai_huong = [p for p in (h.nen or h.do) if h.ma([p], True)] if ng == "xau" and h.gy and h.gy["che_do"] == "sach" else []
     mc = muc_chac(ng, d.bac, d.nhom, any(e for *_, e in d.cb), d.con_cho, trai_huong)
     if mc:
-        ra.append(ve("muc_chac", f"Mức chắc: {MUC_CHAC[mc]}", ["LL-MC-01"]))
+        ly = "thap_phu" if mc == "thap" and not (t and x) else "vua_hai_ve" if mc == "vua" and ng == "lan" else mc
+        ra.append(ve("muc_chac", f"Mức chắc: {MUC_CHAC[ly]}", ["LL-MC-01"]))
 
     # b, c. vì sao / hai câu ngược nhau
     if ng == "lan" and t and x:
@@ -421,10 +423,11 @@ def ghep(d: DauVao) -> list:
     ra += _ve_phuong(d)
     if d.gy and d.gy.get("ban_than") and not (di and ng == "chua_ro"):
         ma_bt = ["DT-CH-06"]
-        tr = f", nhất là hướng {_ten_huong(h.tranh)}" if h.tranh and not h.nen else ""
+        tr = (f"; xấu nhất là nơi đến ở hướng {_ten_huong(h.tranh)} ({CAU_GOC_HUONG}), nhưng đổi hướng cũng không thành thuận"
+              if h.tranh and not h.nen else "")
         ma = ma_bt + (h.ma(h.tranh) if tr else [])
         ra.append(ve("nen_lam", f"{'Hoãn được thì hoãn' if di else 'Nếu phải đi xa thì nên cẩn thận'}, vì ô của chính bạn "
-                                f"{_the_ban_than(d.gy['ban_than'])}: sách nói gặp vậy thì đi hướng nào cũng kém lợi{tr}{_dan(ma)}" + (f". {CAU_GOC_HUONG}" if tr else ""), ma,
+                                f"{_the_ban_than(d.gy['ban_than'])}: sách nói gặp vậy thì đi hướng nào cũng kém lợi{tr}{_dan(ma)}", ma,
                      **({"huong": {"nen": [], "do": [], "tranh": h.tranh}} if tr else {})))
     ch = loi_huong(h, ng, hd) if not (d.gy and d.gy.get("ban_than") and not h.nen) else None
     co = [y["ma"] for _, y, _ in d.cb if y["ma"] in TOAN_BAN]

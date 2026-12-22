@@ -53,13 +53,13 @@ def _kiem(ld, muc, tl=None, goc=None):
 def test_ca_1_xin_viec(ca):
     tl = ca["DB-GZ"]["loi_luan"]["tra_loi"]
     assert _phan(tl, "tra_loi") == ["Có khả năng được việc, nếu bạn cố gắng."]
-    assert _phan(tl, "muc_chac") == ["Mức chắc: vừa."]
+    assert _phan(tl, "muc_chac")[0].startswith("Mức chắc: vừa, vì")
     vs, = _phan(tl, "vi_sao")
     assert vs.startswith("Ô của bạn khắc (") and "cố gắng thì vẫn có được việc làm (Thần Kỳ Chi Môn tr. 213)" in vs
     tc, = _phan(tl, "trai_chieu")
-    assert "hai dấu hiệu ngược nhau: trung hậu; và tham lam, độc ác" in tc and "Sách không nói bên nào đúng hơn" in tc
+    assert "hai dấu hiệu ngược nhau (lời sách theo bàn, không phải nhận xét về người thật): trung hậu; và tham lam, độc ác" in tc and "Sách không nói bên nào đúng hơn" in tc
     nl = " ".join(_phan(tl, "nen_lam"))
-    assert "Chủ động làm trước, đừng ngồi chờ" in nl and "hướng Tây nên đi; tránh Đông và Đông Bắc" in nl
+    assert "Chủ động làm trước, đừng ngồi chờ" in nl and "ở hướng Tây (tính từ chỗ bạn xuất phát) thì nên đi; ở Đông và Đông Bắc thì nên tránh" in nl
     assert not _phan(tl, "doi_ket_luan")   # thử đủ 60 năm sinh, kết luận không đổi
 
 
@@ -70,10 +70,10 @@ def test_ca_2_nho_viec_giu_hai_chieu(ca):
     dau, = _phan(tl, "tra_loi")
     assert dau == ("Đi gặp lúc này không lợi, nên hoãn nếu được. Việc có thành hay không thì chưa kết luận được: sách có một câu thuận, "
                    "một câu nghịch.")
-    assert _phan(tl, "muc_chac") == ["Mức chắc: thấp."]
+    assert _phan(tl, "muc_chac") == ["Mức chắc: thấp, vì lời sách trái nhau."]
     assert len(_phan(tl, "cau_thuan")) == len(_phan(tl, "cau_nghich")) == 1
     assert "chưa nên đi gặp lúc này" in _phan(tl, "trai_chieu")[0]   # câu đầu thắng
-    assert any("nhất là hướng Đông Nam" in s for s in _phan(tl, "nen_lam"))
+    assert any("xấu nhất là nơi đến ở hướng Đông Nam" in s for s in _phan(tl, "nen_lam"))
     assert any("Ra mắt người quyền quý" in s for s in _phan(tl, "nen_lam"))
     assert not _phan(tl, "doi_ket_luan")
 
@@ -81,7 +81,7 @@ def test_ca_2_nho_viec_giu_hai_chieu(ca):
 def test_ca_4_vay_tien(ca):
     tl = ca["DB-DK"]["loi_luan"]["tra_loi"]
     assert _phan(tl, "tra_loi") == ["Vay lúc này nghiêng về không thành; chưa nên đi hỏi."]
-    assert _phan(tl, "muc_chac") == ["Mức chắc: vừa."]
+    assert _phan(tl, "muc_chac")[0].startswith("Mức chắc: vừa, vì")
     assert "“trống” (sách gọi vậy khi ô chưa đủ sức; không có nghĩa là hết tiền)" in _phan(tl, "vi_sao")[0]
     tc, = _phan(tl, "trai_chieu")
     assert "Đông Bắc là hướng duy nhất không phải tránh" in tc and tc.endswith("chưa nên đi hỏi lúc này.")

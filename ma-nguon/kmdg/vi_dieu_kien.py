@@ -14,7 +14,7 @@ from .loi import ChuaCoNguon
 HE = ("PB", "DB", "MP")
 # khóa → (từ, giải nghĩa, {hệ: mã nguồn}, mẫu tìm từ trong lời)
 TU_DIEN = {
-    "khac": ("khắc", "ép được, lấn được", {"PB": "L5-QU-03", "DB": "L5D-QH-01", "MP": "L5M-QH-01"}, r"\bkhắc (?=\(ép|ô |dấu )"),
+    "khac": ("khắc", "ở thế lấn hơn", {"PB": "L5-QU-03", "DB": "L5D-QH-01", "MP": "L5M-QH-01"}, r"\bkhắc (?=\(ở thế|ô |dấu )"),
     "sinh": ("sinh", "nâng đỡ, giúp cho", {"PB": "L5-QU-03", "DB": "L5D-QH-01", "MP": "L5M-QH-01"}, r"\bsinh (?=\(nâng|ô |dấu )"),
     "ngang": ("ngang nhau", "cùng loại, không bên nào ép bên nào",
               {"PB": "L5-QU-03", "DB": "L5D-QH-01", "MP": "L5M-QH-01"}, r"\bngang nhau\b"),
@@ -29,7 +29,7 @@ TU_DIEN = {
              r"\bbị tổn hại\b"),
     "cua_tot": ("cửa tốt", "một trong ba cửa Khai, Hưu, Sinh", {"PB": "L5-QU-06", "DB": "L5D-QU-11"}, r"\bcửa tốt\b"),
     "cua_xau": ("cửa xấu", "loại cửa sách xếp là xấu", {"PB": "L5-SD-05", "DB": "L5D-QU-11"}, r"\bcửa xấu\b"),
-    "ky": ("kỳ tốt", "một trong ba can Ất, Bính, Đinh", {"PB": "L5-QU-06", "DB": "L4D-QU-01"}, r"\bkỳ tốt\b"),
+    "ky": ("dấu hiệu tốt", "sách gọi là kỳ", {"PB": "L5-QU-06", "DB": "L4D-QU-01"}, r"\bdấu hiệu tốt\b"),
     "the_tot": ("thế ghép tốt", "các dấu hiệu trong ô ghép lại, sách xếp là tốt", {"PB": "L5-QU-06", "DB": "L5D-QU-11"},
                 r"\bthế ghép tốt\b"),
     "the_xau": ("thế ghép xấu", "các dấu hiệu trong ô ghép lại, sách xếp là xấu", {"PB": "L5-QU-06", "DB": "L5D-QU-11"},
@@ -41,7 +41,7 @@ TU_DIEN = {
 VIEC_TIEN = frozenset(("DB-DK", "DB-FK", "DB-TD", "DB-QT", "DB-TZ", "DB-HH", "DT-JE", "DT-FZ", "DT-TZ", "DT-DF", "DT-QC",
                        "DT-HH", "MP-QC", "MP-TZ"))
 GIAI_TRONG_TIEN = "sách gọi vậy khi ô chưa đủ sức; không có nghĩa là hết tiền"
-TU_NGUYEN = ("cua_tot", "cua_xau", "the_tot", "the_xau", "ky", "manh", "yeu")
+TU_NGUYEN = ("cua_tot", "cua_xau", "the_tot", "the_xau", "manh", "yeu")
 DAU = re.compile(r"\{([a-z_]+)\}")
 MON = {"休": "Hưu", "生": "Sinh", "伤": "Thương", "杜": "Đỗ", "景": "Cảnh", "死": "Tử", "惊": "Kinh", "开": "Khai"}
 SUY_DU = frozenset("休囚死废")
@@ -228,7 +228,7 @@ LOI_PB = {
     "sinh": SINH, "khac": KHAC, "bi_hoa": NGANG, "tuong_sinh": _tuong_sinh, "bi_khac": lambda c, d, A, B: KHAC(c, d, B, A),
     "xung": XUNG, "dong_cung": CHUNG, "khong": TRONG, "mo": VUI, "kich_hinh": HINH,
     "vuong": MANH, "cung_vuong": MANH, "suy": _suy_pb, "cung_suy": _suy_pb,
-    "dac_ky": _mot("{a} có {{ky}}"), "cat_mon": _mot("{a} có {{cua_tot}}"), "hung_mon": _mot("{a} có {{cua_xau}}"),
+    "dac_ky": _mot("{a} có một {{ky}}"), "cat_mon": _mot("{a} có {{cua_tot}}"), "hung_mon": _mot("{a} có {{cua_xau}}"),
     "cat_cach": _mot("{a} có {{the_tot}}"), "hung_cach": _mot("{a} có {{the_xau}}"),
     "ky_mon_cat_cach": _mot("{a} có đủ {{ky}}, {{cua_tot}} và {{the_tot}}"),
     "than_xep": _xep("vị thần"), "sao_xep": _xep("ngôi sao"),

@@ -69,6 +69,7 @@ def do(X, phan) -> Counter:
         so["cũ: khuyên hỏi lại giờ khác"] += bool(GIO_KHAC.search(kq))
         so["cũ: màn chính có từ chuyên môn"] += bool(TU_CHUYEN_MON.search(kq))
         so["cũ: nói vừa nhanh vừa chậm"] += "việc nhanh" in kq and "chậm" in kq
+        so["cũ: hai chiều mà không nêu hai câu ở Kết quả"] += kq.startswith("Sách có câu nói thuận và câu nói nghịch")
         so["cũ: xin hướng"] += any(c["khoa"] == "huong" for c in ll["can_nhap_them"])
         so["cũ: xin năm sinh"] += any(c["khoa"] == "nien_menh" for c in ll["can_nhap_them"])
         if "tra_loi" not in ll:
@@ -91,8 +92,8 @@ def do(X, phan) -> Counter:
         for k in ("huong", "nien_menh", "vai_ta"):
             so[f"mới: xin {k}"] += any(e.get("khoa") == k for e in tl)
         for e in tl:
-            if e["phan"] == "muc_chac":
-                so[e["loi"]] += 1
+            if e["phan"] == "muc_chac":  # đếm theo mức, bỏ phần lý do
+                so[e["loi"].split(",")[0]] += 1
             if e["phan"] in ("vi_sao", "cau_thuan", "cau_nghich"):
                 so["vế «vì» " + ("chưa phủ" if e["loi"].startswith("Sách ghi:") else "đã phủ")] += 1
                 so[f"vế «vì» {he} " + ("chưa phủ" if e["loi"].startswith("Sách ghi:") else "đã phủ")] += 1
