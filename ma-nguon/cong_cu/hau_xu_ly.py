@@ -7,8 +7,12 @@ Mỗi chỗ sửa được đếm theo quy tắc để soát lại.
 Lệnh:
     python hau_xu_ly.py            # xử lý mọi sách đã có
     python hau_xu_ly.py --sach CQ  # một sách
+
+Báo cáo BAO_CAO_CHUYEN_CHU.md gồm mọi sách, nên chỉ lượt chạy đủ mới ghi (chạy một phần thì giữ nguyên tệp đang có). Tệp đang có mà
+không do script này sinh ra (thiếu dòng dấu ở cuối, hoặc đã sửa tay sau đó) thì lượt chạy đủ dừng trước khi ghi bất cứ tệp nào.
 """
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -250,7 +254,28 @@ def xu_ly_docx(ma):
     return {"ma": ma, "so_doan": len(ds)}
 
 
+DAU_BAO_CAO = "<!-- sinh bởi hau_xu_ly.py, đừng sửa tay; băm {} -->"
+
+
+def _bam(than):
+    return hashlib.sha256(than.encode("utf-8")).hexdigest()[:16]
+
+
+def do_script_sinh(tep):
+    """Đúng khi dòng cuối là dấu của script và băm khớp phần còn lại (chưa ai sửa tay)."""
+    than, _, cuoi = tep.read_text(encoding="utf-8").rstrip("\n").rpartition("\n")
+    return cuoi == DAU_BAO_CAO.format(_bam(than + "\n"))
+
+
+def kiem_bao_cao_cu():
+    tep = RA / "BAO_CAO_CHUYEN_CHU.md"
+    if tep.exists() and not do_script_sinh(tep):
+        sys.exit(f"DỪNG, chưa ghi gì: {tep} đã có và không do hau_xu_ly.py sinh ra (hoặc đã sửa tay). "
+                 "Đổi tên hoặc cất tệp đó đi rồi chạy lại.")
+
+
 def bao_cao(kq):
+    kiem_bao_cao_cu()
     ra = ["# Báo cáo chuyển chữ sách gốc", "",
           "| Sách | Trang PDF | OCR | Lớp chữ | Tin cậy TB | Trang in đọc được | suy ra | không xác định | Số chỗ sửa tự động | Trang cần soát |",
           "|---|---|---|---|---|---|---|---|---|---|"]
@@ -267,20 +292,28 @@ def bao_cao(kq):
             chi_tiet.append("| Trang PDF | Trang in | Cờ | Tin cậy |\n|---|---|---|---|")
             for p, tp, c, t in k["co"]:
                 chi_tiet.append(f"| {p} | {tp if tp is not None else '?'} | {', '.join(c)} | {t} |")
-    (RA / "BAO_CAO_CHUYEN_CHU.md").write_text("\n".join(ra + chi_tiet) + "\n", encoding="utf-8")
+    than = "\n".join(ra + chi_tiet) + "\n"
+    (RA / "BAO_CAO_CHUYEN_CHU.md").write_text(than + DAU_BAO_CAO.format(_bam(than)) + "\n", encoding="utf-8")
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--sach", nargs="*", default=list(SACH))
-    ns = ap.parse_args()
+    ns = ap.parse_args(argv)
+    tep_bao_cao = RA / "BAO_CAO_CHUYEN_CHU.md"
+    du_bo = set(SACH) <= set(ns.sach)
+    if du_bo:
+        kiem_bao_cao_cu()
     kq = []
     for ma in ns.sach:
         k = xu_ly_docx(ma) if SACH[ma].endswith(".docx") else xu_ly(ma)
         if k:
             kq.append(k)
             print(ma, {x: y for x, y in k.items() if x != "co"}, "co:", len(k.get("co", [])))
-    bao_cao(kq)
+    if du_bo or not tep_bao_cao.exists():
+        bao_cao(kq)
+    else:
+        print(f"Chỉ chạy một phần sách: giữ nguyên {tep_bao_cao}")
 
 
 if __name__ == "__main__":
