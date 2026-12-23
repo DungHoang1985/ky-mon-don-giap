@@ -11,6 +11,7 @@ import re
 
 from .co_so import VO_KHI
 from .loi import ChuaCoNguon
+from .ten_viet import HAN
 
 HE = ("PB", "DB", "MP")
 # khóa → (từ, giải nghĩa, {hệ: mã nguồn}, mẫu tìm từ trong lời)
@@ -110,7 +111,7 @@ class TenBen:
             if ten.startswith("cửa (xét"):
                 ten = "một cửa trên bàn"
             self.da_goi.add(ten)
-            return None if re.search(r"[㐀-鿿]", ten) else ten
+            return None if HAN.search(ten) else ten
         if x.startswith("mon:") and x[4:] in MON:
             return f"cửa {MON[x[4:]]}"
         return None
@@ -381,7 +382,7 @@ def vi_minh_phap(nhan: str, chinh: str, ten, co_menh: bool):
     """Lời «vì» của câu Minh Pháp xét cung của vai với cung năm sinh; nhãn khác → None (chưa phủ)."""
     vai, _, qh = nhan.rpartition(":")
     a = ten(vai or chinh)
-    if not a or re.search(r"[㐀-鿿]", a):
+    if not a or HAN.search(a):
         return None
     if qh in ("旺相", "休囚"):
         return _o(a) + (" {manh}" if qh == "旺相" else " {yeu}")

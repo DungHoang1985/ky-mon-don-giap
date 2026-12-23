@@ -85,7 +85,7 @@ def _la_trang_thai_l3(x: dict) -> bool:
 
 
 # Khóa là mã (không dịch): mã quy tắc, khóa câu "L5M-…:nhãn".
-KHOA_MA = frozenset(("ma", "ma_quy_tac", "can_cu", "cau", "id", "ghi_chu_ky_thuat",
+KHOA_MA = frozenset(("ma", "ma_quy_tac", "cau", "id", "ghi_chu_ky_thuat",
                      "han", "khoa_tra"))  # hai trường sau: nhãn chữ gốc của khối hướng dẫn (kmdg/huong_dan.py), không dịch
 
 

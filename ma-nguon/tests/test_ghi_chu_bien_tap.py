@@ -131,6 +131,27 @@ def test_ghi_chu_bi_ghep_khac_thi_khong_cat_mo():
     assert ra == {"ghi_chu": DB.GHI_CHU_NGUOI_XEM["L5D-DL-03"], "ghi_chu_ky_thuat": "phía bạn; " + goc}
 
 
+def test_ma_can_cu_cua_loi_luan_doc_duoc(monkeypatch):
+    """Web hiện `can_cu` ở chế độ Chuyên sâu: mã phải đọc được, đổi ngược về đúng mã bảng quy tắc, hai mã khác nhau không ra cùng chữ."""
+    from kmdg import ten_viet as TV
+    from kmdg import tra_loi as TL
+    from kmdg.nguon_quy_tac import NGUON_QUY_TAC
+    ma = [m for m in NGUON_QUY_TAC if TV.co_han(m)]
+    viet = [TV.viet(m) for m in ma]
+    assert len(ma) > 600 and not any(CAM.search(v) for v in viet)
+    assert len(set(viet)) == len(ma) and not set(viet) & set(NGUON_QUY_TAC) and [TL.ma_goc(v) for v in viet] == ma
+    goi = lambda: X.lap_luan_doan_json("2026-11-10T09:30:00+07:00", "DT-XB")                       # noqa: E731
+    j = goi()
+    ll, gy = j["luan_doan"]["loi_luan"], j["luan_doan"]["goi_y_huong"]
+    assert _lo(j) == [] and "DT-XB-Âm Đỗ" in [m for e in ll["tra_loi"] for m in e["can_cu"]] and TL.kiem_tra_loi(ll, gy, "DT-XB") == []
+    # ca cố ý sai: để nguyên mã gốc như bản 30229f4 thì chữ Hán lọt ra, cả hai phép kiểm đều bắt
+    monkeypatch.setattr(TL, "viet", lambda m: m)
+    monkeypatch.setattr(TV, "KHOA_MA", TV.KHOA_MA | {"can_cu"})
+    j = goi()
+    assert any(k == "can_cu" for k, _ in _lo(j))
+    assert any("còn chữ Hán" in e for e in TL.kiem_tra_loi(j["luan_doan"]["loi_luan"], j["luan_doan"]["goi_y_huong"], "DT-XB"))
+
+
 @pytest.mark.slow
 def test_moi_muc_ca_ba_co_che_tren_ban_that_sach():
     """Câu Minh Pháp và lý do / cảnh báo do máy ghép: chạy mọi mục của ba cơ chế trên bàn thật."""

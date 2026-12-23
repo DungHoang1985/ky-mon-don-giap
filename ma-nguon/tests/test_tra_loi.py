@@ -72,8 +72,8 @@ def test_ca_2_nho_viec_giu_hai_chieu(ca):
     tl = ca["DT-GY"]["loi_luan"]["tra_loi"]
     assert ca["DT-GY"]["loi_luan"]["nghieng"] == "lan"
     dau, = _phan(tl, "tra_loi")
-    assert dau == ("Đi gặp lúc này không lợi, nên hoãn nếu được. Việc có thành hay không thì chưa kết luận được: sách có một câu thuận, "
-                   "một câu nghịch.")
+    assert dau == ("Đi gặp lúc này không lợi, nên hoãn nếu được. Còn người ta có giúp hay không thì sách chưa kết luận được: có một câu "
+                   "thuận, một câu nghịch.")
     assert _phan(tl, "muc_chac") == ["Lời sách rõ ở mức thấp, vì lời sách trái nhau."]
     assert len(_phan(tl, "cau_thuan")) == len(_phan(tl, "cau_nghich")) == 1
     assert "chưa nên đi gặp lúc này" in _phan(tl, "trai_chieu")[0]   # câu đầu thắng
@@ -269,7 +269,10 @@ def test_nhin_ngay_ba_ca_mau(ca):
     tc, = _nn(ca["DB-GZ"], "trai_chieu")
     assert "không phải nhận xét về người thật" in tc and "độc ác" not in tc          # hai lời để ở phần bấm mở
     assert "độc ác" in " ".join(_phan(ca["DB-GZ"]["loi_luan"]["tra_loi"], "trai_chieu"))
-    assert _nn(ca["DT-GY"], "ket_qua")[0] == "Đi gặp lúc này không lợi. Việc có thành hay không thì chưa kết luận được."
+    assert _nn(ca["DT-GY"], "ket_qua")[0] == ("Đi gặp lúc này không lợi, nên hoãn nếu được. Còn người ta có giúp hay không thì sách chưa "
+                                              "kết luận được.")
+    assert _nn(ca["DT-GY"], "nen_lam")[0].startswith("Đi hướng nào cũng kém lợi; kém nhất")          # câu đầu đã khuyên hoãn thì không lặp
+    assert "hoãn" not in " ".join(_nn(ca["DT-GY"], "nen_lam") + _phan(ca["DT-GY"]["loi_luan"]["tra_loi"], "nen_lam")).lower()
     assert _nn(ca["DB-DK"], "ket_qua")[0] == "Vay lúc này nghiêng về không thành; chưa nên đi hỏi."
     for ld in ca.values():
         assert TL.kiem_nhin_ngay(ld["loi_luan"], ld["goi_y_huong"]) == [] and TL.so_chu(ld["loi_luan"]["nhin_ngay"]) <= 110

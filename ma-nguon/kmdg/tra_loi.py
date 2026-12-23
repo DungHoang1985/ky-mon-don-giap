@@ -9,13 +9,16 @@ xếp hướng. Khóa cũ (`ket_qua`, `vi_sao`…) giữ nguyên cho web cũ.
 Khối này là phần bấm mở «Vì sao, theo sách nào». Phần nhìn thấy ngay là khối thứ hai `nhin_ngay` (Thủy Còi quyết 23/12/2026 sau ba lượt đọc
 thử): [{phan: ket_qua | nen_lam | trai_chieu | doi_ket_luan, loi, can_cu, trang}], mỗi dòng rút từ đúng một vế ở trên, cùng mã, bằng lời
 thường: không chữ chuyên môn (`CHUYEN_MON`), không trang sách, tối đa `TOI_DA_CHU` chữ. Không thêm ý ngoài vế gốc.
+`can_cu` là mã đọc được (DT-XB-阴杜 → DT-XB-Âm Đỗ), vì web hiện danh sách này ở chế độ Chuyên sâu; đổi về mã bảng quy tắc bằng `ma_goc`.
 Vế có hướng kèm khóa `huong` = {nen, do, tranh: [cung]} để đối chiếu bảng hướng.
 
 Mọi lời ghép bằng hàm từ mã câu, điều kiện của câu (`vi_dieu_kien`) và bảng hướng. Trang trong lời lấy từ khối nguồn của mã.
 """
 import re
+from functools import lru_cache
 
 from .nhan_cau_bang import CHUA_CHAC
+from .ten_viet import HAN, co_han, viet
 from .vi_dieu_kien import TU_DIEN_MAU, giai_nghia, kiem_giai_nghia  # noqa: F401
 
 PHAN = ("tra_loi", "muc_chac", "vi_sao", "cau_thuan", "cau_nghich", "trai_chieu", "nen_lam", "doi_ket_luan", "chi_tiet")
@@ -35,6 +38,8 @@ HANH_DONG = {
     "MP-JY": "chốt giao dịch", "DB-TZ": "bỏ tiền đầu tư", "DB-HH": "góp vốn", "DT-HH": "góp vốn", "DB-KD": "mở cửa hàng",
     "DT-KD": "mở cửa hàng", "DB-FC": "chốt mua bán nhà đất", "DT-MF": "chốt mua nhà đất", "DB-TY": "đổi việc", "DT-TY": "xin thôi việc",
 }
+# Ý còn treo khi đi lúc này không lợi mà sách trái nhau; mục khác: «việc có thành».
+CON_TREO = {"DT-GY": "người ta có giúp", "DT-DF": "người ta có giúp"}
 # Câu trả lời gọn theo MÃ câu sách (không theo ca), khi nghĩa ở bảng nhãn đọc rời thì cụt; mã khác dùng công thức chung.
 LOI_GON = {"L5D-GZ-03": "Có khả năng được việc, nếu bạn cố gắng", "L5D-DK-03": "Vay lúc này nghiêng về không thành"}
 # Câu «cả bàn» → (lời khuyên khi việc không bị khuyên hoãn, lời nói nhanh / chậm)
@@ -109,9 +114,21 @@ def _nhe(s):
 
 # ---------------------------------------------------------------- trang
 
+@lru_cache(maxsize=1)
+def _bang_ma_goc() -> dict:
+    from .nguon_quy_tac import NGUON_QUY_TAC
+    return {viet(m): m for m in NGUON_QUY_TAC if co_han(m)}
+
+
+def ma_goc(ma: str) -> str:
+    """Mã đọc được trong `can_cu` → mã của bảng quy tắc (bảng một-một, test_ghi_chu_bien_tap khóa)."""
+    return _bang_ma_goc().get(ma, ma)
+
+
 def trang_cua(ma: str) -> str | None:
     """«Tên sách tr. N» của một mã quy tắc; mẫu LL-… và mã không có trang → None."""
     from .loi_luan import MAU, _nguon, _trang_sach
+    ma = ma_goc(ma)
     if ma in MAU:
         return None
     return _trang_sach(_nguon(ma)).removeprefix(" — theo ") or None
@@ -434,7 +451,7 @@ def ghep(d: DauVao) -> tuple:
     doi = o_nhap_doi_ket_luan(v, d.ta, d.vai_ta, ng, d.huong_chon, bool(d.gy and d.gy["che_do"] == "sach"))
     di, ma_di = _tra_loi_co_huong(d, hd)
     phu = " (chỉ theo câu sách phụ)" if d.bac == "phu" else ""
-    ra, tom, cap = [], "", _cap_nguoc(d)
+    ra, tom, cap, da_noi_hoan = [], "", _cap_nguoc(d), False
 
     # a. trả lời thẳng
     if ng == "chua_ro":
@@ -444,10 +461,12 @@ def ghep(d: DauVao) -> tuple:
                          ngay=ngay("nen_lam", f"{_hoa(di)}; hoãn được thì hoãn")))
     elif ng == "lan" and t and x:
         dem = f"sách có {SO_CHU.get(len(t), str(len(t))).lower()} câu thuận, {SO_CHU.get(len(x), str(len(x))).lower()} câu nghịch{phu}"
-        dau = f"{_hoa(di)}, nên hoãn nếu được. Việc có thành hay không thì" if di else "Việc bạn hỏi thì lúc này"
-        ra.append(ve("tra_loi", f"{dau} chưa kết luận được: {dem}", ma_di + (["LL-KN-01"] if di else []) + ["LL-NG-01"],
-                     ngay=ngay("ket_qua", f"{_hoa(di)}. Việc có thành hay không thì chưa kết luận được" if di else
-                               "Việc bạn hỏi thì lúc này chưa kết luận được")))
+        # hai ý nối rõ trong câu đầu (đọc thử 23/12/2026: người đọc tưởng chưa kết luận được thì vẫn đi được)
+        dau = (f"{_hoa(di)}, nên hoãn nếu được. Còn {CON_TREO.get(muc, 'việc có thành')} hay không thì sách chưa kết luận được" if di else
+               "Việc bạn hỏi thì lúc này chưa kết luận được")
+        da_noi_hoan = bool(di)
+        ra.append(ve("tra_loi", f"{dau}: {dem.removeprefix('sách ') if di else dem}", ma_di + (["LL-KN-01"] if di else []) + ["LL-NG-01"],
+                     ngay=ngay("ket_qua", dau)))
         tom = f"chưa nên {hd or 'đi'} lúc này" if di else ""
     else:
         ds = t if ng == "tot" else x if ng == "xau" else hh
@@ -527,9 +546,10 @@ def ghep(d: DauVao) -> tuple:
         tr = (f"; xấu nhất là nơi đến ở hướng {_ten_huong(h.tranh)} ({CAU_GOC_HUONG}), nhưng đổi hướng cũng không thành thuận"
               if h.tranh and not h.nen else "")
         ma = ma_bt + (h.ma(h.tranh) if tr else [])
-        ra.append(ve("nen_lam", f"{'Hoãn được thì hoãn' if di else 'Nếu phải đi xa thì nên cẩn thận'}, vì ô của chính bạn "
+        mo_bt = "Ô" if da_noi_hoan else f"{'Hoãn được thì hoãn' if di else 'Nếu phải đi xa thì nên cẩn thận'}, vì ô"   # câu đầu đã khuyên hoãn thì không lặp
+        ra.append(ve("nen_lam", f"{mo_bt} của chính bạn "
                                 f"{_the_ban_than(d.gy['ban_than'])}: sách nói gặp vậy thì đi hướng nào cũng kém lợi{tr}{_dan(ma)}", ma,
-                     ngay=ngay("nen_lam", ("Hoãn được thì hoãn. Đi" if di else "Nếu phải đi xa thì nên cẩn thận: đi") +
+                     ngay=ngay("nen_lam", ("Đi" if da_noi_hoan else "Hoãn được thì hoãn. Đi" if di else "Nếu phải đi xa thì nên cẩn thận: đi") +
                                " hướng nào cũng kém lợi" + (tr.replace("xấu nhất là", "kém nhất là") if len(h.tranh) <= 2 else
                                                             ", đổi hướng cũng không thành thuận")),
                      **({"huong": {"nen": [], "do": [], "tranh": h.tranh}} if tr else {})))
@@ -574,6 +594,8 @@ def ghep(d: DauVao) -> tuple:
         e["loi"] = s
         e["can_cu"] += [x for x in m if x not in e["can_cu"]]
         e["trang"] = trang_ds(e["can_cu"])
+    for e in ra:
+        e["can_cu"] = [viet(m) for m in e["can_cu"]]
     return ra, _nhin_ngay(ra)
 
 
@@ -603,7 +625,7 @@ def _the_ban_than(bt: str) -> str:
 # ---------------------------------------------------------------- kiểm (test và quét dùng chung)
 
 TRANG_TRONG_LOI = re.compile(r"(?:tr\. |trang )(\d+(?:–\d+)?(?:, \d+(?:–\d+)?)*)")
-CAM = re.compile(r"giờ khác|chắc chắn|[㐀-鿿]|\{[a-z_]+\}")
+CAM = re.compile(r"giờ khác|chắc chắn|\{[a-z_]+\}|" + HAN.pattern)
 
 
 def _so_trang(s: str) -> list:
@@ -628,8 +650,8 @@ def kiem_tra_loi(ll: dict, gy: dict | None, muc: str, goc: list | None = None) -
         if not cc:
             loi.append(f"vế không có mã căn cứ: {s[:70]}")
             continue
-        if la := [m for m in cc if m not in MAU and m not in NGUON_QUY_TAC]:
-            loi.append(f"mã không có trong bảng quy tắc: {la}")
+        if la := [m for m in cc if m not in MAU and ma_goc(m) not in NGUON_QUY_TAC or co_han(m)]:
+            loi.append(f"mã không có trong bảng quy tắc, hoặc còn chữ Hán: {la}")
         if e.get("trang") != trang_ds(cc):
             loi.append(f"trang không khớp mã {cc}: {e.get('trang')}")
         co = {n for t in trang_ds(cc) for n in _so_trang(t)}
@@ -650,7 +672,7 @@ def kiem_tra_loi(ll: dict, gy: dict | None, muc: str, goc: list | None = None) -
     return loi + kiem_giai_nghia([e.get("loi", "") for e in tl], muc) + kiem_nhin_ngay(ll, gy)
 
 
-THEM_Y = re.compile(r"làm lý do đi|không cho mốc|giờ khác|chắc chắn|[㐀-鿿]|\{[a-z_]+\}", re.I)   # hai câu đầu: Thủy Còi bác vì là ý thêm
+THEM_Y = re.compile(r"làm lý do đi|không cho mốc|giờ khác|chắc chắn|\{[a-z_]+\}|" + HAN.pattern, re.I)   # hai câu đầu: Thủy Còi bác vì là ý thêm
 
 
 def kiem_nhin_ngay(ll: dict, gy: dict | None, goc: list | None = None) -> list:
