@@ -467,11 +467,12 @@ def _vi_pb(m, nc, vai: dict):
 
 def _thu_pb(m, ld, nc, vai: dict) -> dict:
     """{ô nhập: hàm sinh danh sách câu áp theo từng giá trị} cho các câu đang chờ (hướng; năm sinh / ngày sinh). Chỉ xét lại các câu
-    ấy, không chạy lại cả bàn. Năm sinh và ngày sinh thử cùng một can chi (60 giá trị)."""
+    ấy, không chạy lại cả bàn. Năm sinh và ngày sinh là hai ô khác nhau trên giao diện: thử riêng từng ô (60 giá trị); "ca_hai" thử
+    cặp giá trị cho câu cần cả hai — vị trí chỉ phụ thuộc can sau khi đổi Giáp, nên mỗi can một đại diện là đủ."""
     from dataclasses import replace
     from .co_so import LUC_THAP
     from .l5_dung_than import cau_thua, xet_cau
-    from .l5_yeu_to import NguoiHoi
+    from .l5_yeu_to import NguoiHoi, doi_giap
     cau = {c.ma: c for c in m.cau}
     cho = {k: [cau[c.ma] for c, ly in ld.chua_xet if _loai_chua_xet(ly) == k and c.ma in cau] for k in ("huong", "nien_menh")}
 
@@ -484,11 +485,17 @@ def _thu_pb(m, ld, nc, vai: dict) -> dict:
     if cho["huong"]:
         ra["huong"] = lambda: sinh("huong", (replace(nc, huong=p, canh_bao=[]) for p in sorted(PHUONG)))
     if cho["nien_menh"]:
-        def ds():
-            for cc in LUC_THAP:
-                cu = nc.nguoi
-                yield replace(nc, canh_bao=[], nguoi=NguoiHoi(cu and cu.nam_sinh or cc, cu and cu.ngay_sinh or cc))
-        ra["nien_menh"] = lambda: sinh("nien_menh", ds())
+        nam, ngay = (nc.nguoi.nam_sinh, nc.nguoi.ngay_sinh) if nc.nguoi else (None, None)
+
+        def nguoi(cap):
+            return (replace(nc, canh_bao=[], nguoi=NguoiHoi(x, y)) for x, y in cap)
+        if not nam:
+            ra["nien_menh"] = lambda: sinh("nien_menh", nguoi((x, ngay) for x in LUC_THAP))
+        if not ngay:
+            ra["ngay_sinh"] = lambda: sinh("nien_menh", nguoi((nam, x) for x in LUC_THAP))
+        if not nam and not ngay:
+            dai_dien = list({doi_giap(x[0], x, nc.tham_so): x for x in LUC_THAP}.values())
+            ra["ca_hai"] = lambda: sinh("nien_menh", nguoi((x, y) for x in dai_dien for y in dai_dien))
     return ra
 
 

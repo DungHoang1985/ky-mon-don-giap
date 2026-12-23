@@ -117,14 +117,15 @@ def mau(X, so_mau) -> str:
     from kmdg.tra_loi import NHAN_NGAY
     rd, ca = random.Random(HAT + 1), cac_ca(X)
     dong = [f"# {so_mau} mẫu lời luận trước, sau", "",
-            f"Chọn ngẫu nhiên có hạt giống {HAT + 1}, chia đều ba cách lập bàn, mỗi mục tối đa hai ca. «Trước» là `ket_qua` (bỏ câu hỏi lại "
+            f"Chọn ngẫu nhiên có hạt giống {HAT + 1}, chia đều ba cách lập bàn (cách ít mục thì hai cách kia lấy bù), mỗi mục tối đa hai ca. «Trước» là `ket_qua` (bỏ câu hỏi lại "
             "giờ khác theo anh Dũng 23/12/2026), «Sau» là `tra_loi`. Kết luận (nghiêng) hai bên là một.", ""]
     stt = 0
-    for he in ("phi_ban", "chuyen_ban", "minh_phap"):
+    for con, he in ((3, "minh_phap"), (2, "chuyen_ban"), (1, "phi_ban")):   # hệ ít mục xếp trước; thiếu thì hệ sau lấy bù cho đủ so_mau
+        chi_tieu = (so_mau - stt) // con
         ds, dem, chon = [c for c in ca if c[0] == he], Counter(), []
         rd.shuffle(ds)
         for c in ds:
-            if dem[c[1]] < 2 and len(chon) < so_mau // 3:
+            if dem[c[1]] < 2 and len(chon) < chi_tieu:
                 dem[c[1]] += 1
                 chon.append(c)
         ten = {m["ma"]: m["ten_viet"] for m in X.muc_json() + X.muc_chuyen_ban_json() + X.muc_minh_phap_json()}

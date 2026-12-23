@@ -5,6 +5,7 @@ Máy không được thêm ý: mỗi vế có mã và trang đúng của mã, si
 hướng khớp bảng hướng, từ chuyên môn có giải nghĩa ở lần đầu, chỉ xin nhập khi có giá trị đổi được kết luận. Mỗi phép kiểm có ca cố ý sai.
 """
 import copy
+import re
 import shutil
 import subprocess
 import sys
@@ -26,7 +27,7 @@ from kmdg.nhan_cau_bang import NHAN_CAU
 CA1 = ("DB-GZ", "2027-04-18T19:15:00+07:00")
 CA2 = ("DT-GY", "2027-01-22T19:15:00+07:00")
 CA4 = ("DB-DK", "2027-02-21T09:15:00+07:00")
-GIO = ("2026-12-08T17:45:00+07:00", "2027-03-21T09:05:00+07:00", "2027-07-02T23:35:00+07:00")
+GIO = ("2026-12-08T17:45:00+07:00", "2027-03-21T09:05:00+07:00", "2027-07-02T23:35:00+07:00", "2027-02-21T09:15:00+07:00")
 
 
 def _luan(muc, t, **k):
@@ -103,17 +104,18 @@ def _quet(muc_ds, monkeypatch):
     monkeypatch.setattr(X, "them_viet", lambda x: x)   # Việt hóa JSON không đụng loi_luan, chiếm phần lớn thời gian
     goc_ghep, du = TL.ghep, []
     monkeypatch.setattr(TL, "ghep", lambda d: du.append(d) or goc_ghep(d))
-    loi = []
+    loi, so = [], []
     for muc in muc_ds:
         for t in GIO:
             ld = _luan(muc, t)
             loi += [f"{muc} {t}: {e}" for e in _kiem(ld, muc)]
+            so.append((TL.so_chu(ld["loi_luan"]["nhin_ngay"]), muc, t))
             d = du[-1]
             if TL.chia_nhom(d.v.ap, d.ta)[2] != ld["loi_luan"]["nghieng"]:
                 loi.append(f"{muc} {t}: nghiêng tính lại khác lõi")
-    dai = [e for e in loi if "quá 110" in e]            # ngoài bộ 2.928 lượt: ca quá dài phải là ca đã biết, không được thêm
-    assert {e.split()[0] for e in dai} <= {"DT-VS", "DB-XS"} and len(dai) <= 2, dai
-    loi = [e for e in loi if e not in dai]
+    # trần 110 chữ là mục tiêu, đủ cảnh báo đi trước (Thủy Còi quyết 23/12/2026): lượt dài không phải lỗi, nhưng phải hiếm và có giới hạn
+    dai = [x for x in so if x[0] > TL.TOI_DA_CHU]
+    assert len(dai) <= 0.1 * len(so) + 3 and max(so)[0] <= 175, dai
     assert not loi, loi[:10]
 
 
@@ -276,13 +278,12 @@ def test_nhin_ngay_ba_ca_mau(ca):
     assert "hoãn" not in " ".join(_nn(ca["DT-GY"], "nen_lam") + _phan(ca["DT-GY"]["loi_luan"]["tra_loi"], "nen_lam")).lower()
     assert _nn(ca["DB-DK"], "ket_qua")[0] == "Vay lúc này nghiêng về không thành; chưa nên đi hỏi."
     for ld in ca.values():
-        assert TL.kiem_nhin_ngay(ld["loi_luan"], ld["goi_y_huong"]) == [] and TL.so_chu(ld["loi_luan"]["nhin_ngay"]) <= 110
+        assert TL.kiem_nhin_ngay(ld["loi_luan"], ld["goi_y_huong"]) == [] and TL.so_chu(ld["loi_luan"]["nhin_ngay"]) <= 125
 
 
 NN_SAI = {
     "chu_chuyen_mon": ("DB-DK", lambda n: _sua(n, "ket_qua", loi=lambda s: s + " Ô của bên cho vay đang “trống”."), "chữ chuyên môn"),
     "co_trang": ("DB-DK", lambda n: _sua(n, "ket_qua", loi=lambda s: s + " (Thần Kỳ Chi Môn tr. 234)"), "chữ chuyên môn"),
-    "qua_dai": ("DB-DK", lambda n: _sua(n, "ket_qua", loi=lambda s: s + " thêm" * 60), "quá 110"),
     "ma_ngoai_ve": ("DB-DK", lambda n: _sua(n, "ket_qua", can_cu=["L5D-DK-01"]), "mã không của vế nào"),
     "giau_trai_chieu": ("DB-GZ", lambda n: [e for e in n if e["phan"] != "trai_chieu"], "giấu điều trái chiều"),
     "bo_do_ro": ("DB-GZ", lambda n: [e for e in n if "Sách nói" not in e["loi"]], "rõ ở mức nào"),
@@ -300,23 +301,24 @@ def test_nhin_ngay_ca_co_y_sai(ca, ten):
 
 
 def test_nghia_thuong_khong_con_chu_chuyen_mon():
-    """Mọi nghĩa câu dùng được ở phần nhìn thấy ngay (trừ mục quân sự, vận nước) đều sạch sau khi đổi. Ca cố ý sai: chưa đổi thì còn."""
+    """Mọi nghĩa câu dùng được ở phần nhìn thấy ngay đều sạch sau khi đổi. Ca cố ý sai: chưa đổi thì còn."""
     def con(f):
-        return [k for k, v in NHAN_CAU.items() if not k.startswith(("DT-V", "DT-YQ", "L5M-DT-45")) and TL.CHUYEN_MON.search(f(k, v[3]))]
+        return [k for k, v in NHAN_CAU.items() if TL.CHUYEN_MON.search(f(k, v[3]))]
     assert con(lambda k, s: TL._thg(TL.NGHIA_THUONG.get(k, s))) == []
     assert "DT-ZR-05" in con(lambda k, s: s) and "DT-GY-01" in con(lambda k, s: s)
     assert set(TL.NGHIA_THUONG) <= set(NHAN_CAU)
 
 
-def test_trai_chieu_theo_huong_khong_tron_loi_cua_huong_khac():
+@pytest.mark.parametrize("t", ["2027-04-17T16:15", "2027-06-18T19:15", "2027-02-05T07:15"])
+def test_trai_chieu_theo_huong_khong_tron_loi_cua_huong_khac(t):
     """DB-DK 20/03/2027 08:15 từng gán câu của hướng này cho hướng kia: mỗi hướng phải đứng cạnh đúng câu của nó."""
-    ld = _luan("DB-DK", "2027-04-17T16:15:00+07:00")
+    ld = _luan("DB-DK", t + ":00+07:00")
     tc = next(e for e in ld["loi_luan"]["tra_loi"] if e["phan"] == "trai_chieu" and "huong" in e)
     for h in ld["goi_y_huong"]["huong"]:
         if h["cung"] in tc["huong"]["nen"] + tc["huong"]["do"]:
             nghia = [NHAN_CAU[y["ma"]][3].lower() for y in h["ly_do"] if y["ma"].startswith("L5D-DK")]
-            doan = next(x for x in tc["loi"].lower().split("đi: ", 1)[1].split("; ") if TL.HUONG_NGAN[h["cung"]].lower() in x.split(":")[0].replace(" và ", ", ").split(", "))
-            assert nghia and nghia[0] in doan, (h["cung"], nghia, doan)
+            doan = re.findall(rf"Hướng {TL.HUONG_NGAN[h['cung']]}: ([^.]*)", tc["loi"])
+            assert nghia and len(doan) == 1 and re.findall("«(.*?)»", doan[0].lower()) == [TL._nhe(x) for x in nghia], (h["cung"], nghia, doan)
 
 
 # ---------------------------------------------------------------- Duet soát PR 4 (23/12/2026): lời không được nói ngược
@@ -335,11 +337,15 @@ CHU_CO_DINH = {
         "DT-VS-乙符使-惊开": "Gặp thế lấn át thì sức giảm nửa, nhưng quân chủ vẫn không họa"},
     "LOI_GON": {"L5D-GZ-03": "Có khả năng được việc, nếu bạn cố gắng", "L5D-DK-03": "Vay lúc này nghiêng về không thành"},
     "MUC_NGAY": {"cao": "Sách nói rõ, chỉ một chiều", "vua": "Sách nói khá rõ, còn điểm cần lưu ý",
-                 "vua_cho": "Sách nói khá rõ, còn câu sách máy chưa xét được", "vua_hai_ve": "Sách nói khá rõ, nhưng nói cả hai mặt",
+                 "vua_cho": "Sách nói khá rõ, nhưng kết luận mới là tạm", "vua_hai_ve": "Sách nói khá rõ, nhưng nói cả hai mặt",
+                 "vua_nhap": "Sách nói khá rõ, còn câu sách phụ thuộc điều bạn chưa cho biết",
+                 "thap_hai_phu": "Sách nói chưa rõ, vì chỉ có lời phụ và hai lời ấy trái nhau",
                  "thap": "Sách nói chưa rõ, vì hai lời trái nhau", "thap_phu": "Sách nói chưa rõ, vì chỉ có lời phụ"},
     "MUC_CHAC": {"cao": "Sách nói rõ, vì mọi câu cùng một chiều", "vua": "Sách nói khá rõ, nghiêng một chiều nhưng còn điểm trái hoặc cảnh báo",
                  "vua_cho": "Sách nói khá rõ, một chiều nhưng còn câu sách máy chưa xét được",
                  "vua_hai_ve": "Sách nói khá rõ, nhưng chính câu sách nói cả hai mặt",
+                 "vua_nhap": "Sách nói khá rõ, một chiều nhưng còn câu sách phụ thuộc điều bạn chưa cho biết",
+                 "thap_hai_phu": "Sách nói chưa rõ, vì chỉ có câu sách phụ và các câu ấy trái nhau",
                  "thap": "Sách nói chưa rõ, vì lời sách trái nhau", "thap_phu": "Sách nói chưa rõ, vì chỉ có câu sách phụ"},
     "TOAN_BAN": {
         "L4D-HC-24": ("chủ động làm trước, đừng ngồi chờ, vì lúc này lợi cho bên chủ động; việc nhanh nhưng dễ trắc trở, phải làm đi làm lại",
@@ -478,14 +484,17 @@ def test_vang_nhieu_ve_tach_tung_kha_nang():
 
 
 CA_DUET = [
-    ("DT-SL", "2027-04-29T05:37", {}, "nen_lam", "Hoãn được thì hoãn. Đi đâu cũng kém lợi; nếu buộc phải đi thì hướng Nam (tính từ chỗ bạn xuất phát) là hướng "
+    ("DT-SL", "2027-04-29T05:37", {}, "ket_qua", "Sách nói việc này nghiêng về thuận: đi đường bộ thuận lợi, tốt; nhưng riêng bạn lúc này thì nên "
+     "hoãn nếu được."),
+    ("DT-SL", "2027-04-29T05:37", {}, "nen_lam", "Đi đâu cũng kém lợi; nếu buộc phải đi thì hướng Nam (tính từ chỗ bạn xuất phát) là hướng "
      "sách xếp thuận; sáu hướng khác nên tránh, xem bảng hướng."),
-    ("DT-FY", "2027-01-17T17:15", {}, "nen_lam", "Nếu phải đi, hướng Đông Nam (tính từ chỗ bạn xuất phát) đỡ hơn các hướng khác, nhưng sách vẫn nói đi hướng này "
-     "bất lợi; tránh Tây Bắc và Tây."),
+    ("DT-FY", "2027-01-17T17:15", {}, "nen_lam", "Nếu phải đi, hướng Đông Nam (tính từ chỗ bạn xuất phát) đỡ hơn các hướng khác; sách có lời thuận cho việc này "
+     "nhưng nói đi hướng này bất lợi; tránh Tây Bắc và Tây."),
     ("DT-FY", "2027-01-17T17:15", {}, "ket_qua", "Chưa trả lời được vì sách cần biết hướng bạn định đi (hoặc hướng của người, việc cần tìm)."),
     ("DB-CX", "2027-03-21T01:18", {}, "nen_lam", "Nếu phải đi, hướng Đông (tính từ chỗ bạn xuất phát) đỡ hơn các hướng sách nói là kém, dù sách có cả lời thuận lẫn "
      "điều xấu; tránh Tây Bắc và Đông Bắc; năm hướng sách không nói tới."),
-    ("DT-NC", "2027-10-19T14:02", {}, "ket_qua", "Sách nói khá rõ, còn câu sách máy chưa xét được (đây không phải tỷ lệ việc xảy ra)."),
+    ("DT-NC", "2027-10-19T14:02", {}, "ket_qua", "Sách nói khá rõ, nhưng kết luận mới là tạm (đây không phải tỷ lệ việc xảy ra)."),
+    ("DT-NC", "2027-10-19T14:02", {}, "ket_qua", "Kết luận này mới là tạm: còn 1 điều sách nêu mà máy chưa xét được."),
     ("DB-FK", "2027-11-11T23:14", {}, "ket_qua", "Lời chung cho lúc này: bên chủ động lợi hơn; việc nhanh nhưng dễ phải làm lại."),
     ("DB-MM", "2026-06-04T13:55", {}, "ket_qua", "Lời chung cho lúc này: bên chủ động lợi hơn; việc nhanh nhưng dễ phải làm lại."),
     ("DB-MM", "2026-06-04T13:55", {}, "trai_chieu", "Lời thuận: bán hàng có lãi. Lời nghịch: hàng không bán được. Sách không nói lời nào đúng hơn."),
@@ -514,7 +523,7 @@ def test_chua_ket_luan_hoac_hai_chieu_thi_khong_ra_lenh():
 def test_cap_cau_nguoc_nhau_khong_lot_chu_chuyen_mon():
     """DT-VC 24/07/2026 03:41: cặp câu đọc nguyên từng đưa chữ «khắc» lên phần nhìn ngay (quét ngẫu nhiên có nhập phía, 23/12/2026)."""
     ld = _luan("DT-VC", "2026-07-24T03:41:00+07:00", vai_ta="主")
-    assert [e for e in _kiem(ld, "DT-VC") if "quá 110" not in e] == [] and "giảm giá trị" in " ".join(_nn(ld, "trai_chieu"))
+    assert _kiem(ld, "DT-VC") == [] and "giảm giá trị" in " ".join(_nn(ld, "trai_chieu"))
 
 
 def test_loi_theo_huong_cung_bo_chu_nhan():
@@ -524,3 +533,43 @@ def test_loi_theo_huong_cung_bo_chu_nhan():
 def test_vi_noi_dung_phan_dang_nam_yen_hoac_dao():
     tl = _tl("DB-XS", "2027-11-14T13:10:00+07:00")
     assert any("của một phần bàn sang phía đối diện" in s for s in _phan(tl, "cau_thuan")) and not any("Cả bàn sang" in e["loi"] for e in tl)
+
+
+# ---------------------------------------------------------------- Gemini soát 4b38bce (23/12/2026)
+
+def test_thuan_viec_ma_rieng_ban_nen_hoan_thi_tach_hai_y():
+    """NẶNG 1: kết luận thuận không mang «chưa nên … lúc này» của kết luận xấu, độ rõ không nói «một chiều»."""
+    for muc, t in (("DT-SL", "2027-01-05T07:15"), ("DT-JE", "2027-03-21T09:05"), ("DT-SL", "2027-04-29T05:37")):
+        ld = _luan(muc, t + ":00+07:00")
+        dau, ro = _nn(ld, "ket_qua")[:2]
+        assert ld["loi_luan"]["nghieng"] == "tot" and dau.startswith("Sách nói việc này nghiêng về thuận: ")
+        assert dau.endswith("; nhưng riêng bạn lúc này thì nên hoãn nếu được.") and "chưa nên" not in dau
+        assert ro.startswith("Sách nói khá rõ") and "một chiều" not in " ".join(e["loi"] for e in ld["loi_luan"]["nhin_ngay"])
+
+
+def test_huong_co_cau_xau_cua_viec_khong_duoc_khuyen():
+    """NẶNG 2: DB-DK 18/06/2027 có Đông Bắc mang hai câu xấu của chính việc vay."""
+    ld = _luan("DB-DK", "2027-06-18T19:15:00+07:00")
+    nl, = _nn(ld, "nen_lam")
+    assert "nên ở hướng" not in nl and "hướng Đông Bắc: sách có cả lời thuận lẫn lời xấu cho chính việc này; hướng Nam: " in nl
+
+
+def test_huong_xau_cua_viec_khi_ket_luan_thuan_phai_noi_ra():
+    """VỪA 1: DT-JE 21/03/2027 thuận, nhưng chọn hướng 1, 2, 3 thì kết luận đổi."""
+    tc, = _nn(_luan("DT-JE", "2027-03-21T09:05:00+07:00"), "trai_chieu")
+    assert tc.startswith("Nơi đến ở năm hướng (xem bảng hướng) thì sách có lời xấu cho chính việc này.")
+
+
+def test_ngang_nhau_loi_thuong_khong_can_giai_nghia():
+    """VỪA 3: «hai bên ngang nhau» trong câu sách là lời thường; «ô của A và ô của B ngang nhau» vẫn phải giải nghĩa."""
+    assert _kiem(_luan("DT-SB", "2027-02-21T09:15:00+07:00"), "DT-SB") == []
+    assert VDK.kiem_giai_nghia(["Hai bên ngang nhau, không phân thắng bại."], "DT-SB") == []
+    assert VDK.kiem_giai_nghia(["Ô của bạn và ô của người kia ngang nhau."], "DT-SB")
+    assert VDK.kiem_giai_nghia(["Ô của bạn và ô của người kia ngang nhau (cùng loại, không bên nào ép bên nào)."], "DT-SB") == []
+
+
+def test_canh_bao_ca_ban_la_loai_la_thi_bao_loi():
+    """Dấu hiệu cả bàn chưa có lời thường phải dừng lại, không im lặng bỏ qua."""
+    assert TL._canh_bao_thuong("Bàn có dấu hiệu xấu chung, sách xếp vào dấu hiệu xấu cho cả bàn") == "có dấu hiệu xấu chung cho mọi việc"
+    with pytest.raises(KeyError):
+        TL._canh_bao_thuong("Bàn có dấu hiệu chưa ai khai")

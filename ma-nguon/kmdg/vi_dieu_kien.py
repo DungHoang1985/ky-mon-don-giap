@@ -20,7 +20,7 @@ TU_DIEN = {
     "khac": ("khắc", "ở thế lấn hơn", {"PB": "L5-QU-03", "DB": "L5D-QH-01", "MP": "L5M-QH-01"}, r"\bkhắc (?=\(ở thế|ô |dấu )"),
     "sinh": ("sinh", "nâng đỡ, giúp cho", {"PB": "L5-QU-03", "DB": "L5D-QH-01", "MP": "L5M-QH-01"}, r"\bsinh (?=\(nâng|ô |dấu )"),
     "ngang": ("ngang nhau", "cùng loại, không bên nào ép bên nào",
-              {"PB": "L5-QU-03", "DB": "L5D-QH-01", "MP": "L5M-QH-01"}, r"\bngang nhau\b"),
+              {"PB": "L5-QU-03", "DB": "L5D-QH-01", "MP": "L5M-QH-01"}, r"(?:ô|dấu hiệu) của [^.;:]*?\bngang nhau\b"),   # «hai bên ngang nhau» trong câu sách là lời thường
     "xung": ("xung", "đứng đối nhau", {"PB": "L5-QU-04", "DB": "L5D-QH-01"}, r"\bxung (?=\(đứng|với )"),
     "manh": ("đang có sức", "hợp mùa", {"PB": "L3-VS-01", "DB": "L3D-VS-01", "MP": "L3M-VS-02"}, r"\bđang có sức\b"),
     "yeu": ("đang kém sức", "trái mùa; chỉ là dấu hiệu trên bàn, không nói về tiền hay quyền của người thật",
@@ -85,7 +85,8 @@ def kiem_giai_nghia(ds_loi: list, muc: str) -> list:
         if dau is None:
             continue
         tu, giai = tu_va_giai(k, muc)
-        vi_tri = re.search(mau, dau).start()
+        tim = re.search(mau, dau)
+        vi_tri = tim.end() - len(tu) if k == "ngang" else tim.start()
         if not dau[vi_tri:].startswith((f"{tu} ({giai})", f"{tu.split(' ')[-1]} ({giai})")):
             loi.append(f"từ «{tu}» chưa giải nghĩa ở lần đầu: {dau[:80]}")
     return loi
