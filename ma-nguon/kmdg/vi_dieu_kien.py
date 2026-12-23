@@ -8,6 +8,7 @@ Từ chuyên môn viết bằng dấu `{khóa}`; `giai_nghia` thay bằng từ, 
 từ không có nguồn ở hệ nào thì hệ ấy không dùng được (KeyError → test bắt).
 """
 import re
+from itertools import product
 
 from .co_so import VO_KHI
 from .loi import ChuaCoNguon
@@ -288,6 +289,17 @@ def _noi_db(c, dk, A, ban):
     return f"{_o(a)} ở phía {'trong' if ban == '内盘' else 'ngoài'} bàn" if a else None
 
 
+def _ngam_db(khoa):
+    """Điều kiện chỉ cần sao HOẶC cửa: nói đúng phần đang có trên bàn (như cảnh báo cả bàn); vắng thì nói «sao hoặc cửa»."""
+    def f(c, dk, phan):
+        co = [ten for k, ten in (("sao", "sao"), ("mon", "cửa")) if k in phan and c.dung((dk[0], (k,)))]
+        if len(co) == 2:
+            return f"sao và cửa của cả bàn {{{khoa}}}"
+        ten = co[0] if co else " hoặc ".join(t for k, t in (("sao", "sao"), ("mon", "cửa")) if k in phan)
+        return f"{ten} của {'một phần ' if co else ''}bàn {{{khoa}}}"
+    return f
+
+
 LOI_DB = {
     "cung": _cung_db, "cung_tt": _bac_db(0), "tt": _tt_db, "sao_vs": _bac_db(0), "mon_dd": _mon_dd,
     "xung": XUNG, "dong_cung": CHUNG, "hanh": _hanh_db, "sao_o": _sao_db, "cung_la": _cung,
@@ -298,7 +310,7 @@ LOI_DB = {
     "cat_than": _mot("{a} có một vị thần sách xếp là tốt"),
     "mon_o": _mon, "noi": _noi_db,
     "viec": lambda c, d, x, loi: "bạn cho biết mình đang giữ chức" if x == "tai_chuc" else None,
-    "phuc_ngam": lambda c, d, phan: "cả bàn {yen}", "phan_ngam": lambda c, d, phan: "cả bàn {dao}",
+    "phuc_ngam": _ngam_db("yen"), "phan_ngam": _ngam_db("dao"),
 }
 NOI_DIEU_KIEN = {"PB": LOI_PB, "DB": LOI_DB}
 
@@ -349,18 +361,23 @@ class NguCanhVi:
         if not all(co) or not all(vang):
             return None
         s = self.gop_chu(list(dict.fromkeys(co)))
-        thieu = "không thấy " + " hay ".join(dict.fromkeys(vang)) if vang else ""
+        kn = list(dict.fromkeys(self.gop_chu(list(dict.fromkeys(x))) for v in vang for x in v))   # mọi khả năng, mỗi khả năng là một chuỗi vế
+        nhieu_ve = any(len(set(x)) > 1 for v in vang for x in v)
+        thieu = ("" if not kn else "không thấy " + " hay ".join(kn) if not nhieu_ve else f"không thấy cùng lúc {kn[0]}" if len(kn) == 1 else
+                 "không gặp trường hợp nào sau đây: " + "; ".join(f"({i}) {x}" for i, x in enumerate(kn, 1)))
         return f"{s}, mà {thieu}" if s and thieu else s or thieu or None
 
     def vang(self, dk):
-        """Lời của một điều kiện KHÔNG có trên bàn (nói sau «không thấy»): chỉ loại có lời không tùy ô đang đứng."""
+        """Các khả năng của một điều kiện KHÔNG có trên bàn: [[vế, …], …] (mỗi khả năng đủ mọi vế mới tính là gặp). Chỉ loại có lời không
+        tùy ô đang đứng; None = chưa có lời."""
         if dk[0] == "hoac":
             ra = [self.vang(d) for d in dk[1]]
-            return " hay ".join(dict.fromkeys(ra)) if all(ra) else None
+            return [x for v in ra for x in v] if ra and all(ra) else None
         if dk[0] in ("va", "ton_tai"):
             ra = [self.vang(d) for d in dk[-1]]
-            return self.gop_chu(list(dict.fromkeys(ra))) if ra and all(ra) else None
-        return self.mot(dk) if dk[0] in VANG_DUOC else None
+            return [[v for ve in x for v in ve] for x in product(*ra)] if ra and all(ra) else None
+        s = self.mot(dk) if dk[0] in VANG_DUOC else None
+        return [[s]] if s else None
 
     def gop_chu(self, ds):
         """«ô của A có x và ô của A có y» → «ô của A có x và có y»."""

@@ -330,7 +330,7 @@ def gan_loi_luan(cc, ldm, vai_ta: str | None = None, goi_y_huong: bool = True, c
 
     def cau_ap(x):
         return list({c.cau: _cau(c) for c in x.cau if c.cau in NHAN_CAU}.values())
-    if lap_lai and "nien_menh" in thieu:
+    if lap_lai and ("nien_menh" in thieu or cc.trang_thai.cung_ten.get("年命") is None):   # MP-TT: câu cần năm sinh không nằm trong chua_xet
         thu["nien_menh"] = lambda: (cau_ap(lap_lai(x, cung_phuong)) for x in LUC_THAP)
     if lap_lai and "huong" in thieu:
         thu["huong"] = lambda: (cau_ap(lap_lai(None, p)) for p in sorted(HUONG_8))
