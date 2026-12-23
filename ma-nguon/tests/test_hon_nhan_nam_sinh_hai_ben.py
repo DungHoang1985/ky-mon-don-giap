@@ -36,6 +36,7 @@ def _bam(x) -> str:
 def _bam_cu(r) -> str:
     """Băm phần đã có trước 23/12/2026 (không kể khối `tra_loi`)."""
     r["luan_doan"]["loi_luan"].pop("tra_loi")
+    r["luan_doan"]["loi_luan"].pop("nhin_ngay")
     return _bam(r)
 
 

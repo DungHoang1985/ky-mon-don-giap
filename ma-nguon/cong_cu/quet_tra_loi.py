@@ -74,8 +74,15 @@ def do(X, phan) -> Counter:
         so["cũ: xin năm sinh"] += any(c["khoa"] == "nien_menh" for c in ll["can_nhap_them"])
         if "tra_loi" not in ll:
             continue
-        from kmdg.tra_loi import TU_DIEN_MAU, kiem_tra_loi
-        tl = ll["tra_loi"]
+        from kmdg.tra_loi import CHUYEN_MON, TOI_DA_CHU, TU_DIEN_MAU, kiem_tra_loi, so_chu
+        tl, nn = ll["tra_loi"], ll["nhin_ngay"]
+        chu = so_chu(nn)
+        so["nhìn ngay: tổng số chữ"] += chu
+        so[f"nhìn ngay: {min(chu // 20 * 20, 100)}+ chữ"] += 1
+        if chu > TOI_DA_CHU:
+            so["nhìn ngay: quá 110 chữ"] += 1
+            print(f"QUÁ {chu} chữ: {muc} {t[:16]}")
+        so["nhìn ngay: lượt có chữ chuyên môn"] += any(CHUYEN_MON.search(e["loi"]) for e in nn)
         for e in kiem_tra_loi(ll, gy, muc):
             k = "LỖI " + re.sub(r":.*", "", e)
             so[k] += 1
@@ -107,6 +114,7 @@ def do(X, phan) -> Counter:
 
 
 def mau(X, so_mau) -> str:
+    from kmdg.tra_loi import NHAN_NGAY
     rd, ca = random.Random(HAT + 1), cac_ca(X)
     dong = [f"# {so_mau} mẫu lời luận trước, sau", "",
             f"Chọn ngẫu nhiên có hạt giống {HAT + 1}, chia đều ba cách lập bàn, mỗi mục tối đa hai ca. «Trước» là `ket_qua` (bỏ câu hỏi lại "
@@ -124,7 +132,9 @@ def mau(X, so_mau) -> str:
             stt += 1
             ll = luan(X, he, muc, t)["loi_luan"]
             dong += [f"## {stt}. {ten[muc]} ({muc}, {he}, {t[:16].replace('T', ' ')}) — nghiêng: {ll['nghieng']}", "", "**Trước**"]
-            dong += [f"- {s}" for s in ll["ket_qua"]] + ["", "**Sau**"]
+            dong += [f"- {s}" for s in ll["ket_qua"]] + ["", "**Sau, phần nhìn thấy ngay**"]
+            dong += [f"- *{NHAN_NGAY.get(e['phan'], e['phan'])}*: {e['loi']} `{', '.join(e['can_cu'])}`" for e in ll["nhin_ngay"]]
+            dong += ["", "**Bấm mở «Vì sao, theo sách nào»**"]
             dong += [f"- *{e['phan']}*: {e['loi']} `{', '.join(e['can_cu'])}`" for e in ll["tra_loi"]] + [""]
     return "\n".join(dong)
 

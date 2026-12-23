@@ -33,7 +33,7 @@ KHOA_LOI = frozenset(("loi", "ket_qua", "nghieng_loi", "canh_bao_toan_ban", "phu
 # khóa trình bày (SD-4 sau đọc thử, 17/12/2026 tối): `vi_sao[].lop_hien` (lớp chính / Chuyên sâu) và `vi_sao[].ten_cach` (tên cách cổ
 # tách khỏi lời) chỉ quyết định chỗ hiện, không phải luận — bỏ khỏi khung (đúng / sai lớp do test_sd4_sau_doc_thu.py kiểm).
 # `loi_luan.tra_loi` (23/12/2026): khối lời mới theo khuôn anh duyệt, chỉ là lời ghép từ các phần đã so; đúng / sai do test_tra_loi.py kiểm.
-KHOA_TRINH_BAY = frozenset(("lop_hien", "ten_cach", "tra_loi"))
+KHOA_TRINH_BAY = frozenset(("lop_hien", "ten_cach", "tra_loi", "nhin_ngay"))
 THOI_DIEM = ("2026-12-08T17:45:00+07:00", "2026-03-21T09:05:00+07:00", "2026-07-02T23:35:00+07:00",
              "2025-02-03T23:45:00+07:00", "2024-10-15T13:20:00+07:00", "2023-05-06T05:50:00+07:00")
 NIEN = ("乙巳", None, "甲子", "丁卯", None, "庚午")

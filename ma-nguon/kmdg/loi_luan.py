@@ -690,13 +690,13 @@ def loi_luan_chung(v: VaoLoiLuan, ta: str | None, vai_ta: str | None, gy: dict |
     while len(tang_1) > 4:
         tang_1.remove(max(reversed(tang_1), key=lambda e: e[0]))
     from .tra_loi import DauVao, ghep
-    tl = ghep(DauVao(v=v, ta=ta, vai_ta=vai_ta, gy=gy, huong_chon=huong_chon, nghieng=ma_ng, bac=bac, nhom=nhom, dao=dao, trung=trung,
+    tl, nn = ghep(DauVao(v=v, ta=ta, vai_ta=vai_ta, gy=gy, huong_chon=huong_chon, nghieng=ma_ng, bac=bac, nhom=nhom, dao=dao, trung=trung,
                      trung_ghi=trung_ghi, trai=trai, ung_ky=ung_ky, loi_ung_ky=_nghia(ung_ky, dam=True, thay=dien), da_phuong=da_phuong,
                      chua_chac=chua_chac, may_chua=may_chua, con_cho=tam_thoi, cb=cb, gc=gc,
                      cap=v.cap_cung() if ma_ng == "chua_ro" else None))
     return {"ket_qua": [_cham(s) for _, s in tang_1], "nghieng": ma_ng, "nghieng_loi": nghieng_loi, "tam_thoi": tam_thoi,
             "vi_sao": xep_lop(_khu_trung(vi_sao), the, vai_cua), "can_nhap_them": can_nhap,
-            "canh_bao_toan_ban": [s for s, _, _ in cb], "tra_loi": tl}
+            "canh_bao_toan_ban": [s for s, _, _ in cb], "tra_loi": tl, "nhin_ngay": nn}
 
 
 def tach_ten_sach(y: dict) -> dict:
