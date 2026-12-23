@@ -235,15 +235,13 @@ def _gia_tri(bt, ma, k):
     return next(b for b in bt if b["ma"] == ma)["gia_tri"][k]
 
 
-def test_kha_dung(monkeypatch):
+def test_kha_dung():
     bt = X.bien_the_json()
     for (ma, k) in DA_KHOA:
         assert _gia_tri(bt, ma, k)["kha_dung"] is False
     assert _gia_tri(bt, "V5", "a")["kha_dung"] is True
-    monkeypatch.setattr(X, "co_thien_van", lambda: False)
-    assert _gia_tri(X.bien_the_json(), "V6", "c")["kha_dung"] is False
-    monkeypatch.setattr(X, "co_thien_van", lambda: True)
-    assert _gia_tri(X.bien_the_json(), "V6", "c")["kha_dung"] is True
+    for k in "abc":                                     # từ 23/12/2026 V6 c không cần thư viện thiên văn
+        assert _gia_tri(bt, "V6", k) | {"noi_dung": "", "nguon": ""} == {"noi_dung": "", "nguon": "", "kha_dung": True, "ly_do": None}
 
 
 def test_ca_co_y_sai_kha_dung_khop_voi_may():
@@ -368,22 +366,14 @@ def test_thoi_diem_bien_python_ra_ngoai_pham_vi(ten, td):
         goi(ten, thoi_diem=td)
 
 
-def test_danh_muc_khong_phu_thuoc_may():
-    """Mẫu md5 phía web phải ra như ở máy dev dù web không có Skyfield: truyền thien_van cố định."""
-    goc = X.co_thien_van
-    try:
-        X.co_thien_van = lambda: True
-        co = json.dumps(X.danh_muc_json(thien_van=False), ensure_ascii=False, sort_keys=True)
-        tu_do_co = json.dumps(X.danh_muc_json(), ensure_ascii=False, sort_keys=True)
-        X.co_thien_van = lambda: False
-        khong = json.dumps(X.danh_muc_json(thien_van=False), ensure_ascii=False, sort_keys=True)
-        tu_do_khong = json.dumps(X.danh_muc_json(), ensure_ascii=False, sort_keys=True)
-    finally:
-        X.co_thien_van = goc
-    assert co == khong
-    assert tu_do_co != tu_do_khong  # ca cố ý sai: để máy tự dò thì hai máy ra khác nhau
-    with pytest.raises(ValueError, match="thien_van"):
-        X.danh_muc_json(thien_van="no")
+def test_danh_muc_khong_phu_thuoc_may(monkeypatch):
+    """Mẫu md5 phía web phải ra như ở máy dev dù web không có Skyfield: danh mục không dò thư viện thiên văn của máy."""
+    ra = []
+    for co in (True, False):
+        monkeypatch.setattr(l0_lich, "co_thien_van", lambda co=co: co)
+        ra.append(json.dumps(X.danh_muc_json(), ensure_ascii=False, sort_keys=True))
+    assert ra[0] == ra[1]
+    assert not hasattr(X, "co_thien_van")
 
 
 def test_co_thien_van_doi_ca_thu_vien_phu(monkeypatch):

@@ -121,7 +121,7 @@ def _khoa_moi_cap(x) -> set:
 
 @pytest.fixture(scope="module")
 def dm():
-    return X.danh_muc_json(thien_van=False)
+    return X.danh_muc_json()
 
 
 @pytest.fixture(scope="module")

@@ -58,7 +58,8 @@ MAU_JSON = [
     ("mp_luan_muc_1", "lap_luan_doan_muc_minh_phap_json", {"thoi_diem": T1, "muc": None}),
     ("mp_luan_muc_2", "lap_luan_doan_muc_minh_phap_json", {"thoi_diem": "2051-12-22T03:00:00+07:00", "muc": None,
                                                             "nien_menh": "癸亥"}),
-    ("danh_muc", "danh_muc_json", {"thien_van": False}),  # cố định cờ V6 c: web không có Skyfield, máy dev có
+    ("pb_ban_v6c", "lap_ban_json", {"thoi_diem": "2026-11-03T12:50:00+07:00", "tham_so": {"V6": "c"}, "kinh_do": 105.852}),
+    ("danh_muc", "danh_muc_json", {}),
 ]
 
 

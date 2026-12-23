@@ -901,7 +901,7 @@ BANG = {
     ],
     # Kế hoạch ghép web G0 / G1 (07/12/2026, G0.9): bảng giao tiết, lối vào JSON Phi Bàn mới, kiểm đầu vào, sat_giao_tiet,
     # tham_so Minh Pháp, kha_dung, công cụ chép.
-    #    python ma-nguon/cong_cu/thu_lam_hong.py --bo ghep_web -- tests/test_lien_thong_web.py tests/test_bang_giao_tiet.py tests/test_l0_lich.py tests/test_xuat_json.py tests/test_chep_sang_trach_nhat.py
+    #    python ma-nguon/cong_cu/thu_lam_hong.py --bo ghep_web -- tests/test_lien_thong_web.py tests/test_gio_chan_thai_duong.py tests/test_bang_giao_tiet.py tests/test_l0_lich.py tests/test_xuat_json.py tests/test_chep_sang_trach_nhat.py
     "ghep_web": [
         ChoHong("gw-bang-lech-giay", "Đọc bảng giao tiết lệch 1 giây", "kmdg/l0_lich.py",
                 "(_EPOCH + timedelta(seconds=s), i)", "(_EPOCH + timedelta(seconds=s + 1), i)", True),
@@ -913,8 +913,13 @@ BANG = {
                 "nguong_giay: int = 120", "nguong_giay: int = 60", True),
         ChoHong("gw-tham-so-mp", "Khối tham_so Minh Pháp lấy bộ biến thể Phi Bàn cổ (lỗi cũ)", "kmdg/xuat_json.py",
                 '"tham_so": tham_so_json(ban.tham_so, PHI_BAN, HE_MINH_PHAP),', '"tham_so": tham_so_json(ban.tham_so),', True),
-        ChoHong("gw-kha-dung-v6c", "kha_dung bỏ qua máy thiếu Skyfield / de421", "kmdg/xuat_json.py",
-                '(b.ma, k) == ("V6", "c") and not thien_van', '(b.ma, k) == ("V6", "c") and False'),
+        # giờ chân thái dương bằng công thức (23/12/2026): chạy kèm tests/test_gio_chan_thai_duong.py
+        ChoHong("gw-v6c-dao-dau", "Đảo dấu phương trình thời gian", "kmdg/l0_lich.py",
+                "timedelta(seconds=phuong_trinh_thoi_gian(u))", "timedelta(seconds=-phuong_trinh_thoi_gian(u))", True),
+        ChoHong("gw-v6c-quen-kinh-do", "Quên kinh độ nơi xem (lấy kinh tuyến 105°)", "kmdg/l0_lich.py",
+                "timedelta(hours=kinh_do / 15.0)", "timedelta(hours=7)", True),
+        ChoHong("gw-sat-gio-lech-canh", "Mốc đổi canh lấy giờ chẵn", "kmdg/l0_lich.py",
+                "timedelta(hours=moc.hour % 2 + 1)", "timedelta(hours=moc.hour % 2)", True),
         ChoHong("gw-kieu-vai-chon", "Bỏ chặn kiểu vai_chon (lọt AttributeError → 500)", "kmdg/xuat_json.py",
                 '    _kieu("vai_chon", vai_chon, bang_ds=True)\n', ""),
         ChoHong("gw-chep-md5-crlf", "md5 bản chép không chuẩn hóa xuống dòng", "cong_cu/chep_sang_trach_nhat.py",

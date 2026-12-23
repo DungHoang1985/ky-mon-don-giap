@@ -344,11 +344,12 @@ THOI_DIEM = [
               "Hà Lan, Pháp lập theo giờ địa phương thấy đúng. Ở Nam bán cầu (vd Úc) tác giả nói là vấn đề khác, chưa bàn.",
               N("KNCM", 408, "当地的时间")),
         ],
-        "may": "Máy mặc định lấy giờ đồng hồ nơi xem (sách chủ đạo không nêu; dự án chọn tạm). Chế độ chuyên sâu cho chọn "
-               "thêm giờ địa phương trung bình theo kinh độ, hoặc giờ chân thái dương (theo bóng mặt trời thật). Phép tính "
+        "may": "Máy mặc định lấy giờ đồng hồ nơi xem (sách chủ đạo không nêu; dự án chọn tạm). Có thể chọn giờ "
+               "chân thái dương (theo bóng mặt trời tại nơi xem); chế độ chuyên sâu còn có giờ địa phương trung bình. Phép tính "
                "(không phải lời sách): mỗi độ kinh lệch 4 phút; Hà Nội (khoảng 105,8° Đông) dùng giờ UTC+7 (kinh tuyến "
-               "105°) nên giờ địa phương trung bình sớm hơn giờ đồng hồ khoảng 3 phút. Nơi có giờ mùa hè thì nhập giờ đã "
-               "trừ phần mùa hè.",
+               "105°) nên giờ địa phương trung bình sớm hơn giờ đồng hồ khoảng 3 phút. Giờ chân thái dương "
+               "cộng thêm phần bóng mặt trời đi nhanh hay chậm theo mùa (chậm nhất khoảng 14 phút giữa tháng 2, nhanh nhất khoảng 16 phút "
+               "đầu tháng 11). Nơi có giờ mùa hè thì nhập giờ đã trừ phần mùa hè.",
     },
     {
         "ma": "ranh_gioi_ngay",
