@@ -752,6 +752,26 @@ MUC_DB += _muc_4c.dang_ky(sys.modules[__name__])
 from . import l5_duong_ban_muc_4d as _muc_4d   # noqa: E402  (lượt 4d: 体育, 军事, 天时, 地理; dùng điều kiện của 4b, 4c nên đăng ký sau)
 MUC_DB += _muc_4d.dang_ky(sys.modules[__name__])
 MUC = {m.ma: m for m in MUC_DB}
+
+# Câu mà ghi chú là ghi chú biên tập (đối chiếu ảnh / OCR, chữ sách) → câu tiếng Việt thường cho người xem ("" = không có gì
+# cần nói). Ghi chú gốc giữ nguyên trong bảng và xuất ở ghi_chu_ky_thuat (22/12/2026). Thêm ghi chú «OCR» mới mà quên khai ở
+# đây thì tests/test_ghi_chu_bien_tap.py trượt.
+GHI_CHU_NGUOI_XEM = {
+    "L5D-MH-04": "",
+    "L5D-DK-07": "Chữ «mộ khố» ở câu này tính cả nhập mộ và nhập khố.",
+    "L5D-XS-06": "Câu này áp khi cung dụng thần đang suy (hưu, tù hoặc tử) và có thêm ít nhất một điều: gặp cùng lúc đủ bốn thứ "
+                 "xấu (sao, thần, cửa, cách), hoặc nhập mộ, hoặc không vong, hoặc lục nghi bị kích hình.",
+    "L5D-XA-13": "",
+    "L5D-XA-26": "Kinh nghiệm chép từ sách cổ, sách ghi có thể dùng tham khảo. Câu này áp khi can Nhâm trên thiên bàn nằm ở "
+                 "cung có cửa Tử.",
+    "L5D-TJ-19": "Câu này xét đội chủ: cung của đội chủ khắc cung có cửa Cảnh thì có lợi cho đội chủ.",
+    "L5D-JS-04": "",
+    "L5D-TS-04": "",
+    "L5D-HS-02": "Gặp cách Canh: can Canh trên thiên bàn nằm trên can năm, tháng, ngày hoặc giờ ở địa bàn.",
+    "L5D-DL-03": "Đây là mức giữa: có ít nhất một điều tốt và một điều xấu, chưa đủ cả năm điều tốt hay cả bốn điều xấu; "
+                 "phần lớn các bàn rơi vào mức này.",
+    "L5D-YZ-07": "",
+}
 assert len(MUC) == len(MUC_DB), "mã mục trùng"
 _MA_CAU = [c.ma for m in MUC_DB for c in m.cau] + [x.ma for m in MUC_DB for x in m.xem] + \
     [n[0] for m in MUC_DB for c in m.cau for n in c.ngoai_le]

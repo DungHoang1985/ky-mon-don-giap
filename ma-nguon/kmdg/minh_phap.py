@@ -67,5 +67,11 @@ def luan_doan_muc_tu_thoi_diem(t: datetime, muc: str, tham_so: ThamSo = ThamSo()
     from .l0_lich import ngay_cua_tru
     from .loi_luan_minh_phap import gan_loi_luan
     ngay = ngay_cua_tru(kq.tu_tru.gio_lap_ban, tham_so)   # SD-4 câu 3 A: ngày dương lịch gần nhất mang can ứng nghiệm
-    ldm = gan_loi_luan(kq.cach_cuc, ldm, vai_ta, goi_y_huong, cung_phuong, ngay)
+
+    def lap_lai(nam_sinh, phuong):
+        """Luận lại mục với năm sinh / phương khác trên cùng bàn (không lập lại L0–L2)."""
+        cc = kq.cach_cuc if nam_sinh is None else cach_cuc(trang_thai(kq.ban.ban, kq.tu_tru.ngay, kq.tu_tru.thang, nam_sinh, tham_so,
+                                                                      cau_hinh))
+        return luan_doan_muc(cc, muc, kq.tu_tru.nam, phuong, kq.tu_tru.tiet_khi.ten, nam_sinh_nam, nam_sinh_nu)
+    ldm = gan_loi_luan(kq.cach_cuc, ldm, vai_ta, goi_y_huong, cung_phuong, ngay, lap_lai)
     return replace(kq, luan_doan=ldm.khung), ldm

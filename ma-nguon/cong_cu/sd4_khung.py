@@ -9,6 +9,9 @@ lại 17/12/2026 tối sau quyết định anh Dũng E-e / SD-4: đúng 7 ca Dư
 `ky-mon-tac-vu`): 2.206 ca đổi, ĐÃ SO ĐỘC LẬP main ↔ nhánh — chỉ đổi khóa `*_viet` (B1), thêm `ghi_chu_ky_thuat` (B1) và bỏ dòng
 L5M-DT-46 ở ca Minh Pháp chưa có kết luận (B2(i)); 0 ca lệch khác, 0 ca đổi nghiêng; hai ca cố ý sai đều bị bắt
 (`bao-cao/luot-sd4/kiem_khung_18_12/`). Thước đo (`bo_loi`, `KHOA_LOI`) KHÔNG đổi.
+Chụp lại 22/12/2026 (nhánh Dung/nt-ghi-chu-ky-thuat): 1.878 ca Phi Bàn đổi vì ghi chú biên tập của câu chuyển từ `ghi_chu` sang
+`ghi_chu_ky_thuat`; trả lại `ghi_chu` như cũ thì 0 / 2.316 ca lệch so bản chụp trước.
+Chụp lại 22/12/2026 (bỏ ngoặc lặp «Sinh môn (Sinh môn)»): 228 ca đổi; tắt bước bỏ ngoặc thì 0 / 2.316 ca lệch.
 
     python cong_cu/sd4_khung.py --ghi    # chụp lại (chỉ dùng trên mã chưa sửa lời)
     python cong_cu/sd4_khung.py          # so với bản chụp; mã thoát 0 = khớp
@@ -29,7 +32,8 @@ TEP = GOC.parent / "du-lieu-kiem-thu" / "sd4_khung_truoc.json"
 KHOA_LOI = frozenset(("loi", "ket_qua", "nghieng_loi", "canh_bao_toan_ban", "phuong", "noi", "ban_than"))
 # khóa trình bày (SD-4 sau đọc thử, 17/12/2026 tối): `vi_sao[].lop_hien` (lớp chính / Chuyên sâu) và `vi_sao[].ten_cach` (tên cách cổ
 # tách khỏi lời) chỉ quyết định chỗ hiện, không phải luận — bỏ khỏi khung (đúng / sai lớp do test_sd4_sau_doc_thu.py kiểm).
-KHOA_TRINH_BAY = frozenset(("lop_hien", "ten_cach"))
+# `loi_luan.tra_loi` (23/12/2026): khối lời mới theo khuôn anh duyệt, chỉ là lời ghép từ các phần đã so; đúng / sai do test_tra_loi.py kiểm.
+KHOA_TRINH_BAY = frozenset(("lop_hien", "ten_cach", "tra_loi", "nhin_ngay"))
 THOI_DIEM = ("2026-12-08T17:45:00+07:00", "2026-03-21T09:05:00+07:00", "2026-07-02T23:35:00+07:00",
              "2025-02-03T23:45:00+07:00", "2024-10-15T13:20:00+07:00", "2023-05-06T05:50:00+07:00")
 NIEN = ("乙巳", None, "甲子", "丁卯", None, "庚午")

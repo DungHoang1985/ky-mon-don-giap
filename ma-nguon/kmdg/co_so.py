@@ -4,6 +4,7 @@
 CAN = "甲乙丙丁戊己庚辛壬癸"
 CHI = "子丑寅卯辰巳午未申酉戌亥"
 LUC_THAP = [CAN[i % 10] + CHI[i % 12] for i in range(60)]  # L0-LP-10 lục thập hoa giáp
+VO_KHI = frozenset("休囚死废")  # bậc vượng suy không có sức
 
 # 24 tiết khí theo thứ tự từ Đông chí; chỉ số i ứng kinh độ hoàng đạo biểu kiến của Mặt Trời 270° + 15°·i
 TIET_KHI = [

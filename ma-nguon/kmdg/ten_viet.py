@@ -178,9 +178,23 @@ def _viet(s: str) -> str:
     return KHUC.sub(lambda m: _khuc(m.group(0), b), s)
 
 
+_NGOAC = re.compile(r" ?\(([^()]*[^\W\d_][^()]*)\)")
+
+
+def bo_ngoac_lap(s: str) -> str:
+    """«Sinh môn (生门)» dịch ra «Sinh môn (Sinh môn)», «Can Mậu (戊)» ra «Can Mậu (Mậu)»: phần trong ngoặc trùng chữ ngay
+    trước thì bỏ cả ngoặc (không phân biệt hoa thường, phải trùng trọn từ)."""
+    def thay(m):
+        truoc, trong = s[:m.start()].casefold(), m.group(1).strip().casefold()
+        if truoc.endswith(trong) and not truoc[:-len(trong)][-1:].isalnum():
+            return ""
+        return m.group(0)
+    return _NGOAC.sub(thay, s)
+
+
 def viet(s: str) -> str:
     """Bản hiển thị, kể cả vị trí máy ghép sau tên đã dịch."""
-    s = _viet(s) if co_han(s) else s
+    s = bo_ngoac_lap(_viet(s)) if co_han(s) else s
     if isinstance(s, str) and "@" in s:
         return VI_TRI.sub(lambda m: f" (cung {m[1]}, {m[2]})" if m[2] else f" (cung {m[1]})", s)
     return s

@@ -82,25 +82,13 @@ def test_ung_ky_chua_ket_luan_khong_phat():
     assert not any(y["ma"] == "L5M-DT-46" or "ứng nghiệm" in y["loi"] for y in ll["vi_sao"])
 
 
-# ---------------------------------------------------------------- C: câu hướng dẫn khi sách không kết luận
+# ---------------------------------------------------------------- C: bỏ câu hướng dẫn «hỏi lại giờ khác» (anh Dũng chốt 23/12/2026)
 
-def test_huong_dan_khi_thuan_nghich():
-    """Anh Dũng chọn A (18/12/2026): thuận + nghịch dùng CAU_HUONG_DAN_THUAN_NGHICH ngay sau câu mở, không lặp CAU_HUONG_DAN;
-    ca chua_ro (không phải thuận + nghịch) vẫn dùng CAU_HUONG_DAN."""
-    kq = _pb()["ket_qua"]
-    assert kq[0].startswith("Sách có câu nói thuận và câu nói nghịch")
-    assert kq[1] == LL.CAU_HUONG_DAN_THUAN_NGHICH + "."
-    assert not any(s.startswith(LL.CAU_HUONG_DAN) for s in kq)
-    cr = X.lap_luan_doan_muc_minh_phap_json("2026-12-17T15:10:00+07:00", "MP-HY")["luan_doan"]["loi_luan"]["ket_qua"]
-    assert any(s.startswith(LL.CAU_HUONG_DAN) for s in cr)
-
-
-@pytest.mark.parametrize("ll", [lambda: _db(), lambda: _pb("2026-01-05T06:35:00+07:00", "DT-TJ"), lambda: _mp(T_MP_KL)],
-                         ids=["mo_ta_thoi_tiet", "pb_xau", "mp_xau"])
-def test_khong_huong_dan_khi_sach_da_tra_loi(ll):
-    kq = ll()["ket_qua"]
-    assert not any(s.startswith((LL.CAU_HUONG_DAN, LL.CAU_HUONG_DAN_THUAN_NGHICH)) for s in kq)
-
+@pytest.mark.parametrize("ll", [lambda: _pb(), lambda: _db(), lambda: _mp(T_MP_IM), lambda: _mp(T_MP_KL)],
+                         ids=["thuan_nghich", "mo_ta_thoi_tiet", "mp_chua_ro", "mp_xau"])
+def test_khong_khuyen_hoi_lai_gio_khac(ll):
+    x = ll()
+    assert not any("giờ khác" in s for s in x["ket_qua"] + [e["loi"] for e in x["tra_loi"]])
 
 
 # ---- Codex vòng 1 điểm 1 (18/12/2026): bật --chi-ket-luan (T5a) không được đổi bộ mẫu chuẩn (T5b) ----

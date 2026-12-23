@@ -181,3 +181,14 @@ def test_mac_dinh_khong_them_khoa():
         for _, lap in LOI_VAO:
             assert not moi & set(lap(thoi_diem=t)["tu_tru"])
     assert not moi & set(X.lap_ban_json("2026-12-07T09:30:00+07:00", tham_so={"V6": "b"}, kinh_do=HN)["tu_tru"])
+
+
+def test_loi_doi_gio_co_giay_va_roi_dung_moc():
+    """Giờ đồng hồ có giây thì in cả giây (hiệu hai mốc khớp số lệch); rơi đúng mốc thì không nói «có 0 giây» (soát 23/12/2026)."""
+    from kmdg import xuat_json as X
+    d = X.lap_ban_json("2026-11-03T12:50:45+07:00", tham_so={"V6": "c"}, kinh_do=105.852)["tu_tru"]["doi_gio"]
+    assert d["loi"].startswith("Giờ đồng hồ 12:50:45; ")
+    assert X.lap_ban_json("2026-11-03T12:50:00+07:00", tham_so={"V6": "c"}, kinh_do=105.852)["tu_tru"]["doi_gio"]["loi"].startswith(
+        "Giờ đồng hồ 12:50; ")
+    s = X.lap_ban_json("2026-11-03T11:00:00+07:00", tham_so={"V6": "b"}, kinh_do=105)["tu_tru"]["sat_ranh_gioi_gio"]
+    assert s["cach_giay"] == 0 and "rơi đúng mốc 11:00, là lúc" in s["loi"] and "0 giây" not in s["loi"]
